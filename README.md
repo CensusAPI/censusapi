@@ -52,7 +52,9 @@ is measured in
 Research artifacts live alongside the code: [`eval/gpu/`](eval/gpu/README.md)
 is the rented-GPU eval harness behind the matrix's open-model rows;
 [`eval/local/`](eval/local/README.md) holds the Apple-silicon throughput run
-and its metered power samples;
+and its metered power samples, plus the MPS-vs-CUDA backend parity check
+([`parity/`](eval/local/parity/README.md)) and the mlx-vlm throughput and
+output-equivalence comparison ([`mlx/`](eval/local/mlx/README.md));
 [`eval/registration/`](eval/registration/README.md) measures how well the 1940
 template actually fits NARA microfilm T627, frame by frame;
 [`docs/experiments/`](docs/experiments/) holds raw run records (the Tier-2
