@@ -1,0 +1,44 @@
+.DS_Store
+node_modules/
+*.log
+# Experiment run logs are evidence artifacts, not build noise (#66 postmortem)
+!docs/experiments/**/*.log
+# LaTeX build droppings (papers/ version dirs keep only .tex/.bbl/.pdf)
+*.aux
+*.out
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.env
+data/raw/
+data/cache/
+# Debug renders from scripts/overlay_template.py (derived from data/raw/)
+data/overlays/
+
+# Cloudflare Workers / wrangler build + local state
+dist/
+.wrangler/
+.dev.vars
+# Generated from wrangler.jsonc by `npx wrangler types` (no credentials needed).
+# Not committed: it is 14k lines of workerd runtime types that would swamp every
+# diff, and it must always match the bindings currently declared in
+# wrangler.jsonc. `npm run workers:typecheck` regenerates it before checking.
+worker-configuration.d.ts
+
+# Python virtualenv for pipeline/requirements.txt (Pillow, numpy, pyarrow).
+# `python -m venv` writes a self-ignoring .gitignore inside it too; this entry
+# makes the intent explicit and survives a venv created some other way.
+.venv/
+
+# Python bytecode (scripts/)
+__pycache__/
+*.py[cod]
+
+# Repo Skills machine-local install metadata (absolute source path + timestamp)
+.claude/skills/repo/.install-local.json
+
+# Session handoff notes (never committed)
+.claude/handoff.md
+**/*.vision/pages/
+**/*.vision/slides/

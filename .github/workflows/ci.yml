@@ -1,0 +1,89 @@
+name: CI
+
+# Runs the repo's full credential-free check suite (`npm run check:all`, split
+# into one step per gate so the Checks UI shows which gate failed).
+#
+# Deliberately has NO secrets: `cf:validate` is `wrangler deploy --dry-run`,
+# which only reads local `wrangler.jsonc` and never talks to Cloudflare's API
+# (docs/cloudflare.md § "Split of responsibilities"). Do not add
+# CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / Stripe keys here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+
+    # The full suite (npm test + typecheck + site build + audit + cf:validate)
+    # runs in well under a minute warm. 15 minutes leaves generous headroom for
+    # a cold npm/pip cache while keeping a hung step from burning GitHub's
+    # 360-minute default.
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+
+      # Pinned, not '3.x': a floating minor resolves to whatever the runner
+      # image ships that day, so a Python release can break the suite with no
+      # change in this repo. 3.13 is an actively maintained release with
+      # manylinux wheels for every pipeline/requirements.txt pin (Pillow>=10,
+      # numpy>=1.24, pyarrow>=14). Bump deliberately, in a PR whose CI run
+      # proves the new minor.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install root dependencies
+        run: npm ci
+
+      # Pillow / numpy / pyarrow. Without these the pipeline suite still runs,
+      # but the cases that need them report as `skipped` instead of passing --
+      # CI is meant to exercise the real suite, so install them.
+      #
+      # `tesseract` is deliberately NOT installed: it is an optional system
+      # binary, and its absence exercises the documented Tier-1 -> Tier-2
+      # escalation fallback (pipeline/requirements.txt).
+      - name: Install pipeline Python dependencies
+        run: python -m pip install -r pipeline/requirements.txt
+
+      - name: Run test suite (scripts + pipeline + workers)
+        run: npm test
+
+      # Distinct from cf:validate: esbuild bundling strips types without
+      # checking them, so the Worker is only type-checked here.
+      - name: Typecheck Worker (wrangler types + tsc)
+        run: npm run workers:typecheck
+
+      # Must run before cf:validate -- the dry run needs site/dist to exist.
+      - name: Build site
+        run: npm run site:build
+
+      # site:build installs site/ with --no-audit; this is the actual audit gate
+      # (reviewed exceptions in site/audit-exceptions.json, fails on anything
+      # new at or above moderate, and on exceptions that have gone stale).
+      - name: Audit site dependencies (reviewed-exception gate)
+        run: npm run site:audit
+
+      - name: Validate Cloudflare config (dry run, no credentials)
+        run: npm run cf:validate

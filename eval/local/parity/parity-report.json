@@ -1,0 +1,25 @@
+{
+  "a": {
+    "file": "eval/local/parity/parity-mps.json",
+    "device": "mps",
+    "torch_version": "2.13.0",
+    "transformers_version": "4.57.6"
+  },
+  "b": {
+    "file": "eval/local/parity/parity-cuda.json",
+    "device": "cuda",
+    "torch_version": "2.7.0",
+    "transformers_version": "4.57.6"
+  },
+  "n": 100,
+  "exact_matches": 99,
+  "mismatches": 1,
+  "exact_match_rate": 0.99,
+  "mismatch_detail": [
+    {
+      "image": "01075_L48.main_08_relationship_to_head.png",
+      "eval/local/parity/parity-mps.json": "sonne",
+      "eval/local/parity/parity-cuda.json": "sonth"
+    }
+  ]
+}

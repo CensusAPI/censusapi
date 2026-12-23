@@ -1,0 +1,55 @@
+# Dependencies for the Tier-1/Tier-2 transcription pipeline (pipeline/).
+#
+# Install into a virtualenv -- Homebrew/system Pythons are PEP 668
+# "externally managed" and will refuse a bare `pip install`:
+#
+#     python3 -m venv .venv
+#     ./.venv/bin/pip install -r pipeline/requirements.txt
+#     PYTHONPATH=. ./.venv/bin/python -m pipeline.run
+#
+# scripts/ stays stdlib-only (see scripts/requirements.txt: Pillow, for the
+# overlay renderer only). This package cannot: Parquet is the work-unit contract
+# in DESIGN.md §4, and neither Parquet nor image decoding is in the stdlib.
+#
+# Every one of these is imported lazily, so the test suite runs -- with the
+# relevant tests skipped and reported as skipped -- under a bare interpreter.
+
+# Image decoding and cropping.
+Pillow>=10
+
+# Registration profiles and ink measurement. Pure-Python projection profiles over
+# a 7160x5372 frame are ~100x slower; numpy makes a page register in 0.4s.
+numpy>=1.24
+
+# Parquet writer for the work-unit contract (DESIGN.md §4).
+pyarrow>=14
+
+# --- system (not pip) dependency -------------------------------------------
+#
+# Tier-1 OCR uses the `tesseract` BINARY, invoked as a subprocess and parsed from
+# its TSV output. There is deliberately no `pytesseract` here: the TSV already
+# gives per-word boxes and confidences, which is all the pipeline needs, so the
+# wrapper would add a dependency without removing the real one.
+#
+#     macOS:  brew install tesseract
+#     Debian: apt install tesseract-ocr
+#
+# It is OPTIONAL. Without it the pipeline still runs end to end: every inked cell
+# reads as "ink present, nothing recognised" at zero confidence and escalates to
+# Tier-2, and the report states which Tier-1 engine actually ran. Point
+# CENSUSAPI_TESSERACT at the binary if it is not on PATH.
+#
+# --- optional Tier-1 handwriting engine ------------------------------------
+#
+# `--tier1 trocr` runs a local Hugging Face handwriting model instead of
+# tesseract. It needs `transformers<5` and `torch`, which are deliberately NOT
+# listed above: they are large, they are not needed to run the pipeline or its
+# tests, and they are imported lazily so their absence costs nothing. They live
+# in pipeline/requirements-trocr.txt with install instructions.
+#
+# --- Tier-2 (no pip dependency at all) -------------------------------------
+#
+# The live Anthropic backend talks to the Messages API over stdlib urllib, so the
+# `anthropic` SDK is NOT required. Credentials come from ANTHROPIC_API_KEY in the
+# environment, or from an authenticated `claude` CLI with `--tier2 claude-cli`.
+# With neither, Tier-2 runs as a $0 stub and the run still completes.

@@ -1,0 +1,30 @@
+readers agree on 97.3% of cells; training on those only
+11112 cells, 21 pages, 25 columns, 247 unusable labels, load 2s
+fold 0: agreement 0.8816 loss 0.044 30s
+column                                n  major  model macroR cov@.95 agr@.95
+ALL                                1664  0.619  0.882  0.638   0.741   0.976
+activity_if_not_working              46  0.196  0.913  0.791   0.913   0.929
+at_public_emergency_work             72  0.722  0.986  0.994   0.931   1.000
+at_work_for_pay                     108  0.491  0.917  0.935   0.713   0.987
+attended_school_since_mar_1_1940    120  0.783  0.900  0.894   0.617   1.000
+citizenship_if_foreign_born          87  0.977  1.000  1.000   1.000   1.000
+class_of_worker                     109  0.615  0.936  0.801   0.752   1.000
+color_or_race                       120  1.000  1.000  1.000   0.992   1.000
+deduction_share                       4  1.000  1.000  1.000   1.000   1.000
+deductions_made_1939                  3  1.000  1.000  1.000   1.000   1.000
+had_a_job                            71  0.718  1.000  1.000   0.972   1.000
+has_social_security_number            2  1.000  1.000  1.000   1.000   1.000
+highest_grade_completed             114  0.386  0.614  0.550   0.325   0.919
+home_owned_or_rented                 58  0.362  0.793  0.656   0.759   0.886
+lives_on_farm                        70  0.614  0.771  0.775   0.629   0.909
+marital_status                      120  0.567  0.975  0.667   0.933   0.982
+married_more_than_once                2  1.000  1.000  1.000   1.000   1.000
+other_income_50_plus                117  0.368  0.880  0.853   0.812   0.968
+relationship_to_head                119  0.218  0.622  0.642   0.361   0.907
+residence_1935_on_farm              118  0.932  0.814  0.889   0.441   0.942
+seeking_work                         71  0.732  1.000  1.000   0.972   1.000
+sex                                 120  0.567  0.933  0.923   0.800   0.979
+usual_class_of_worker                 2  1.000  1.000  1.000   1.000   1.000
+veteran                               3  1.000  1.000  1.000   1.000   1.000
+veteran_father_dead                   4  1.000  1.000  1.000   1.000   1.000
+war_or_military_service               4  1.000  1.000  1.000   1.000   1.000

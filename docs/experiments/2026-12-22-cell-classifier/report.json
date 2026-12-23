@@ -1,0 +1,231 @@
+{
+ "folds": 3,
+ "epochs": 14,
+ "dropped": {
+  "lives_on_farm": 18,
+  "residence_1935_on_farm": 5,
+  "highest_grade_completed": 92,
+  "class_of_worker": 75,
+  "other_income_50_plus": 6,
+  "marital_status": 5,
+  "married_more_than_once": 4,
+  "had_a_job": 4,
+  "activity_if_not_working": 14,
+  "usual_class_of_worker": 4,
+  "at_work_for_pay": 3,
+  "war_or_military_service": 2,
+  "citizenship_if_foreign_born": 2,
+  "at_public_emergency_work": 3,
+  "seeking_work": 3
+ },
+ "report": {
+  "ALL": {
+   "n": 9826,
+   "majority": 0.6362711174435172,
+   "model": 0.8976185629961327,
+   "macro_recall": 0.5797072034574884,
+   "coverage_95": 0.7049664156319967,
+   "agreement_95": 0.9852750108271979
+  },
+  "activity_if_not_working": {
+   "n": 421,
+   "majority": 0.3016627078384798,
+   "model": 0.8147268408551069,
+   "macro_recall": 0.5353467373791622,
+   "coverage_95": 0.5558194774346793,
+   "agreement_95": 0.9615384615384616
+  },
+  "at_public_emergency_work": {
+   "n": 633,
+   "majority": 0.9178515007898894,
+   "model": 0.9794628751974723,
+   "macro_recall": 0.9498909925415949,
+   "coverage_95": 0.9162717219589257,
+   "agreement_95": 0.9896551724137931
+  },
+  "at_work_for_pay": {
+   "n": 639,
+   "majority": 0.5602503912363067,
+   "model": 0.8888888888888888,
+   "macro_recall": 0.904758083563424,
+   "coverage_95": 0.5696400625978091,
+   "agreement_95": 0.9752747252747253
+  },
+  "attended_school_since_mar_1_1940": {
+   "n": 677,
+   "majority": 0.7651403249630724,
+   "model": 0.9113737075332349,
+   "macro_recall": 0.905334869449702,
+   "coverage_95": 0.7104874446085672,
+   "agreement_95": 0.9875259875259875
+  },
+  "citizenship_if_foreign_born": {
+   "n": 435,
+   "majority": 0.9747126436781609,
+   "model": 0.993103448275862,
+   "macro_recall": 0.6325471698113208,
+   "coverage_95": 0.9839080459770115,
+   "agreement_95": 0.9953271028037384
+  },
+  "class_of_worker": {
+   "n": 503,
+   "majority": 0.35984095427435386,
+   "model": 0.7813121272365805,
+   "macro_recall": 0.6061259229222633,
+   "coverage_95": 0.3797216699801193,
+   "agreement_95": 0.9633507853403142
+  },
+  "color_or_race": {
+   "n": 664,
+   "majority": 0.9653614457831325,
+   "model": 0.9984939759036144,
+   "macro_recall": 0.999219968798752,
+   "coverage_95": 0.9969879518072289,
+   "agreement_95": 0.9984894259818731
+  },
+  "deduction_share": {
+   "n": 23,
+   "majority": 1.0,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 1.0,
+   "agreement_95": 1.0
+  },
+  "deductions_made_1939": {
+   "n": 20,
+   "majority": 0.9,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 1.0,
+   "agreement_95": 1.0
+  },
+  "had_a_job": {
+   "n": 624,
+   "majority": 0.9230769230769231,
+   "model": 0.9743589743589743,
+   "macro_recall": 0.6312528229448962,
+   "coverage_95": 0.7339743589743589,
+   "agreement_95": 0.9868995633187773
+  },
+  "has_social_security_number": {
+   "n": 29,
+   "majority": 0.9310344827586207,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 0.9655172413793104,
+   "agreement_95": 1.0
+  },
+  "highest_grade_completed": {
+   "n": 556,
+   "majority": 0.3723021582733813,
+   "model": 0.7266187050359713,
+   "macro_recall": 0.43907134856701324,
+   "coverage_95": 0.4370503597122302,
+   "agreement_95": 0.9670781893004116
+  },
+  "home_owned_or_rented": {
+   "n": 219,
+   "majority": 0.5570776255707762,
+   "model": 0.817351598173516,
+   "macro_recall": 0.820470703865733,
+   "coverage_95": 0.4840182648401826,
+   "agreement_95": 0.9622641509433962
+  },
+  "lives_on_farm": {
+   "n": 429,
+   "majority": 0.6060606060606061,
+   "model": 0.8135198135198135,
+   "macro_recall": 0.7283872166480861,
+   "coverage_95": 0.4219114219114219,
+   "agreement_95": 0.9723756906077348
+  },
+  "marital_status": {
+   "n": 666,
+   "majority": 0.43843843843843844,
+   "model": 0.9564564564564565,
+   "macro_recall": 0.7233187910384082,
+   "coverage_95": 0.918918918918919,
+   "agreement_95": 0.9852941176470589
+  },
+  "married_more_than_once": {
+   "n": 24,
+   "majority": 0.7916666666666666,
+   "model": 0.9166666666666666,
+   "macro_recall": 0.8736842105263158,
+   "coverage_95": 0.8333333333333334,
+   "agreement_95": 1.0
+  },
+  "other_income_50_plus": {
+   "n": 528,
+   "majority": 0.6420454545454546,
+   "model": 0.9053030303030303,
+   "macro_recall": 0.8384982853756454,
+   "coverage_95": 0.6723484848484849,
+   "agreement_95": 0.9971830985915493
+  },
+  "relationship_to_head": {
+   "n": 656,
+   "majority": 0.22103658536585366,
+   "model": 0.9222560975609756,
+   "macro_recall": 0.9067121083496691,
+   "coverage_95": 0.7896341463414634,
+   "agreement_95": 0.9806949806949807
+  },
+  "residence_1935_on_farm": {
+   "n": 658,
+   "majority": 0.5212765957446809,
+   "model": 0.6869300911854104,
+   "macro_recall": 0.7127421583203897,
+   "coverage_95": 0.19148936170212766,
+   "agreement_95": 0.9523809523809523
+  },
+  "seeking_work": {
+   "n": 625,
+   "majority": 0.928,
+   "model": 0.9824,
+   "macro_recall": 0.8304597701149427,
+   "coverage_95": 0.92,
+   "agreement_95": 0.991304347826087
+  },
+  "sex": {
+   "n": 675,
+   "majority": 0.5437037037037037,
+   "model": 0.96,
+   "macro_recall": 0.9717240071463505,
+   "coverage_95": 0.9111111111111111,
+   "agreement_95": 0.9869918699186991
+  },
+  "usual_class_of_worker": {
+   "n": 28,
+   "majority": 0.5,
+   "model": 0.7857142857142857,
+   "macro_recall": 0.5933333333333334,
+   "coverage_95": 0.5,
+   "agreement_95": 1.0
+  },
+  "veteran": {
+   "n": 31,
+   "majority": 0.8709677419354839,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 0.967741935483871,
+   "agreement_95": 1.0
+  },
+  "veteran_father_dead": {
+   "n": 32,
+   "majority": 1.0,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 1.0,
+   "agreement_95": 1.0
+  },
+  "war_or_military_service": {
+   "n": 31,
+   "majority": 1.0,
+   "model": 1.0,
+   "macro_recall": 1.0,
+   "coverage_95": 1.0,
+   "agreement_95": 1.0
+  }
+ }
+}

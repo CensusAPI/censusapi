@@ -1,0 +1,360 @@
+%% census-reader.10/main.tex — revised by anvil:paper (paper-revise), 2026-08-01.
+%% Minimal two-sentence correction pass over census-reader.9 (41/44,
+%% advance: true, but 2 audit critical flags), continuing the
+%% operator-sanctioned #63 bundle. Both fixes are confined to the §4.5
+%% "Label provenance" area: (1) the cell-miss inventory now matches the
+%% per-item record's crop filenames (two name fields, two relationship
+%% cells, the household-visitation-number cell — no occupation or age cell
+%% is a miss); (2) the per-kind-floor caveat's stratum quota is now
+%% scale-qualified (~60k at the tool's default 200k target, ~77k at
+%% Experiment 1b's realized 248k) and the source's "likely" hedge is
+%% restored. No measured number changed; v9's corrected matrix and all
+%% derived claims carry over verbatim. See changelog.md for the
+%% item-by-item map. v8's correction provenance (issues #66/#68) is
+%% retained in the Correction paragraphs of the body text.
+%% Class: anvil-paper (default; author-year natbib). Plots are inline
+%% PGFPlots (\input{figures/*.tex}); source scripts with the same data live in
+%% figures/src/ for paper-figures. Figure 3's JPGs are evidence images
+%% (provenance in its caption), not script-generated.
+
+\documentclass{anvil-paper}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{patterns}
+\usepackage{multirow}
+
+\title{The Path to an Open Census Reading Model: Why Scale Loses to Domain Data on 1940s Handwriting, and How to Close the Gap}
+\author{Robb Walters \\ CensusAPI Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Full-count historical censuses are locked behind a transcription problem: roughly 3.7 billion handwritten cells per decade, priced at frontier-API rates from a $\sim$\$100k optimized floor to \$2.13M naive. We measure what the modern model spectrum actually delivers on 1940 United States census microfilm, from a 24\,MB census-trained CRNN to frontier vision--language models, under a common protocol. The domain-trained specialist wins on its own distribution --- 93\% edit-distance$\le$1 on in-domain word snippets, against 70\% for the best zero-shot open VLM (a figure that holds under two independent prompts) and $\sim$83\% for frontier APIs --- yet it is structurally incapable on bordered cell crops and covers only four field types. Two LoRA fine-tunes of olmOCR-2-7B on confidence-filtered census crops close most of that gap: an \$18 single-epoch run reaches 73.3\% edit$\le$1 on snippets, and a \$48 scaled run ($r{=}32$, two epochs, 248k crops) reaches 86.7\% on snippets --- above the frontier APIs' cross-protocol $\sim$83\% --- and 90.9\% on a 2{,}000-sample held-out census test, while reading the raw bordered cells the CRNN scores 0\% on (61.5\% edit$\le$1). The remaining 6.3-point snippet gap to the specialist is near-miss letterform confusion on hard cursive, two items on the 30-snippet benchmark. We also report a cautionary methodological result: a right-padding defect in an earlier evaluation harness silently zeroed short sequences, and the contaminated numbers reproduced exactly on rerun --- reproducibility confirmed determinism, not validity; all numbers here are the corrected left-padded re-measurement. We chart a concrete path to close the remaining gap --- index-aligned weak labels for all columns, classifier routing for mark-sense fields, and a two-tier deployment projected at \$38.5--75.5k per decade against a measured \$2.13M naive frontier-API baseline and its \$97.7k optimized floor.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The United States runs a full-count census every ten years and releases the manuscripts after 72 years. Each released decade is a national-scale table of handwritten answers: roughly 3.7 million page images for 1940, and on our measurements about 1{,}013 written cells per page that any transcription system must actually read --- on the order of $3.7$ billion cell reads per decade. Everything genealogists, economists, and demographers do with these records --- record linking across decades \citep{price2021combining,buckles2025breakthroughs}, mobility and mortality studies, family reconstitution --- sits downstream of that transcription step. Today the only complete indexes are proprietary or volunteer-built; an \emph{open}, reproducible, machine-generated index does not exist, and the binding constraint is neither imagery (NARA publishes the microfilm) nor demand, but the unit economics of reading cursive at national scale.
+
+Two recent developments make the economics look newly tractable, and they point in opposite directions. On one side, frontier vision--language models (VLMs) transcribe handwritten historical documents impressively well zero-shot, well enough that recent work reports them beating specialized HTR systems on archival manuscripts \citep{humphries2024unlocking,crosilla2025benchmarking}. On the other, the BYU Family History Technology Lab released CENSUS-HWR \citep{joshi2023census}, a 1.8M-crop census handwriting dataset with a trained 24\,MB Flor-CRNN \citep{desousaneto2020htr} whose supervision came not from manual labeling but from aligning an existing human-made index back onto the images. Which side wins on census microfilm --- and at what price per decade --- has not been measured under a common protocol. This paper measures it, intervenes on the result, diagnoses what remains, and lays out the path the measurements select.
+
+We want to be explicit about what this paper is not. It is not a victory claim: our fine-tuned models do \emph{not} beat the census-trained CRNN on its home distribution (Section~\ref{sec:experiment}), though the scaled fine-tune comes within two items of it. The contribution is the complete, measured path: where every model class actually stands on this material, what small targeted fine-tunes move and what they do not, what the remaining deficit actually consists of, and what it costs to finish the job. Concretely:
+
+\begin{itemize}
+  \item \textbf{A cross-scale measurement.} We evaluate thirteen engines --- conventional OCR, IAM-trained transformers, the census-trained CRNN, the 2025--26 wave of open OCR-specialist VLMs, and three frontier API models --- on the same 1940 microfilm cells with the same normalization and scoring (Section~\ref{sec:measurement}). The 24\,MB census-trained CRNN beats every zero-shot model up to frontier scale on in-domain word snippets (93\% edit$\le$1 vs.\ 70\% for the best open VLM and $\sim$83\% for frontier APIs), while frontier models win wherever context is available and the CRNN is structurally at 0\% on raw bordered cells and covers only four field types. Live API cost per page is measured alongside accuracy.
+  \item \textbf{A costed intervention, run twice.} An \$18, 4h35m LoRA fine-tune of olmOCR-2-7B on 200k confidence-filtered CENSUS-HWR crops with synthetic cell-border augmentation lifts same-protocol edit$\le$1 accuracy by +3.3 points on snippets and +22.0 points on a 2{,}000-sample held-out CENSUS-HWR test --- with far larger exact-match gains (23.3\% $\rightarrow$ 56.7\% and 32.8\% $\rightarrow$ 71.2\%) --- and a \$48 scaled rematch ($r{=}32$, two epochs, 248k crops) adds +13.4 more on snippets (86.7\%) and reaches 90.9\% on the held-out test. Both fine-tunes are functional on the raw bordered cells the CRNN cannot read at all (Section~\ref{sec:experiment}, Table~\ref{tab:exp1}).
+  \item \textbf{A measured protocol defect.} Earlier internal reports of the fine-tuning experiment were contaminated by an evaluation-harness defect: right-padded batched generation with a decoder-only VLM silently returns an empty string for every sequence shorter than its batch maximum --- and the contaminated numbers reproduce \emph{exactly} on rerun under the defective protocol. We document the defect, the corrected left-padded re-measurement of every arm, and a padding-robustness asymmetry between the two adapters (Section~\ref{sec:protocol}).
+  \item \textbf{A diagnosis.} The corrected per-item record shows the fine-tuned models' remaining snippet misses are near-miss letterform confusions on hard cursive (\texttt{hannon} for \emph{harmon}, \texttt{waller} for \emph{walls}), not junk output or a systematic field-type failure; what caps deployment is the corpus's four-field-type breadth and index-derived label provenance, not model capacity (Section~\ref{sec:diagnosis}).
+  \item \textbf{The path.} The diagnosis converts directly into a plan (Section~\ref{sec:path}): extend the corpus by aligning the existing human-made 1940 index onto cell crops --- the same supervision recipe that built CENSUS-HWR, generalized to all columns; route single-character and checkbox columns to a dedicated classifier, since every OCR-family engine fails them; and deploy two-tier, with bulk specialist inference (a provisional \$1--2k for the 3.7B-cell decade) and VLM repair on flagged pages --- a projected \$38.5--75.5k per decade in total, against the API route's $\sim$\$100k optimized floor.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Census transcription at scale.} The closest prior work is CENSUS-HWR \citep{joshi2023census}: 1.8 million word-level crops from U.S. census microfilm, labeled by aligning the human-made index to the images, with released weights for an HTR-Flor CRNN \citep{desousaneto2020htr} trained on four field types (surnames, education, occupation, industry). It supplies our strongest baseline, our fine-tuning corpus, and the supervision recipe our path section generalizes. Notably, CENSUS-HWR's authors overlap with the Census Tree program \citep{price2021combining,buckles2025breakthroughs}, which built 700M+ cross-census record links from genealogy data and machine learning --- the downstream consumer that motivates a complete open index in the first place. The largest end-to-end production precedent for nominal-list census HTR is the French Socface program \citep{boillet2024socface}: a national-scale pipeline over the complete French nominal census lists of 1836--1936 --- twenty censuses of free-text handwritten household tables, structurally close to 1940 U.S. schedules --- with page-level handwritten table recognition including household grouping, in production deployment (450{,}000+ departmental-archive images at the time of its report). Its supervision, however, is a purpose-built collaborative annotation campaign, not index alignment. City-scale pipelines fill out the cluster: recognition and information extraction over the handwritten Paris census tables of 1926--1936 \citep{constum2022recognition}, and an end-to-end pipeline over the Lausanne censuses of 1805--1898 \citep{petitpierre2023end}. In the Socface lineage, \citet{tarride2023key} perform joint HTR and key--value extraction over full handwritten pages in a single transformer --- the page-level alternative to our crop-then-read design. The Norwegian 1950 census's Occode pipeline \citep{pedersen2021lessons,pedersen2023more} transcribed 2.3 million handwritten occupation codes and remains the nearest precedent on the two architectural points our path section borrows: confidence-based routing of low-certainty reads to review, and the conclusion that constrained-vocabulary fields are classification rather than transcription --- their fields are numeric codes, where our matrix covers free-text cursive, adds the VLM tier, and generalizes their verification routing to a frontier-API repair tier. Two things separate our path from this entire production cluster: every member of it paid for coverage with a manual annotation campaign, whereas our path --- like CENSUS-HWR's own construction --- derives weak labels from an existing complete human-made index; and none of it measures the modern generalist spectrum, open VLMs through frontier APIs, against a domain specialist on the same cells, or reports cost-at-scale economics. On the industrial side, Ancestry and FamilySearch operate production handwriting-indexing pipelines at exactly this scale, but to our knowledge no citable technical publication describes them; we treat the 1940 FamilySearch volunteer index purely as a data source.
+
+\paragraph{The HTR lineage.} The specialist side of our matrix descends from CTC training \citep{graves2006connectionist} and the CRNN architecture \citep{shi2015end}, through the gated-CNN HTR-Flor variant \citep{desousaneto2020htr} that CENSUS-HWR trains. IAM \citep{marti2002iam} and the ICFHR READ benchmark \citep{sanchez2016icfhr2016} define the standard evaluation lineage for handwritten text recognition; TrOCR \citep{li2021trocr} is the strongest widely used transformer HTR model in that lineage, and its IAM-centric training is precisely why it collapses on our material (Section~\ref{sec:measurement}): its measured 0--13\% edit$\le$1 on microfilm-era cursive is the quantitative form of the domain-shift argument. Start-Follow-Read \citep{wigington2018start} extends the family to end-to-end full-page recognition, and Kraken v5 \citep{kiessling2026version} is the current humanities ATR workhorse. Relative to this cluster our contribution is measurement, not architecture: we show the 24\,MB census-trained member of the family beats every zero-shot model up to frontier scale on its own distribution, while its CTC label universe caps it at zero on bordered cells and uncovered fields --- the asymmetry the whole paper turns on.
+
+\paragraph{VLM-OCR and LLM transcription of historical documents.} Every open engine in our matrix has a technical report: olmOCR \citep{poznanski2025olmocr} (our fine-tuning base, itself a document-OCR fine-tune of Qwen2.5-VL \citep{bai2025qwen2}), Qwen3-VL \citep{bai2025qwen3}, GOT-OCR 2.0 \citep{wei2024general}, DeepSeek-OCR \citep{wei2025deepseek}, PaddleOCR-VL \citep{cui2025paddleocr}, HunyuanOCR \citep{team2025hunyuanocr}, and Tesseract \citep{smith2007overview} as the conventional baseline. The closest published claim to ours is that of Humphries et al.\ \citeyearpar{humphries2024unlocking}, who report frontier LLMs \emph{beating} specialized HTR (Transkribus) on 18th/19th-century English manuscripts; \citet{crosilla2025benchmarking} benchmark LLM transcription more systematically. Our results complicate rather than contradict that finding: on full-context cells our frontier numbers agree with their direction (VLMs win when context is available), but on isolated in-domain word crops the census-trained CRNN decisively beats every zero-shot model including frontier VLMs. Their conclusion does not survive the move from prose manuscripts to structured tabular microfilm --- and cost, roughly \$100k of API spend for a 3.7B-cell decade even after aggressive optimization, is a gate their corpus-scale evaluations never hit.
+
+\paragraph{Adaptation and augmentation.} LoRA \citep{hu2021lora} grounds the fine-tuning method. Synthetic augmentation for HTR goes back at least to \citet{wigington2017data}, the precedent for our cell-border/contrast/rotation augmentation; generative handwriting synthesis \citep{fogel2020scrabblegan} is the natural extension if augmentation alone proves insufficient. The weak-supervision idea we scale up needs no additional theory citation: CENSUS-HWR itself is, to our knowledge, the sole verified index-as-weak-labels precedent on census material --- Occode, its nearest national-scale relative, instead built its training labels from professional manual transcription (a transcribed 2\% sample plus manually validated model labels) \citep{pedersen2021lessons}, and contributes the routing and classification lessons cited above rather than the supervision recipe.
+
+\section{The Measurement: A 13-Engine Matrix on 1940 Microfilm}
+\label{sec:measurement}
+
+\subsection{Setup}
+\label{sec:setup}
+
+All measurements use 1940 U.S. census microfilm processed by our open-source pipeline (see Code and Data Availability), which registers the printed form layout to each page image (18/18 pages of the test enumeration district registered correctly, 0.4\,s each), crops cells, and records full per-cell provenance. The test unit is enumeration district (ED) 53-51 (Livingston County, Illinois): 18 pages, 31{,}608 addressable cells, of which 25{,}056 are readable (the rest are office-use code boxes and printed line-number margins, never sent to any engine). An ink gate resolves 27.3\% of readable cells as genuinely blank at no model cost; what remains is a measured 1{,}013 written cells per page. Two benchmarks give complementary views:
+
+\begin{description}
+  \item[Benchmark A --- ground-truth cells.] 18 hand-verified cells from a household on frame 01077, confirmed cell-by-cell against the NARA image: names, relationships, sexes, ages, and a household number. Frontier API configurations are graded on all 18 through the pipeline; local engines are graded on the 13 raw bordered handwriting crops among them. These cells carry printed borders, grid-line fragments, and mixed field types --- the deployment distribution.
+  \item[Benchmark B --- in-domain word snippets.] 30 labeled surname snippets drawn from the CENSUS-HWR training distribution (word-level crops, 1930 microfilm, labels from the human index) --- the protocol that scores the released CENSUS-HWR weights, applied identically to every engine.
+\end{description}
+
+Both benchmarks apply the same normalization to prediction and label (the function is reproduced in Appendix~\ref{app:repro}) and report exact match and character edit distance $\le 1$ (``edit$\le$1'') on the normalized strings. Thirteen engines produced scores; two more (PaddleOCR-VL, DeepSeek-OCR) did not finish for harness/runtime reasons and are recorded as DNF, not as zeros. Frontier models are Anthropic's Claude Sonnet~5, Opus~5, and Fable~5, accessed 2026-07; no citable technical reports exist for these models, so we identify them by name and access date.\footnote{Prices at run time: Sonnet 5 \$2/\$10 per MTok (introductory), Opus 5 \$5/\$25, Fable 5 \$10/\$50. ``Effort'' throttles the models' always-on thinking, which bills as output tokens.}
+
+\subsection{Results}
+\label{sec:matrix-results}
+
+\begin{table}[t]
+\centering
+\caption{Benchmark B: 30 in-domain word snippets from the CENSUS-HWR distribution, identical scoring for all engines. The 24\,MB census-trained CRNN beats every zero-shot model tested, including frontier VLMs, at $\sim$\$0 marginal cost and a measured 12+ crops/s single-stream on CPU. The marginal-cost column gives the cost class of running each engine at scale; the size column gives parameter counts for the neural engines and, for the CRNN, its released weight-file size (24\,MB), the form its size is quoted in throughout this paper.}
+\label{tab:snippets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrl}
+\toprule
+Engine & Size & Exact & Edit$\le$1 & Marginal cost \\
+\midrule
+\textbf{CENSUS-HWR (Flor-CRNN)} & 24\,MB & \textbf{23/30 (77\%)} & \textbf{28/30 (93\%)} & $\sim$\$0 (CPU) \\
+Fable 5, effort=low, labeled batch & --- & 11/30 (37\%) & 25/30 (83\%) & API \\
+Sonnet 5, labeled batch & --- & 8/30 (27\%) & 25/30 (83\%) & API \\
+olmOCR-2-7B-1025 & 7B & 8/30 (27\%) & 21/30 (70\%) & GPU rental \\
+Nanonets-OCR2-3B & 3B & 6/30 (20\%) & 18/30 (60\%) & GPU rental \\
+Qwen2.5-VL-7B-Instruct & 7B & 6/30 (20\%) & 16/30 (53\%) & GPU rental \\
+Qwen3-VL-8B-Instruct & 8B & 3/30 (10\%) & 9/30 (30\%) & GPU rental \\
+GOT-OCR 2.0 & 0.6B & 4/30 (13\%) & 6/30 (20\%) & GPU rental \\
+TrOCR large-handwritten & 0.6B & 1/30 (3\%) & 4/30 (13\%) & $\sim$\$0 local \\
+HunyuanOCR & 1B & 0/30 & 0/30 & GPU rental \\
+TrOCR base-handwritten & 0.3B & 0/30 & 0/30 & $\sim$\$0 local \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Benchmark A: hand-verified ground-truth cells on frame 01077, with live measured API cost per page for the frontier configurations. The top block (local engines) is graded on the 13 raw bordered handwriting crops (Tesseract, the Tier-1 pipeline baseline, on all 18 cells); the bottom block (frontier pipeline configurations) is graded on all 18 cells --- the ``graded on'' column carries each row's denominator. ``Labeled batching'' interleaves a text label before each image; see Section~\ref{sec:findings}.}
+\label{tab:cells}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Configuration & Graded on & Exact & Edit$\le$1 & \$/page \\
+\midrule
+Tesseract (Tier-1 baseline) & 18 cells & 0/18 & 0/18 & $\sim$\$0 \\
+TrOCR large-handwritten, zero-shot & 13 crops & 0/13 & 0/13 & $\sim$\$0 \\
+CENSUS-HWR CRNN & 13 crops & 0/13 & 0/13 & $\sim$\$0 \\
+olmOCR-2-7B (best open) & 13 crops & 4/13 & 8/13 (62\%) & GPU \\
+\midrule
+Sonnet 5, unlabeled batching & 18 cells & 8/18 (44\%) & 10/18 (56\%) & \$0.99 \\
+Sonnet 5, labeled batching & 18 cells & 12/18 (67\%) & 16/18 (89\%) & \$1.03 \\
+Sonnet 5, labeled, effort=low & 18 cells & 11/18 (61\%) & 14/18 (78\%) & \$0.89 \\
+Opus 5, labeled & 18 cells & 12/18 (67\%) & 13/18 (72\%) & \$3.08 \\
+Fable 5, labeled & 18 cells & 13/18 (72\%) & 16/18 (89\%) & \$1.95 \\
+\textbf{Fable 5, labeled, effort=low} & 18 cells & \textbf{14/18 (78\%)} & \textbf{18/18 (100\%)} & \textbf{\$1.38} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:snippets} and~\ref{tab:cells} carry the headline asymmetry. On its own distribution (Benchmark B), the census-trained CRNN is the best engine tested: 77\% exact and 93\% edit$\le$1, at effectively zero marginal cost and 12+ crops/s on CPU. The best zero-shot open model, olmOCR-2-7B --- itself a document-OCR fine-tune of Qwen2.5-VL --- reaches 70\% edit$\le$1 where its own base model gets 53\%; the frontier VLMs plateau at 83\% edit$\le$1 and well below the specialist on exact match. Fine-tuning toward the domain is worth more than parameters at every scale tested. On the deployment distribution (Benchmark A), the picture inverts: the CRNN scores 0/13 --- a structural failure analyzed below --- while the best frontier configuration (Fable 5 at effort=low with labeled batching) reads 78\% exactly and 100\% within one character, at a measured \$1.38 per page.
+
+\subsection{Findings}
+\label{sec:findings}
+
+\paragraph{The CRNN's 0/13 on cells is structural, not incidental.} CENSUS-HWR contains exactly four field types (surnames, education, occupation, industry). Benchmark A's cells --- full name cells, ages, sexes, relationships, on raw crops with printed borders --- are outside its label universe, and a CTC model \citep{graves2006connectionist} snaps out-of-distribution input onto its trained vocabulary: \texttt{Wife} $\rightarrow$ \texttt{labor}, \texttt{57} $\rightarrow$ \texttt{c-1}. Our own first pass misread this as model failure; disentangling it required Benchmark B, on which the same weights are the best engine tested. The lesson generalizes: a specialist's evaluation is only meaningful relative to its label universe, and its deployment ceiling is set by coverage, not accuracy.
+
+\paragraph{IAM-trained transformers do not transfer.} TrOCR-large manages 3\% exact / 13\% edit$\le$1 on fair in-domain snippets (and 0\% on cells), pulling microfilm-era cursive toward modern dictionary words (\texttt{willioms} $\rightarrow$ \texttt{millions}). Census-specific training beats architecture, decisively. Nor are the 2025--26 open OCR specialists a shortcut: they are tuned for printed documents, tables, and formulas, and either underperform their own general-purpose bases on this material or fail outright (HunyuanOCR's zero is genuine --- verified against its raw predictions --- and Qwen3-VL underperforms its 2.5 predecessor on degraded microfilm; newer is not monotonically better on this domain).
+
+\paragraph{Frontier VLMs win on context, not letterforms.} The frontier models' Benchmark A advantage (89--100\% edit$\le$1) comes from richer cell content and page context, not superior letterform reading --- with context stripped away on Benchmark B they fall to 83\% edit$\le$1, ten points under the specialist. This is the same direction Humphries et al.\ \citeyearpar{humphries2024unlocking} report on archival prose, and it delimits where their conclusion holds: given context, VLMs beat specialists; on isolated structured crops, the domain-trained specialist wins.
+
+\paragraph{Attribution, not reading, was the largest single error source.} Sending batched images with a trailing list of cell IDs produced off-by-one misattribution that dominated all other error; interleaving a text label before each image moved Sonnet 5 from 44\% to 67\% exact at unchanged cost --- worth more than any model upgrade tested.
+
+\paragraph{Sample size.} Benchmark A grades 18 cells and Benchmark B 30 snippets; adjacent rows differ by one or two items, so the orderings are directional rather than statistically settled. The decisions these tables support --- which engines to carry forward, that labeled batching is mandatory, that effort=low is safe --- are robust to that uncertainty; per-column accuracy claims are not, and we defer them to index-graded full-ED runs. The statistically load-bearing result in this paper is the 2{,}000-sample held-out evaluation in Section~\ref{sec:experiment}.
+
+\paragraph{Label noise caps every row.} Several CENSUS-HWR ``misses'' out-read the index label itself (predicted \texttt{williams} vs.\ label \texttt{willioms}, \texttt{merrill} vs.\ \texttt{merill}), so measured accuracy understates true accuracy for every engine --- an effect the original CENSUS-HWR authors also observed \citep{joshi2023census}.
+
+\section{The Intervention: Two LoRA Fine-Tunes of olmOCR-2-7B (\$18 and \$48)}
+\label{sec:experiment}
+
+\paragraph{Correction.} Earlier drafts and internal reports of this experiment carried base-model and LoRA numbers contaminated by an evaluation-harness defect: the harness never set \texttt{tokenizer.\allowbreak padding\_side}, and right-padded batched generation with a decoder-only VLM resumes decoding from the pad positions, so every sequence shorter than its batch maximum returned an empty string. The contaminated numbers reproduce \emph{exactly} on rerun under the defective protocol --- reproducibility confirmed determinism, not validity. Every number in this paper is the corrected left-padded re-measurement of every arm (base, Experiment~1, Experiment~1b) under one protocol; Section~\ref{sec:protocol} analyzes the defect and Appendix~\ref{app:repro} specifies the corrected protocol. This paper has not previously been published; the correction applies to earlier drafts and the project's internal run records, both of which are flagged in the public repository.
+
+The matrix leaves a specific engineering question: the best open VLM (olmOCR-2-7B, 70\% edit$\le$1 zero-shot on snippets) sits 23 points under the 24\,MB specialist, but unlike the specialist it is not structurally capped --- it reads bordered cells, uncovered field types, and free text. Can a small, cheap domain fine-tune close the accuracy gap while keeping that generality? We ran the experiment twice: \textbf{Experiment~1}, an \$18 single-epoch LoRA, and \textbf{Experiment~1b}, a \$48 scaled rematch run after Experiment~1's levers were identified.
+
+\subsection{Setup}
+
+\begin{description}
+  \item[Base model and method.] \texttt{allenai/olmOCR-2-7B-1025} (Qwen2.5-VL-7B architecture). LoRA \citep{hu2021lora} with $r{=}16$, $\alpha{=}32$ on the LLM's q/k/v/o/gate/up/down projections only --- 47.6M trainable parameters (0.57\%) --- vision tower frozen, bf16, gradient checkpointing, one epoch (3{,}094 steps).
+  \item[Prompt and padding.] Training and every corrected evaluation use a single generic transcription prompt, reproduced verbatim in Appendix~\ref{app:repro}, with \texttt{tokenizer.padding\_side='left'} --- the protocol findings of Section~\ref{sec:protocol} make both the prompt text and the padding configuration load-bearing.
+  \item[Data.] 200k CENSUS-HWR crops from the \emph{train split only}, confidence-filtered from a 787k pool and stratified (data-preparation seed 40): education 60{,}477, surname 60{,}476, occupation 60{,}476, industry 18{,}571 --- 2k of which are held out for validation (effective train: 198k). The 2{,}000-sample held-out test is drawn from the test split with seed 41 (Appendix~\ref{app:repro}).
+  \item[Augmentation.] 35\% of training samples are wrapped in synthetic cell borders, margins, grid lines, contrast shifts, and rotations --- targeting exactly the crop distribution on which the CRNN is structurally blind (Benchmark A's raw bordered cells), following the HTR augmentation precedent of \citet{wigington2017data}.
+  \item[Cost.] One rented H100 PCIe, 4h35m of training plus $\sim$1h setup and evaluation: $\approx$\$18 all-in.
+  \item[Experiment 1b (scaled rematch).] Same base model, prompt, normalization, and augmentation recipe; LoRA $r{=}32$, $\alpha{=}64$; two epochs (7{,}750 steps); 248k crops under the same 0.95 confidence filter (surname/occupation/education $\approx$30.9\% each, industry 7.4\%); $\sim$12h25m on one H100, $\approx$\$48. Four things changed at once relative to Experiment~1 --- rank, $\alpha$, epochs, and data volume --- so Experiment~1 $\rightarrow$ 1b deltas carry no single-factor attribution.
+\end{description}
+
+Experiment~1's training loss fell 1.12 $\rightarrow$ 0.035 (first to last logged point) and validation loss 0.097 $\rightarrow$ 0.032, monotonically, over the epoch (Figure~\ref{fig:loss}) --- no overfitting, and visible headroom at the one-epoch budget. Experiment~1b's validation loss halved again (0.105 $\rightarrow$ 0.016 over its two epochs); Section~\ref{sec:limitations} explains why we treat these curves as optimization telemetry only, never as external quality evidence.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/loss-curves.tex}
+  \caption{Experiment 1 training dynamics (log scale). Training loss falls 1.12 $\rightarrow$ 0.035 (first to last logged point) and held-out validation loss 0.097 $\rightarrow$ 0.032, monotonically, over a single epoch (3{,}094 steps, 200k samples, 1$\times$H100, 4h35m, $\approx$\$18). The curves show no overfitting: more data or epochs have headroom.}
+  \label{fig:loss}
+\end{figure}
+
+\subsection{Results}
+
+\begin{table}[t]
+\centering
+\caption{Experiment 1 and 1b results --- corrected left-padded re-measurement of every arm under one protocol (see the Correction note and Section~\ref{sec:protocol}). ``Base'' is olmOCR-2-7B under the same generic transcription prompt both LoRAs were trained on; its corrected snippet figure (70.0\% edit$\le$1) is consistent with the matrix's 70\% under a different prompt (Table~\ref{tab:snippets}). The CRNN column restates the specialist bar where one exists: measured on snippets and cells (Section~\ref{sec:measurement}). No comparable corpus-test bar exists --- the CENSUS-HWR paper reports CER only (see Section~\ref{sec:limitations}).}
+\label{tab:exp1}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark & Metric & Base & Exp.~1 (\$18) & Exp.~1b (\$48) & CRNN bar \\
+\midrule
+\multirow{2}{*}{Snippets ($n{=}30$)} & exact & 23.3\% & 56.7\% & \textbf{70.0\%} & 77\% \\
+ & edit$\le$1 & 70.0\% & 73.3\% & \textbf{86.7\%} & 93\% $\leftarrow$ not met \\
+\midrule
+\multirow{2}{*}{Raw bordered cells ($n{=}13$)} & exact & 30.8\% & \textbf{46.2\%} & \textbf{46.2\%} & 0\% \\
+ & edit$\le$1 & 53.8\% & \textbf{69.2\%} & 61.5\% & 0\% $\leftarrow$ met (functional) \\
+\midrule
+\multirow{2}{*}{CENSUS-HWR test (2k sample)} & exact & 32.8\% & 71.2\% & \textbf{75.9\%} & --- \\
+ & edit$\le$1 & 67.3\% & 89.3\% & \textbf{90.9\%} & n/a (CER only) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/exp1-bars.tex}
+  \caption{Experiments 1 and 1b, edit-distance$\le$1, corrected left-padded measurement of all arms. Against the corrected same-protocol base (70.0\% snippets, 67.3\% test), the \$18 Experiment~1 LoRA gains +3.3 and +22.0 points respectively, and the \$48 Experiment~1b LoRA reaches 86.7\% on snippets and 90.9\% on the 2{,}000-sample held-out CENSUS-HWR test. The census-trained CRNN bars (hatched) mark our measured specialist results; the snippet bar --- 28/30 $=$ 93\% edit$\le$1 in-domain --- is still not met (86.7\% vs.\ 93\%, two items), and the held-out-test panel carries no CRNN bar because the CENSUS-HWR paper reports CER only (Section~\ref{sec:limitations}). Both fine-tunes are functional on raw bordered cells where the CRNN is structurally 0\%; Experiment~1b's cell drop vs.\ Experiment~1 (61.5\% vs.\ 69.2\%, 8 vs.\ 9 of 13) is unattributed at $n{=}13$ (Section~\ref{sec:limitations}).}
+  \label{fig:exp1}
+\end{figure}
+
+Table~\ref{tab:exp1} and Figure~\ref{fig:exp1} give the corrected outcome, which we state plainly: \textbf{the 93\% bar is still not met, but the remaining gap is 6.3 points, not the $\sim$20 the contaminated record implied}.
+
+First, the corrected base is a far stronger control than earlier reports claimed: 70.0\% edit$\le$1 on snippets under the generic prompt, consistent with the matrix's 70\% for the same weights under its own census-context prompt (Section~\ref{sec:protocol}). Against that control, Experiment~1's edit$\le$1 gains are modest where the specialist bar lives (+3.3 points on snippets, to 73.3\%) and substantial on the corpus test (+22.0 points, to 89.3\%); its large, genuine gains are in \emph{exact match} (23.3\% $\rightarrow$ 56.7\% on snippets, 32.8\% $\rightarrow$ 71.2\% on the test) --- the \$18 LoRA mostly converts near-misses into exact reads rather than rescuing failures. Experiment~1b moves the top line: 86.7\% edit$\le$1 / 70.0\% exact on snippets and 90.9\% / 75.9\% on the 2{,}000-sample test --- the test numbers being the statistically load-bearing results in this paper. Cross-protocol, 86.7\% also sits above the frontier APIs' $\sim$83\% zero-shot snippet figure (Table~\ref{tab:snippets}), measured under a different prompt. Both arms are \emph{functional on raw bordered cells} where the CRNN is structurally at 0\% (Experiment~1 69.2\% edit$\le$1, Experiment~1b 61.5\%): the synthetic border augmentation transferred.
+
+Second, the CRNN was still not beaten on its home domain: 86.7\% vs.\ its measured 93\% on snippets is 26/30 vs.\ 28/30 --- two items on this small benchmark. (The corpus test carries no CRNN bar --- the original paper reports CER only (Section~\ref{sec:limitations}) --- so the 90.9\% stands as a base-vs.-LoRA result in its own right.) Every remaining Experiment~1b snippet miss is a near-miss letterform confusion --- \texttt{hannon} for \emph{harmon}, \texttt{buckt} for \emph{becket}, \texttt{waller} for \emph{walls}, \texttt{stevena} for \emph{sterens} --- not junk output; Section~\ref{sec:diagnosis} adds the label-provenance reasons this bar is hard for a corpus-trained student to clear at all. On cells, Experiment~1b's 61.5\% against Experiment~1's 69.2\% is 8 vs.\ 9 of 13: with four configuration changes at once and $n{=}13$, the drop is unattributed (Section~\ref{sec:limitations}). One robustness note worth recording: the two adapters differ sharply in padding robustness --- Experiment~1 scores 73.3\% snippets edit$\le$1 under \emph{both} padding sides, while Experiment~1b scores 20.0\% right-padded vs.\ 86.7\% left-padded (see the run record cited in Appendix~\ref{app:repro}) --- which is why the corrected protocol pins \texttt{padding\_side='left'} for every arm.
+
+\subsection{The protocol correction, and a native-prompt negative result}
+\label{sec:protocol}
+
+Two protocol facts govern how Table~\ref{tab:exp1} should be read.
+
+\paragraph{The padding defect.} Experiment~1's original evaluation harness never set the tokenizer's \texttt{padding\_side}, inheriting the model's shipped default (right). In batched generation with a decoder-only VLM, right-padding makes \texttt{generate()} resume from the pad positions, so every sequence shorter than its batch maximum emits an empty string --- and because image-token counts vary per item even under identical prompt text, nearly every batch is affected. Under that defective protocol the unadapted base collapsed to 13.3\% edit$\le$1 on snippets, which earlier drafts misread as extreme prompt sensitivity (complete with a mistaken \texttt{<tool\_call>}-fragment failure narrative); the corrected left-padded base scores 70.0\% under the generic prompt, \emph{consistent} with the matrix's 70\% for the same weights under a different census-context prompt. What earlier drafts hedged as a two-protocols caveat is, corrected, a corroboration: two independent prompt texts agree on the base model's zero-shot capability. The contaminated numbers reproduce exactly on rerun under the defective protocol.
+
+\paragraph{The native protocol, evaluated and refuted.} Earlier drafts flagged olmOCR-2's native document-OCR prompting as an unevaluated lever that might explain the base model's (contaminated) collapse. Experiment~1b evaluated it: the model's own protocol --- its document-OCR prompt verbatim, images resized to its 1288\,px page-rendering scale, mandated YAML front matter stripped before scoring by a unit-tested stripper, left-padded (Appendix~\ref{app:repro}) --- scores far \emph{worse} on isolated word crops than the generic prompt: base 10.0\% edit$\le$1 on snippets (vs.\ 70.0\% generic), 38.5\% on cells (vs.\ 53.8\%), and 43.0\% on a 300-row test prefix (vs.\ 67.3\%); the Experiment~1b adapter shows the same ordering (23.3\% vs.\ 86.7\% on snippets, 57.0\% vs.\ 90.9\% on the test prefix). The failures are confident hallucinations, not parse errors: raw outputs were inspected, and the base emits \texttt{Lunch}, \texttt{Chandler}, \texttt{Flanigan}, \texttt{Canada} for \emph{thom}, \emph{ausley}, \emph{harmon}, \emph{combs}. The hypothesis that the base was handicapped by a non-native prompt is not merely unverified --- on this material it is backwards.
+
+\subsection{Qualitative examples}
+\label{sec:qualitative}
+
+\begin{figure}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+ & & \multicolumn{4}{c}{olmOCR-2-7B output (verbatim)} \\
+\cmidrule(l){3-6}
+Image & Truth (label) & Zero-shot (matrix) & Base (generic) & Exp.~1 LoRA & Exp.~1b LoRA \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{(a) CENSUS-HWR word snippets --- the Benchmark~B distribution}} \\
+\addlinespace[2pt]
+\raisebox{-0.35\height}{\includegraphics[height=0.8cm]{figures/004952479_00088_24.jpg}} & \texttt{dickerson} & \texttt{Dickerson} & \texttt{Dickerson} & \texttt{dickerson} & \texttt{dickerson} \\
+\addlinespace[3pt]
+\raisebox{-0.35\height}{\includegraphics[height=0.8cm]{figures/004952479_00034_23.jpg}} & \texttt{thom} & \texttt{Thomson} & \texttt{Thomas} & \texttt{thorn} & \texttt{thom} \\
+\addlinespace[3pt]
+\raisebox{-0.35\height}{\includegraphics[height=0.8cm]{figures/004952479_00027_30.jpg}} & \texttt{willioms} & \texttt{Williams} & \texttt{Williams} & \texttt{willioms} & \texttt{willioms} \\
+\addlinespace[2pt]
+\midrule
+\multicolumn{6}{@{}l}{\emph{(b) Raw bordered cell crops --- the Benchmark~A distribution}} \\
+\addlinespace[2pt]
+\raisebox{-0.35\height}{\includegraphics[width=3.8cm]{figures/L44C7_name.jpg}} & \texttt{Gates, John} & \texttt{Gate John} & \texttt{Gate John} & \texttt{gales john} & \texttt{gates john} \\
+\addlinespace[3pt]
+\raisebox{-0.35\height}{\includegraphics[height=0.8cm]{figures/L42C11_age.jpg}} & \texttt{57} & \texttt{5-7} & \texttt{5-7} & \texttt{57} & \texttt{57} \\
+\bottomrule
+\end{tabular}
+\caption{Qualitative examples: the actual handwriting alongside verbatim model outputs, from the corrected left-padded re-measurement (predictions are scored after the normalization of Appendix~\ref{app:repro}; earlier drafts showed contaminated right-padded outputs here, several of which were spurious empty strings --- see the Correction note). ``Zero-shot (matrix)'' is olmOCR-2-7B under the matrix's shared census-context prompt (Tables~\ref{tab:snippets} and~\ref{tab:cells}); ``Base (generic)'' and the two LoRA columns are the corrected arms of Table~\ref{tab:exp1} under the generic transcription prompt. Section~\ref{sec:qualitative} ties each row to the measured claim it illustrates. \emph{Image provenance}: the word snippets in (a) are from the CENSUS-HWR dataset \citep{joshi2023census}, reproduced under its CC~BY~4.0 license; the cell crops in (b) were produced by our pipeline from public-domain NARA 1940 census microfilm (roll m-t0627-00837, frame 01077).}
+\label{fig:qualitative}
+\end{figure}
+
+Figure~\ref{fig:qualitative} shows five representative items --- the handwriting the models actually see, with each model's corrected output verbatim. Panel (a) carries the section's contrasts in miniature. Clean, legible cursive (\texttt{dickerson}) is read correctly under every protocol. The \texttt{thom} row shows the base model's real zero-shot behavior on hard cursive: it over-completes to a plausible common surname under \emph{both} text prompts (\texttt{Thomson} under the matrix's census-context prompt, \texttt{Thomas} under the generic prompt --- language-model-prior completions, and a small corroboration of Section~\ref{sec:protocol}'s two-prompt consistency), while Experiment~1 errs at the letterform level (\texttt{thorn}, an rn/m confusion --- the near-miss error class of this section's results) and Experiment~1b reads it exactly. (Under its native document-OCR protocol the same base weights hallucinate the unrelated word \texttt{Lunch} on this item --- Section~\ref{sec:protocol}.) The \texttt{willioms} row is the label-noise observation of Section~\ref{sec:findings} in a single item: the corpus label is itself a mis-transcription, the zero-shot generalist normalizes to the real surname \texttt{Williams} and is scored a miss, and both fine-tuned models reproduce the corpus's label distribution and are scored hits --- measured accuracy under- or over-states true accuracy depending on which behavior the metric rewards.
+
+Panel (b) shows the deployment distribution. The name cell (\texttt{Gates, John}) draws functional reads from every arm on exactly the bordered-crop input class where the CRNN is structurally at 0\% (Section~\ref{sec:findings}); Experiment~1b's \texttt{gates john} is exact after normalization. The age cell (\texttt{57}) is the item on which the correction bites hardest: earlier drafts reported empty strings from both Experiment~1 arms here and built a corpus-coverage diagnosis on them (``the model declines rather than guesses''). Those empty strings were the padding artifact. Corrected, the zero-shot base \emph{guesses} a near-miss (\texttt{5-7}, under both text prompts) and both LoRAs read the cell exactly --- CENSUS-HWR contains no numeric fields, yet the fine-tuned models read digits anyway (Section~\ref{sec:diagnosis}). These examples illustrate measurements already reported above; they introduce no new quantitative claims.
+
+\subsection{Diagnosis: what the corrected record does and does not say}
+\label{sec:diagnosis}
+
+Earlier internal reports diagnosed the residual deficit as label coverage, on the evidence that every failed digit, age, and single-character cell returned an empty string --- the model ``declining'' on field types the corpus lacks. That evidence was the padding artifact and the diagnosis built on it is refuted: corrected, both LoRAs read the benchmark's age cells (\texttt{57} and \texttt{24}) exactly, despite CENSUS-HWR containing no numeric fields at all, and the empty-string failure class does not exist. The corrected per-prediction record supports a narrower claim. On snippets, the remaining Experiment~1b deficit is two items at $n{=}30$, both near-miss letterform confusions on hard cursive (Section~\ref{sec:experiment}); on cells, the remaining misses are two multi-word name fields, two relationship words, and the two-digit household-visitation-number cell, and $n{=}13$ supports nothing finer. What survives of the coverage argument is \emph{breadth}, not a measured per-field failure: the corpus contains four field types, all word-like, so a model trained on it has never seen a birthplace, a house number, or a checkbox column, and its measured accuracy inherits the index's own label noise (the \texttt{willioms} row of Figure~\ref{fig:qualitative}). Meanwhile Experiment~1b's scaling result says capacity and data buy snippet and test accuracy (+13.4 and +1.6 points edit$\le$1 over Experiment~1) without touching the cell benchmark, and the loss curves showed headroom at every budget tried. Coverage remains the instrument for breadth --- the path section's first lever --- but it is no longer offered as the explanation of a failure class that the corrected record shows never existed.
+
+\paragraph{Label provenance bounds what the corpus can teach.} Three facts about the training corpus, recorded in both experiment run records, bound the CRNN comparison more deeply than letterforms do. First, roughly 69\% of the training signal is \emph{CRNN-distilled}: in CENSUS-HWR's own construction, only the name and date fields were human-transcribed --- the education, occupation, and industry labels were generated by the BYU model itself \citep{joshi2023census} --- and our training mix is education/occupation/industry-heavy, so on those fields the student trains against the teacher's answer key and cannot meaningfully beat the CRNN where the CRNN wrote the labels. Second, the human-labelled surname slice we do train on is the easiest $\sim$15\% of its pool: the 0.95 confidence floor sits well above the surname-confidence median of 0.879, so the filter selects a thin, easy tail of the 1.18M-crop surname pool, while the snippet benchmark draws from the broader distribution the training data does not represent. Third, the era mix is split: the surname crops are 1930 census, while the $\sim$69\% machine-labelled majority of the training mass is 1940 fields --- so the deployment target, raw 1940 cells, sits opposite the human-labelled slice. Read together with the per-item analysis above: near-miss letterforms are the \emph{visible} failure mode, but label provenance and the easy-slice selection effect bound what this corpus can teach at all --- the deeper case for the index-derived weak-label lever of Section~\ref{sec:path}. Nor do per-kind confidence floors, since added to the project's data-preparation tooling, undo the selection effect by themselves: an automatic per-kind floor search would likely still settle surname at 0.95 --- surname's $\ge$0.95 slice ($\sim$176k rows) exceeds its stratum quota at either scale ($\sim$60k at the tool's default 200k target, $\sim$77k at Experiment~1b's realized 248k) --- so the operative defenses are per-kind confidence logging, an explicit lowered surname floor (\texttt{--min-conf}), and hard-example allocation (\texttt{--hard-frac}), not the automatic floor alone.
+
+\section{The Path to an Open Census Reader}
+\label{sec:path}
+
+The measurements select a three-part plan: extend the labels, route the mark-sense fields, and deploy two-tier. None of it requires new research machinery; each part scales an already-validated mechanism.
+
+\subsection{Generalize the CENSUS-HWR recipe: index-aligned weak labels for all columns}
+
+CENSUS-HWR's own supervision came from aligning an existing human-made index to census images \citep{joshi2023census} --- but only for four field types. The 1940 census has a complete free volunteer index covering every person, i.e., a weak label for essentially every written cell, including all the field types the training corpus never covers: given names, birthplaces, house numbers, ages, and the other numeric columns. Our pipeline already performs the necessary layout registration (18/18 pages, 0.4\,s each, with sheet-side and row-phase recovery from the printed line-number margins), and our open-source index-to-crop alignment tooling exists and is validated on fixtures. The scaled labeling run is explicit future work --- it awaits the index extract, and nothing in this paper depends on its outcome --- but the recipe itself is not speculative: it is the same mechanism that built our fine-tuning corpus --- CENSUS-HWR remains its sole verified application at census scale, since even Occode, the nearest national-scale pipeline, paid for its labels with professional manual transcription \citep{pedersen2021lessons}. Diagnosis says coverage caps \emph{breadth} --- four field types cannot read a full census schedule --- and label provenance caps measured accuracy; this is the coverage instrument, and the loss curves say the model has headroom to absorb it.
+
+\subsection{Route single-character columns to a classifier}
+
+Sex, marital status, and the checkbox-like columns were weak for \emph{every} engine tested, from Tesseract to Fable 5. These are closed-vocabulary marks --- classification problems, not transcription problems --- and the form layout already types every column, so routing them to a dedicated lightweight classifier is a configuration change, not an architecture change. Occode reached the same conclusion for constrained-vocabulary fields \citep{pedersen2021lessons}.
+
+\subsection{Two-tier deployment economics}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/cost-comparison.tex}
+  \caption{Cost per 1940-census decade ($\sim$3.7M pages; measured 1{,}013 written cells/page $\approx$ 3.7B cell reads), log scale. Solid bars are measured; hatched bars are projections or estimates conditional on stated provisional inputs. Measured baseline: naive frontier-API transcription at the pipeline's actual batch size, \$0.5752/page $=$ \$2.13M. Composing the three measured levers (terse replies, cheaper model, column-selective escalation) reaches \$97{,}722 $\approx$ \$100k. The two-tier architecture --- bulk specialist inference plus frontier repair of flagged pages --- projects to \$75.5k (10\% flag rate) or \$38.5k (5\%); its bulk tier alone is \$1--2k for a CRNN-class model or an estimated \$10--20k for a 7B VLM (both provisional; see text).}
+  \label{fig:cost}
+\end{figure}
+
+The cost side of the matrix is as decisive as the accuracy side (Figure~\ref{fig:cost}). A live stub run measured the workload exactly --- 1{,}013 escalated cells per page --- so the API projection has no free parameters beyond token prices: naive frontier transcription of every written cell costs \$0.5752/page at the pipeline's actual batch size, i.e., \emph{\$2.13M for the 1940 national corpus}. Output tokens dominate at 66\% of that price, so batching is already spent; composing the three levers with real headroom (a terse reply format, a cheaper model, and escalating only the columns a name index needs) reaches \$97{,}722 --- the $\sim$\$100k floor of the API route.
+
+The two-tier architecture the measurements select inverts the spend. Bulk inference runs a census-fine-tuned specialist on rented GPUs: a CRNN-class model at CENSUS-HWR's measured 12+ crops/s on CPU budgets to \$1--2k for the whole decade (provisional on batched GPU throughput, with a stated falsification condition of $\sim$130 sustained crops/s); running a 7B VLM such as our fine-tune as the bulk engine instead scales the same GPU arithmetic to an estimated \$10--20k\footnote{Derivation, provisional like the \$1--2k figure: at its \$1{,}500 midpoint the CRNN budget buys $\sim$2{,}000 GPU-hours at $\sim$\$0.75/hr, which over 3.7M pages requires $\sim$520 sustained crops/s --- a $\sim$40$\times$ batching speedup over the CRNN's measured 12+ crops/s single-stream CPU rate. Assuming a batched 7B VLM sustains roughly one-tenth of that rate on the same hardware class, the GPU-hour budget scales by $\sim$10$\times$, to \$10--20k. Both bulk-tier figures await the sustained-throughput measurement of the planned GPU evaluation bundle.} --- still an order of magnitude under the API floor. Programmatic page grading (typed-column validation, household coherence, surname inheritance, ditto-chain consistency --- all local compute) then flags bad pages, and only those go to the frontier tier, which repairs them with full-page context --- exactly the axis where frontier models measurably win --- returning patches rather than retranscriptions. At Fable 5's measured \$1.38/page full-read ceiling and an estimated \$0.20/flagged page for patch repair, the decade projects to \$75.5k for a 10\% flag rate or \$38.5k at 5\%. The flag rate is the single most consequential unmeasured number: the break-even against the project's \$20--75k budget envelope is a $\sim$9.9\% flag rate. The fine-tunes' price tags --- \$18 for Experiment~1, \$48 for the scaled Experiment~1b, \$66 in total --- are what make this architecture cheap to iterate: the expensive part of an open census reader is not training, it is labels --- which the index supplies --- and repair volume, which the grader controls.
+
+\subsection{What closes the remaining 6.3 points}
+
+Of the four levers identified after Experiment~1, two have now been run or refuted, and the corrected record reorders what remains. (1) \emph{Weak labels for the uncovered columns} --- given names, birthplaces, digits, ages --- from the 1940 index: still the top lever, but its motivation is now field-type breadth and label provenance (Section~\ref{sec:diagnosis}), not the refuted empty-string field gap. (2) \emph{Training in olmOCR-2's native prompt format}: \textbf{closed}. Experiment~1b evaluated the native protocol and refuted it with a measured negative result --- on isolated word crops it is far worse than the generic prompt and fails as confident hallucination (Section~\ref{sec:protocol}). (3) \emph{More capacity and data}: \textbf{run}, as Experiment~1b ($r{=}32$, two epochs, 248k crops, $\approx$\$48) --- +13.4 points snippets edit$\le$1 and +1.6 on the held-out test over Experiment~1, with a $-$7.7-point drop on the $n{=}13$ cell benchmark that four simultaneous configuration changes leave unattributed. (4) \emph{Classifier routing} for the columns that are not transcription problems at all: unchanged, and still selected by the matrix's cross-engine evidence.
+
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+\paragraph{Small benchmark $n$.} Benchmark A grades 18 cells (13 for local engines) and Benchmark B 30 snippets; single-item differences move rows by 3--8 points, and we make no statistical claims on those orderings. The 2{,}000-sample held-out CENSUS-HWR evaluation is the load-bearing accuracy result (base 67.3\% $\rightarrow$ Experiment~1 89.3\% $\rightarrow$ Experiment~1b 90.9\% edit$\le$1); the small benchmarks are used directionally and for failure-mode analysis. In particular, the $n{=}13$ cell benchmark cannot distinguish Experiment~1b's 61.5\% from Experiment~1's 69.2\% (8 vs.\ 9 items), and we draw no conclusion from that gap.
+
+\paragraph{No word-level CRNN bar exists on the corpus test.} Our corpus-test numbers are measured on a 2{,}000-crop sample of the CENSUS-HWR test split; the original paper reports character error rate only (mean 4.65\% CER over 10-fold cross-validation) \citep{joshi2023census} --- a different metric on different splits, not directly comparable to word-level edit$\le$1 --- so we claim no CRNN comparison on the corpus test. That result stands as base-vs.-LoRA (67.3\% $\rightarrow$ 89.3\% $\rightarrow$ 90.9\%), and the only verified word-level CRNN bar in this paper is our own 28/30 $=$ 93\% snippet measurement.
+
+\paragraph{Label noise bounds measured accuracy from below.} Index-derived labels are themselves imperfect; several apparent misses out-read their labels. Measured accuracy therefore understates true accuracy by an unquantified margin --- for every engine, so relative comparisons survive, but absolute numbers are floors.
+
+\paragraph{Evaluation-harness contamination as a threat to validity.} Earlier drafts of this paper, and the internal run records behind them, carried Experiment~1 numbers contaminated by the right-padding harness defect of Section~\ref{sec:protocol} --- and those numbers reproduced \emph{exactly} on rerun under the defective protocol, so reproduction alone would never have caught the error. We treat this as the paper's standing threat-to-validity lesson: a deterministic harness reproduces its own defects. Relatedly, training-time evaluation loss is not an external quality signal here: Experiment~1b's validation split shares the training distribution's 0.95 confidence floor and 69\% machine-label mix, and its eval loss halved relative to Experiment~1 (0.032 $\rightarrow$ 0.016) during the same period in which the contaminated benchmark scores had collapsed --- the two signals are uncoupled. Only the held-out benchmark measurements are treated as quality evidence in this paper.
+
+\paragraph{Cost projections carry stated provisionality.} The \$2.13M naive figure and the \$97{,}722 lever-composed figure derive from a measured workload and current token prices; the \$1--2k and \$10--20k bulk-tier figures are provisional on sustained GPU throughput, and the two-tier totals hinge on an unmeasured flag rate with a stated $\sim$9.9\% break-even. We flag each as such where quoted.
+
+\paragraph{Single-district, single-decade scope.} All cell-level measurements come from one 1940 Illinois enumeration district (chosen partly for a consistent enumerator hand --- an honest floor, not a hard case) plus CENSUS-HWR's 1930-era snippets. End-to-end error rates graded against the full FamilySearch index, across enumerators and image-quality strata, are pending the index extract and are explicitly not claimed here.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On 1940 census microfilm, a 24\,MB census-trained CRNN beats every zero-shot model up to frontier scale on its own distribution --- 93\% edit$\le$1 against 70\% for the best open VLM and $\sim$83\% for frontier APIs --- while remaining structurally blind outside four field types and unable to read a raw bordered cell. Two LoRA fine-tunes of olmOCR-2-7B close most of the gap: \$18 buys 73.3\% edit$\le$1 on snippets and 89.3\% on a 2{,}000-sample held-out test, and \$48 more buys 86.7\% and 90.9\% (Section~\ref{sec:experiment}) --- with generality onto the bordered cells the CRNN cannot read at all. The 93\% bar stands unmet by 6.3 points --- two items on the 30-snippet benchmark --- and every remaining miss is a near-miss letterform confusion on hard cursive, while the corpus's four-field coverage still caps what a deployed reader can attempt. The breadth gap is labels, and the 1940 index --- the same supervision source that built CENSUS-HWR --- covers every missing field type. With index-aligned weak labels, classifier routing for mark-sense columns, and a two-tier deployment projected at \$38.5--75.5k per decade against a $\sim$\$100k API floor and a measured \$2.13M naive baseline, an open model that surpasses the domain-trained baseline is a data-engineering program with measured components, not a research bet. The scaled weak-labeling run and the index-graded full-district evaluation are the next measurements, and this paper's matrix is the yardstick they will be scored against. One methodological result travels beyond census reading: a right-padding defect in a batched decoder-only evaluation harness silently zeroed every short sequence, the contaminated numbers reproduced exactly on rerun, and only re-measurement under a corrected protocol exposed them --- reproducing a number is a determinism check, and validity has to be earned separately.
+
+\section*{Code and Data Availability}
+\label{sec:availability}
+
+The pipeline (layout registration, cell cropping, provenance recording), the benchmark harnesses, and all run records behind the numbers in this paper are public at \url{https://github.com/CensusAPI/censusapi}. The Experiment 1 training and evaluation scripts, trainer state, and per-prediction evaluation results live in the same repository, under the directory \texttt{docs/\allowbreak experiments/\allowbreak 2026-07-31-\allowbreak exp1-\allowbreak olmocr2-lora/} (its README carries the correction notice); Experiment 1b's scripts, the corrected evaluation harness (\texttt{eval\_exp1b\_v2.py}), the corrected per-prediction results for every arm, and the retained contaminated results live under \texttt{docs/\allowbreak experiments/\allowbreak 2026-07-31-\allowbreak exp1b-\allowbreak olmocr2-lora/}. CENSUS-HWR (data and released CRNN weights) is distributed by its authors \citep{joshi2023census}; the 1940 census imagery is published by NARA.
+
+\appendix
+
+\section{Reproducibility Details}
+\label{app:repro}
+
+\paragraph{Correction and the corrected harness.} Earlier drafts and internal reports carried Experiment~1 numbers contaminated by a harness defect: \texttt{eval\_exp1.py} never set \texttt{tokenizer.padding\_side}, inheriting the model's shipped right-padding default, under which batched decoder-only generation returns an empty string for every sequence shorter than its batch maximum (Section~\ref{sec:protocol}). \textbf{\texttt{tokenizer.padding\_side='left'} is part of the evaluation protocol} for every corrected number in this paper. The corrected harness is \texttt{eval\_exp1b\_v2.py} (in the Experiment 1b directory named in Code and Data Availability), which pins left-padding, exposes \texttt{--padding-side} for the robustness control, and implements both protocol arms below; the contaminated right-padded results are retained beside the corrected ones for audit, and the contaminated numbers reproduce exactly when the harness is rerun right-padded.
+
+\paragraph{Training and evaluation prompt (generic arm).} LoRA training (both experiments) and every generic-arm evaluation (base control, Experiment~1, Experiment~1b, on all three benchmarks) use the following prompt, verbatim from \texttt{train\_lora.py}, \texttt{eval\_exp1.py}, and \texttt{eval\_exp1b\_v2.py}:
+\begin{quote}
+\texttt{Transcribe the handwritten text in this image.}\\
+\texttt{Respond with only the transcription, nothing else.}
+\end{quote}
+(a single line in the scripts, wrapped here for width).
+The matrix runs of Section~\ref{sec:measurement} instead use their own prompts, as detailed below; the corrected measurements show the two prompt texts \emph{agree} on the base model (70.0\% vs.\ 70\% edit$\le$1 on the same snippets) --- the mover behind the previously reported 13.3\%-vs.-70\% split was the padding defect, not the prompt text (Section~\ref{sec:protocol}).
+
+\paragraph{Matrix protocol (Section~\ref{sec:measurement}).} The frontier-API rows of Table~\ref{tab:cells} run through the pipeline's Tier-2 client under a versioned prompt, \texttt{1940-cell-read/v1}; the version string is recorded per run (and per cell in the provenance record), and the prompt template itself --- including the labeled-batching layout, which interleaves a text label naming each cell id immediately before its image in place of the original trailing id list (Section~\ref{sec:findings}) --- lives in \texttt{pipeline/tier2.py} in the public repository, the source of record for its exact text. The open-model rows were scored on rented GPUs by the evaluation harness under \texttt{eval/gpu/} in the same repository (\texttt{run\_eval.py} and its successor \texttt{eval2.py}), which adapts inference \emph{mechanics} to each engine family but runs the chat-template engines --- olmOCR-2 included --- under a single shared census-context transcription prompt; olmOCR-2's 70\% zero-shot figure was therefore measured under that shared prompt, which differs from Experiment~1's generic prompt in its text, not in its mechanics, and is not the model's native document-OCR prompting --- which Experiment~1b evaluates as a separate arm (next paragraph; refuted in Section~\ref{sec:protocol}). The per-engine prompt texts are in the harness source, the source of record, rather than reproduced here. Every row, matrix and Experiments~1/1b alike, is scored with the normalization function below.
+
+\paragraph{Native-protocol arm (Experiment 1b).} The native arm runs olmOCR-2's own document-OCR protocol: the prompt taken verbatim from the function \texttt{build\_no\_anchoring\_v4\_yaml\_prompt()} in \texttt{allenai/olmocr}'s \texttt{prompts.py}, images resized to 1288\,px on the longest side (the model card's page-rendering scale --- a deliberate large upscale of word crops), \texttt{max\_new\_tokens=192} (the protocol's mandated YAML front matter alone is $\sim$50--60 tokens), batch 8, left-padded. The front matter is stripped before scoring by \texttt{strip\_front\_matter()}, unit-tested against well-formed, truncated, fenced, and absent cases, with raw outputs retained in the results JSON; the postprocessing asymmetry between arms is deliberate --- only the native arm is instructed to emit front matter, and scoring it raw would misread the protocol as $\sim$0\%. The native arm's test column is the first 300 rows of the same seed-41 shuffle used by the 2{,}000-row generic runs --- a strict prefix, nested inside the larger sample rather than drawn separately.
+
+\paragraph{Software environment.} Experiment~1 (training and both evaluation arms) ran on a single rented H100 PCIe (Section~\ref{sec:experiment}) in a Python virtual environment layered over the instance's system CUDA stack, with library versions recorded at run time in the experiment's tracking log in the public repository (issue \#58): \texttt{torch} 2.7.0 (CUDA build), \texttt{transformers} 4.57.6, \texttt{numpy} 1.26.4, \texttt{pillow} 12.3. The training and evaluation scripts depend only on \texttt{transformers}, \texttt{peft}, and \texttt{torch} plus the imaging stack --- no training framework. Experiment~1b (training, the corrected re-measurement of all arms, and the native-protocol arm) ran on the same instance class under the same recipe; its scripts and logs live in its run-record directory (Code and Data Availability). The open-model matrix rows used the environment recipe pinned in \texttt{eval/gpu/README.md} (notably \texttt{transformers} 4.57.6 over each instance's system torch/CUDA); the two DNF rows in Section~\ref{sec:matrix-results} are environment-honest failures under that harness --- PaddleOCR-VL's remote code is incompatible with the transformers 4.57 mask API, and DeepSeek-OCR yields no output on the eager-attention path, requiring its vllm/flash-attention deployment stack --- recorded as DNF rather than zero.
+
+\paragraph{Seeds.} Data preparation --- confidence filtering and stratified sampling of the 200k training set and the 2k validation split --- uses seed 40; per-sample augmentation parameters are derived deterministically from that seed and the sample index. The 2{,}000-sample held-out test draw from the CENSUS-HWR test split uses seed 41; every corrected evaluation (Experiment~1, Experiment~1b, and base, generic and native arms alike) reuses that identical seed-41 shuffle --- the same 2{,}000 rows, with the native arm's test column its first 300 rows.
+
+\paragraph{Normalization and scoring.} Both prediction and label are normalized before scoring by the following function (verbatim from \texttt{eval\_exp1.py}, unchanged in the corrected \texttt{eval\_exp1b\_v2.py}; reformatted for line width):
+\begin{verbatim}
+def norm(s):
+    return " ".join(str(s).replace(",", " ")
+                          .replace("(X)", "")
+                          .split()).lower().rstrip(".!,)")
+\end{verbatim}
+That is: commas become spaces, the pre-printed \texttt{(X)} marker is removed, whitespace is collapsed, the string is lowercased, and trailing \texttt{.}\ \texttt{!}\ \texttt{,}\ \texttt{)} characters are stripped. Exact match and character-level Levenshtein distance (edit$\le$1 $\equiv$ distance $\le 1$) are computed on the normalized strings; the same normalization scores every engine in both benchmarks (Section~\ref{sec:setup}).
+
+\paragraph{Hyperparameters and hardware.} Fully specified in Section~\ref{sec:experiment}; the run record (config, trainer state, and per-prediction eval results) is in the repository path given in Code and Data Availability.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

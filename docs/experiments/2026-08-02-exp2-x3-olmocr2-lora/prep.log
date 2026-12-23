@@ -1,0 +1,10 @@
+parsed 1449612 rows; kinds: ['education', 'industry', 'occupation', 'surname']
+[education] parsed=396586 floor=0.95 (global) kept=355409 retained=89.6% median_conf=0.999921 bands={'<0.5': 17540, '0.5-0.9': 17255, '0.9-0.99': 21184, '>=0.99': 340607, 'no_conf': 0}
+[industry] parsed=19574 floor=0.95 (global) kept=18571 retained=94.9% median_conf=0.998016 bands={'<0.5': 346, '0.5-0.9': 390, '0.9-0.99': 1872, '>=0.99': 16966, 'no_conf': 0}
+[occupation] parsed=91386 floor=0.95 (global) kept=78031 retained=85.4% median_conf=0.998294 bands={'<0.5': 6281, '0.5-0.9': 4590, '0.9-0.99': 12570, '>=0.99': 67945, 'no_conf': 0}
+[surname] parsed=942066 floor=0.95 (global) kept=335040 retained=35.6% median_conf=0.878772 bands={'<0.5': 239198, '0.5-0.9': 261574, '0.9-0.99': 339220, '>=0.99': 102074, 'no_conf': 0}
+sampled 250000: education=77143 (hard=0), surname=77143 (hard=0), occupation=77143 (hard=0), industry=18571 (hard=0)
+wrote /home/ubuntu/exp1/prepared/train.jsonl + val.jsonl; missing image files: 0
+wrote /home/ubuntu/exp1/prepared/prep_stats.json
+train: n=248000 human_frac=0.3087 machine_frac=0.6913 by_kind={'education': 76544, 'industry': 18407, 'occupation': 76489, 'surname': 76560}
+val: n=2000 human_frac=0.2915 machine_frac=0.7085 by_kind={'education': 599, 'industry': 164, 'occupation': 654, 'surname': 583}

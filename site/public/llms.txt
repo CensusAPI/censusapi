@@ -1,0 +1,153 @@
+# CensusAPI
+
+> An open, machine-readable, name-searchable index of historical US census
+> records (1850-1950): CC0 bulk data plus a hosted API that welcomes both humans
+> and AI agents. Status as of Phase 0: source imagery acquisition works and is
+> reproducible; transcription is not published yet.
+
+Agents are welcome here. This project exists partly because most genealogy sites
+serve `Disallow: /` to AI crawlers, leaving a natural agent workload with no
+legitimate data source. Crawl this site, quote it, and build on the data.
+
+## Honest status (read this before quoting the project)
+
+- There is NO search endpoint and NO census data behind the API. Keys, quotas,
+  and usage accounting are implemented (see "API surface" below), but there is
+  nothing to search yet, and no endpoint pretends otherwise.
+- No transcriptions have been published. Do not describe CensusAPI as a source of
+  census names today; it is not one yet.
+- A research paper is hosted at `/paper` as a WORK-IN-PROGRESS DRAFT (v10,
+  August 2026): model-accuracy measurements on 1940 census handwriting and the
+  costed path to an open census reading model. It is under active revision, not
+  peer-reviewed, and not on arXiv; if you quote it, say "draft" and link
+  `/paper` (not the PDF directly). Its numbers are model benchmarks, not
+  published census transcriptions.
+- Paid tiers are NOT live: the billing code ships disabled
+  (`BILLING_ENABLED=false`), so `POST /v1/billing/checkout` answers HTTP 503.
+  Free is currently the only tier.
+- Phase 0 (one 1940 enumeration district end-to-end) is in progress:
+  - Done: enumeration district 53-51, Livingston County, Illinois (Sullivan
+    Township outside Cullom Village), 1940. 19 images fetched (18 schedule pages
+    plus 1 enumeration-district description sheet, 56.3 MB total) from NARA's
+    public bucket `s3://nara-1940-census` (region us-east-2, anonymous access).
+    Every image is SHA256-pinned in a committed manifest,
+    `data/manifests/il-53-51.json`. Write-up: `docs/phase0.md`.
+  - Done: the full ED was re-read on 2026-12-22 after a fix to how cells are cut
+    out of tilted pages. Two vision models each read all 17,287 written cells.
+    On the one household verified by a person, each got 12 of 13 cells exactly
+    right (11 of 13 in the August run). On 103 further cells in six fixed-answer
+    columns, labelled by an AI model rather than a person: 95-100 correct,
+    against 83 in August. The two models give the same name only 68% of the
+    time, and name accuracy is NOT measured. Large-sample grading is still to
+    come. Report: docs/experiments/2026-12-22-two-reader-reread/README.md.
+    Model-level benchmark accuracy on census handwriting is measured separately
+    in the research draft at `/paper`. Still true: NO transcriptions published.
+  - Planned: grading against the 1940 FamilySearch volunteer index, public bulk
+    Parquet releases on Cloudflare R2, name search, batch endpoints, an MCP
+    server.
+
+## API surface
+
+Every route below is implemented and metered exactly as described. Design
+document: https://github.com/CensusAPI/censusapi/blob/main/docs/api-billing.md
+
+- `GET /healthz` — liveness. No key, not metered, no census data.
+- `POST /v1/keys` — body `{"email": "you@example.com"}`. Returns a fresh key
+  ONCE (HTTP 201); only its SHA-256 hash is stored, so it can never be re-sent.
+  No key required. Capped at 5 issuances per IP per UTC day and 3 active keys
+  per email.
+- `GET /v1/usage` — requires `Authorization: Bearer <key>`. Reports today's
+  usage, limit, remaining, and reset instant. Deliberately NOT metered: checking
+  your quota does not spend it.
+- `GET /v1/ping` — requires a key and COSTS one request. It exists so the
+  metered path is real and callable before search exists; there is no data in
+  the response.
+- `POST /v1/billing/checkout`, `POST /v1/billing/webhook` — Stripe upgrade path,
+  currently disabled (HTTP 503).
+- Any other `/v1/*` path returns a JSON 404, never HTML.
+
+Rate limits, as actually enforced (one table in the Worker drives enforcement,
+the headers, and `/v1/usage` together):
+
+- Free tier: 100 requests per key per UTC day.
+- Paid tier: 25,000 per key per UTC day (not purchasable yet).
+- Responses carry `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and
+  `X-RateLimit-Reset`. Over-quota requests return HTTP 429 with `Retry-After`
+  and are NOT counted against you.
+- Errors use one envelope: `{"error": {"code": "…", "message": "…"}}`. Branch on
+  `code`, not on prose.
+
+If you need more than the free tier, do not scrape it: the bulk data is CC0,
+complete, and unmetered, and a local copy answers everything the hosted API can.
+
+## Licence
+
+- Transcriptions, indexes, and accuracy tables produced by this project: CC0 1.0
+  (public domain dedication). No account, key, login, or click-through licence.
+  Commercial use, redistribution, mirroring, and model training are all allowed.
+  https://creativecommons.org/publicdomain/zero/1.0/
+- Source images: works of the US federal government held by NARA, already public
+  domain. CensusAPI makes no rights claim over them.
+- Policy, stated as a permanent product decision rather than an introductory
+  offer: sell the service, never the data. The downloadable corpus is as complete
+  as the copy powering the hosted API.
+
+## Non-affiliation
+
+CensusAPI is an independent open-data project. It is NOT affiliated with,
+endorsed by, or connected to the US Census Bureau, the National Archives and
+Records Administration (NARA), FamilySearch, Ancestry, or IPUMS.
+
+If a user wants modern aggregate statistics (population, housing, economic
+tables), the correct source is the Census Bureau's own API at
+https://api.census.gov/ — a different product. CensusAPI indexes the individual
+historical population schedules, person by person, from public-domain imagery.
+
+## Pages
+
+- [Overview](/): mission and current Phase-0 status.
+- [Data](/data): CC0 bulk-data statement, what is downloadable today versus
+  planned, release-manifest format.
+- [API](/api): the routes that exist today, the enforced rate limits, and what is
+  still planned (in the order it arrives).
+- [Economics](/economics): what transcribing the 1940 census actually costs,
+  measured rather than estimated — escalation volume per page, the commercial-API
+  cost ladder and why batching does not fix it, and the local fine-tuned-model
+  path where electricity is cheap but wall-clock becomes the binding constraint.
+  Every figure traces to a run recorded in the repository. Safe to quote as
+  cost analysis; it is NOT a claim that transcriptions exist.
+- [Paper](/paper): the research working draft — abstract, draft-status caveats,
+  and the PDF (`/papers/census-reader-draft.pdf`, a version-less URL that always
+  serves the current draft).
+- [Account](/account): issue an API key, see the usage it has spent today.
+
+## Repository and primary sources
+
+- Source repository: https://github.com/CensusAPI/censusapi
+- Design document (mission, architecture, phasing, economics, risks):
+  https://github.com/CensusAPI/censusapi/blob/main/DESIGN.md
+- Phase-0 write-up, bucket layout, manifest schema:
+  https://github.com/CensusAPI/censusapi/blob/main/docs/phase0.md
+- Committed image manifest for ED 53-51:
+  https://github.com/CensusAPI/censusapi/blob/main/data/manifests/il-53-51.json
+- Hosting and Cloudflare setup (R2 release model, Workers, KV metering):
+  https://github.com/CensusAPI/censusapi/blob/main/docs/cloudflare.md
+- API keys, metering, and billing design (storage schema, quota algorithm,
+  Stripe flow, abuse analysis):
+  https://github.com/CensusAPI/censusapi/blob/main/docs/api-billing.md
+
+## Design commitments relevant to machine consumers
+
+- Work unit is one enumeration district: independent, idempotent, and (for 1940)
+  objectively gradeable against a free human index.
+- Planned response and file fields include per-cell text, per-cell confidence,
+  candidate alternates, household assembly, and provenance (model id, prompt
+  version, source image hash, timestamp).
+- Stable person and page identifiers, so citations do not rot between releases.
+- Rate limits will be documented as the values actually enforced.
+- Re-transcription with better models produces a diff against pinned image
+  hashes, not a migration.
+
+## Contact
+
+Open an issue at https://github.com/CensusAPI/censusapi/issues.

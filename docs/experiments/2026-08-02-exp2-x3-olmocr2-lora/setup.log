@@ -1,0 +1,22 @@
++ python3 -m venv --system-site-packages /home/ubuntu/venv
++ /home/ubuntu/venv/bin/pip install -q --upgrade pip
++ /home/ubuntu/venv/bin/pip install -q transformers==4.57.6 'pillow>=10' 'numpy<2' sentencepiece einops peft accelerate
+WARNING: Error parsing dependencies of flatbuffers: Invalid version: '1.12.1-git20200711.33e2d80-dfsg1-0.6'
++ USE_TF=0
++ /home/ubuntu/venv/bin/python -
+torch 2.7.0 cuda True ngpu 8
+transformers 4.57.6 | peft 0.20.0 | accelerate 1.14.0 | numpy 1.21.5 | pillow 12.3.0
+imports OK
++ mkdir -p /home/ubuntu/exp1/data /home/ubuntu/exp1/bench /home/ubuntu/exp1/runs /home/ubuntu/exp1/prepared
++ nvidia-smi --query-gpu=name,memory.total --format=csv
+name, memory.total [MiB]
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
+NVIDIA A100-SXM4-40GB, 40960 MiB
++ echo SETUP_DONE
+SETUP_DONE

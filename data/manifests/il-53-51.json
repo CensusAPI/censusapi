@@ -1,0 +1,155 @@
+{
+  "schema": "censusapi/ed-image-manifest/v1",
+  "census_year": 1940,
+  "state": "il",
+  "state_name": "Illinois",
+  "ed": "53-51",
+  "county": "Livingston County",
+  "county_slug": "livingston-county",
+  "bucket": "nara-1940-census",
+  "region": "us-east-2",
+  "endpoint": "https://nara-1940-census.s3.us-east-2.amazonaws.com",
+  "enumerated_via": "index",
+  "local_root": "data/raw/1940/il/livingston-county/53-51",
+  "image_count": 19,
+  "total_bytes": 56320956,
+  "tool": "scripts/fetch_1940_ed.py",
+  "tool_version": "1",
+  "images": [
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg",
+      "filename": "m-t0627-00837-01072.jpg",
+      "kind": "schedule",
+      "bytes": 3213321,
+      "sha256": "cb9f8591a585cc01c28efa053259171465b20548eb7704d17f11362b1499b81d"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg",
+      "filename": "m-t0627-00837-01073.jpg",
+      "kind": "schedule",
+      "bytes": 3094188,
+      "sha256": "794df59b6c5396612a33225f213c05a39c7b1fcbf02b699161067a46a74d835c"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg",
+      "filename": "m-t0627-00837-01074.jpg",
+      "kind": "schedule",
+      "bytes": 3049075,
+      "sha256": "aff7b24fd1ba1b6c6644275aaba32704d5f685ce22b5af506ff7717fa9b5f502"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg",
+      "filename": "m-t0627-00837-01075.jpg",
+      "kind": "schedule",
+      "bytes": 3098412,
+      "sha256": "5a378b86baf340688f950496352d59df06f2a2e101b1f94d94dce844a6204470"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg",
+      "filename": "m-t0627-00837-01076.jpg",
+      "kind": "schedule",
+      "bytes": 3048360,
+      "sha256": "434006da6e13e2332c195569a0e8191d56dac5cc60f3c6c8e1132d9d9123dd8b"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg",
+      "filename": "m-t0627-00837-01077.jpg",
+      "kind": "schedule",
+      "bytes": 3153273,
+      "sha256": "2dfcf76c15338b3db1752d6fd09ac99e9161c15df7a423b5a21161c9491bc473"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg",
+      "filename": "m-t0627-00837-01078.jpg",
+      "kind": "schedule",
+      "bytes": 3189133,
+      "sha256": "ceae40a3dcbd51f32774e43fefd29e5faed89980d3a91dd7e5a4d8f45e3ba3d2"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg",
+      "filename": "m-t0627-00837-01079.jpg",
+      "kind": "schedule",
+      "bytes": 3205746,
+      "sha256": "9c15e69ac33528429ca08c3600c6bbbc545a8e7d194782ce8b6eb7377179bf1d"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg",
+      "filename": "m-t0627-00837-01080.jpg",
+      "kind": "schedule",
+      "bytes": 3167198,
+      "sha256": "d959c11ec7164dda27d7646da9bd60b2f5fd000de2adf9b10183c3aa87539bf9"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg",
+      "filename": "m-t0627-00837-01081.jpg",
+      "kind": "schedule",
+      "bytes": 3144244,
+      "sha256": "5dce18a05526501faa1c8ba243e2f9b96b34e6bd2160cc9d413850688e63f1a0"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg",
+      "filename": "m-t0627-00837-01082.jpg",
+      "kind": "schedule",
+      "bytes": 3099769,
+      "sha256": "0cdacd2523d2e1743716f56cd36da3dce94e79c67b46e09ef2e0d998dba99bf3"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg",
+      "filename": "m-t0627-00837-01083.jpg",
+      "kind": "schedule",
+      "bytes": 3287067,
+      "sha256": "b4b1871e12d7386214af8fc369005f5031508eaa3bcba1bc16506577c518150b"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg",
+      "filename": "m-t0627-00837-01084.jpg",
+      "kind": "schedule",
+      "bytes": 3197093,
+      "sha256": "bc03d087a73971f4c70e2cc6d4f6594e0a7d6a62a4ad751ae8478ee87d5092c5"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg",
+      "filename": "m-t0627-00837-01085.jpg",
+      "kind": "schedule",
+      "bytes": 3090463,
+      "sha256": "31cd6fa3f200e61e4f13918ec35bcff77b8696e55048e477eec63a1e83e6d4e7"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg",
+      "filename": "m-t0627-00837-01086.jpg",
+      "kind": "schedule",
+      "bytes": 3117515,
+      "sha256": "8973e9a264586013da8e13f8636cd2365c4a43d2ece50b893b0d4df8860fd2ed"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg",
+      "filename": "m-t0627-00837-01087.jpg",
+      "kind": "schedule",
+      "bytes": 2876005,
+      "sha256": "c689552503959a535b6d433bc2efec8e0e368799cad7c971d77afdb872bd534b"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg",
+      "filename": "m-t0627-00837-01088.jpg",
+      "kind": "schedule",
+      "bytes": 2743188,
+      "sha256": "ebec958b7de51ab70dd141715f59f59a6fe4a26b2125c9448a564900c43b6de5"
+    },
+    {
+      "key": "population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01089.jpg",
+      "filename": "m-t0627-00837-01089.jpg",
+      "kind": "schedule",
+      "bytes": 2486039,
+      "sha256": "519f770ecf26b03f251ccb95eb28606225f57156e81870af81121a6783feab69"
+    },
+    {
+      "key": "ed-descriptions/il/livingston-county/m-t1224-00096-01839.jpg",
+      "filename": "m-t1224-00096-01839.jpg",
+      "kind": "ed-description",
+      "bytes": 1060867,
+      "sha256": "2c0e6cfe0aeef511685aef1a9b84bf695263527b8629dd2dce9bc88680e756a1"
+    }
+  ],
+  "created_at": "2026-07-30T02:38:58Z",
+  "updated_at": "2026-07-30T02:38:58Z"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "censusapi/ground-truth/v1",
+  "source": "hand-verified",
+  "source_detail": "A documented 1940 census citation, confirmed cell-by-cell against the downloaded NARA frame. Recorded in docs/phase0.md §1 and named as the Phase-0 grading anchor in docs/phase0.md §6: \"If the pipeline gets that household wrong, stop and fix before measuring anything else.\"",
+  "census_year": 1940,
+  "state": "il",
+  "ed": "53-51",
+  "county": "Livingston County",
+  "notes": [
+    "Household 48, Sullivan Township outside Cullom Village, sheet 3B (side B, lines 41-80), frame 01077 of roll m-t0627-00837.",
+    "The 1940 name column is written surname-first on the first member of a household and given-name-only for the rest, so line 43 carries no surname on the paper. `surname` below records the inherited surname for name-level grading (DESIGN.md §5 grades surname and given name separately); `name` records what is literally written in the cell, which is what the pipeline transcribes.",
+    "An '(X)' after a name marks the household informant -- present on line 42 on the paper. It is not part of the name, so it is not included in the expected name text; a transcription that keeps it is scored by edit distance rather than exact match."
+  ],
+  "households": [
+    {
+      "household_number": "48",
+      "roll": "m-t0627-00837",
+      "frame": "01077",
+      "sheet": "3B",
+      "side": "B",
+      "people": [
+        {
+          "line": 42,
+          "name": "Zollinger, Lee W",
+          "surname": "Zollinger",
+          "given": "Lee W",
+          "relationship": "Head",
+          "sex": "M",
+          "age": "57",
+          "household_visitation_number": "48"
+        },
+        {
+          "line": 43,
+          "name": "Alice M",
+          "surname": "Zollinger",
+          "given": "Alice M",
+          "relationship": "Wife",
+          "sex": "F",
+          "age": "53"
+        },
+        {
+          "line": 44,
+          "name": "Gates, John",
+          "surname": "Gates",
+          "given": "John",
+          "relationship": "Hired man",
+          "sex": "M",
+          "age": "24"
+        }
+      ]
+    }
+  ]
+}

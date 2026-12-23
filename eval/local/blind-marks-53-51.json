@@ -1,0 +1,624 @@
+{
+ "note": "Labelled by Claude from wide context, blind to model reads; not human-verified. Empty string = blank cell. Crops: registration geometry 2.",
+ "ed": "53-51",
+ "cells": [
+  {
+   "frame": "01086",
+   "cell": "L28.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01084",
+   "cell": "L11.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01083",
+   "cell": "L77.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "No"
+  },
+  {
+   "frame": "01087",
+   "cell": "L57.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01077",
+   "cell": "L44.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01084",
+   "cell": "L22.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01084",
+   "cell": "L33.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01088",
+   "cell": "L09.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "No"
+  },
+  {
+   "frame": "01076",
+   "cell": "L11.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01081",
+   "cell": "L66.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01079",
+   "cell": "L50.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01083",
+   "cell": "L61.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01086",
+   "cell": "L03.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "NP"
+  },
+  {
+   "frame": "01087",
+   "cell": "L69.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01083",
+   "cell": "L74.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01082",
+   "cell": "L36.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "OA"
+  },
+  {
+   "frame": "01072",
+   "cell": "L22.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01081",
+   "cell": "L76.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01089",
+   "cell": "L75.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01078",
+   "cell": "L25.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01089",
+   "cell": "L47.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01079",
+   "cell": "L60.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "NP"
+  },
+  {
+   "frame": "01076",
+   "cell": "L31.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "2"
+  },
+  {
+   "frame": "01072",
+   "cell": "L16.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "8"
+  },
+  {
+   "frame": "01089",
+   "cell": "L45.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": ""
+  },
+  {
+   "frame": "01077",
+   "cell": "L70.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": ""
+  },
+  {
+   "frame": "01079",
+   "cell": "L51.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "4"
+  },
+  {
+   "frame": "01072",
+   "cell": "L35.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "C-1"
+  },
+  {
+   "frame": "01086",
+   "cell": "L12.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "8"
+  },
+  {
+   "frame": "01080",
+   "cell": "L27.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "O"
+  },
+  {
+   "frame": "01083",
+   "cell": "L61.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01089",
+   "cell": "L46.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": ""
+  },
+  {
+   "frame": "01082",
+   "cell": "L03.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "O"
+  },
+  {
+   "frame": "01084",
+   "cell": "L14.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": ""
+  },
+  {
+   "frame": "01077",
+   "cell": "L53.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01081",
+   "cell": "L70.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "O"
+  },
+  {
+   "frame": "01072",
+   "cell": "L05.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01074",
+   "cell": "L16.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01086",
+   "cell": "L37.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01080",
+   "cell": "L21.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01084",
+   "cell": "L37.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01074",
+   "cell": "L14.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01079",
+   "cell": "L67.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01081",
+   "cell": "L63.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01078",
+   "cell": "L36.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01089",
+   "cell": "L76.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01084",
+   "cell": "L26.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01079",
+   "cell": "L49.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01086",
+   "cell": "L04.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01081",
+   "cell": "L55.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01075",
+   "cell": "L74.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01082",
+   "cell": "L07.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "No"
+  },
+  {
+   "frame": "01072",
+   "cell": "L12.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01081",
+   "cell": "L80.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "No"
+  },
+  {
+   "frame": "01084",
+   "cell": "L35.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01079",
+   "cell": "L54.main_20_residence_1935_on_farm",
+   "column": "residence_1935_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01085",
+   "cell": "L60.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01088",
+   "cell": "L27.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01082",
+   "cell": "L01.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "No"
+  },
+  {
+   "frame": "01086",
+   "cell": "L20.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01084",
+   "cell": "L34.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01078",
+   "cell": "L09.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01084",
+   "cell": "L11.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01072",
+   "cell": "L01.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01086",
+   "cell": "L05.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": "Yes"
+  },
+  {
+   "frame": "01085",
+   "cell": "L48.main_06_lives_on_farm",
+   "column": "lives_on_farm",
+   "truth": ""
+  },
+  {
+   "frame": "01074",
+   "cell": "L09.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01079",
+   "cell": "L54.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "OA"
+  },
+  {
+   "frame": "01078",
+   "cell": "L06.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "NP"
+  },
+  {
+   "frame": "01074",
+   "cell": "L27.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "OA"
+  },
+  {
+   "frame": "01077",
+   "cell": "L68.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01088",
+   "cell": "L06.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "OA"
+  },
+  {
+   "frame": "01075",
+   "cell": "L53.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": ""
+  },
+  {
+   "frame": "01072",
+   "cell": "L35.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "NP"
+  },
+  {
+   "frame": "01081",
+   "cell": "L70.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "OA"
+  },
+  {
+   "frame": "01086",
+   "cell": "L19.main_30_class_of_worker",
+   "column": "class_of_worker",
+   "truth": "NP"
+  },
+  {
+   "frame": "01078",
+   "cell": "L10.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "5"
+  },
+  {
+   "frame": "01074",
+   "cell": "L11.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "4"
+  },
+  {
+   "frame": "01088",
+   "cell": "L29.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": ""
+  },
+  {
+   "frame": "01082",
+   "cell": "L23.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "3"
+  },
+  {
+   "frame": "01084",
+   "cell": "L26.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "8"
+  },
+  {
+   "frame": "01074",
+   "cell": "L32.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": ""
+  },
+  {
+   "frame": "01072",
+   "cell": "L21.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "8"
+  },
+  {
+   "frame": "01073",
+   "cell": "L76.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "H-2"
+  },
+  {
+   "frame": "01078",
+   "cell": "L38.main_14_highest_grade_completed",
+   "column": "highest_grade_completed",
+   "truth": "8"
+  },
+  {
+   "frame": "01073",
+   "cell": "L63.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01080",
+   "cell": "L29.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01073",
+   "cell": "L72.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01085",
+   "cell": "L50.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01074",
+   "cell": "L14.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01083",
+   "cell": "L41.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01084",
+   "cell": "L29.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01083",
+   "cell": "L56.main_04_home_owned_or_rented",
+   "column": "home_owned_or_rented",
+   "truth": "R"
+  },
+  {
+   "frame": "01076",
+   "cell": "L37.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01073",
+   "cell": "L55.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01077",
+   "cell": "L46.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01074",
+   "cell": "L17.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01084",
+   "cell": "L39.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01085",
+   "cell": "L64.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01088",
+   "cell": "L04.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01088",
+   "cell": "L14.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  },
+  {
+   "frame": "01084",
+   "cell": "L12.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": ""
+  },
+  {
+   "frame": "01072",
+   "cell": "L33.main_33_other_income_50_plus",
+   "column": "other_income_50_plus",
+   "truth": "No"
+  }
+ ]
+}

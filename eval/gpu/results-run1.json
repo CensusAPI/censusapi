@@ -1,0 +1,58 @@
+{
+ "qwen": {
+  "snippets": {
+   "exact": 6,
+   "near": 16,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 4,
+   "near": 7,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "Bolinger LeW",
+    "L42C8_relationship": "Hland",
+    "L42C9_sex": "in",
+    "L42C11_age": "5-7",
+    "L42C3_household_visitation_number": "48",
+    "L43C7_name": "Alice m",
+    "L43C8_relationship": "w7m",
+    "L43C9_sex": "p",
+    "L43C11_age": "53",
+    "L44C7_name": "Gate John",
+    "L44C8_relationship": "Vfred ma",
+    "L44C9_sex": "in",
+    "L44C11_age": "24"
+   }
+  }
+ },
+ "got": {
+  "snippets": {
+   "exact": 0,
+   "near": 0,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 0,
+   "near": 0,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L42C8_relationship": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L42C9_sex": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L42C11_age": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L42C3_household_visitation_number": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L43C7_name": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L43C8_relationship": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L43C9_sex": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L43C11_age": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L44C7_name": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L44C8_relationship": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L44C9_sex": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>",
+    "L44C11_age": "<error: 'GotOcr2ForConditionalGeneration' object has no attribute 'chat'>"
+   }
+  }
+ }
+}

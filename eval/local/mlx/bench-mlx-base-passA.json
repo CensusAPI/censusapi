@@ -1,0 +1,60 @@
+{
+  "model": "allenai/olmOCR-2-7B-1025",
+  "adapter": null,
+  "backend": "mlx-vlm",
+  "load_seconds": 8.6,
+  "protocol": "exp1-generic (frozen)",
+  "batching": "shape-grouped (mlx-vlm batch_generate)",
+  "crops_dir": "/private/tmp/claude-501/-Users-rwalters-GitHub-censusapi/56e243ea-d946-4417-aef0-e898886b7a24/scratchpad/bench-1000/images",
+  "n_available": 1000,
+  "power_assumption": {
+    "watts": 102.0,
+    "price_kwh": 0.2,
+    "note": "assumed, not metered"
+  },
+  "workload": {
+    "cells_per_page": 1012,
+    "source": "docs/phase0.md \u00a77.4"
+  },
+  "trials": [
+    {
+      "batch": 1,
+      "n": 128,
+      "seconds": 36.22,
+      "empty_preds": 0,
+      "crops_per_s": 3.534,
+      "seconds_per_page": 286.4,
+      "usd_per_page": 0.001623,
+      "illinois_pilot_usd": 356.32,
+      "illinois_pilot_days": 727.8,
+      "national_1940_usd": 6003.92,
+      "national_1940_days": 12262.9
+    },
+    {
+      "batch": 64,
+      "n": 128,
+      "seconds": 29.67,
+      "empty_preds": 0,
+      "crops_per_s": 4.315,
+      "seconds_per_page": 234.6,
+      "usd_per_page": 0.001329,
+      "illinois_pilot_usd": 291.87,
+      "illinois_pilot_days": 596.1,
+      "national_1940_usd": 4917.89,
+      "national_1940_days": 10044.7
+    }
+  ],
+  "best": {
+    "batch": 64,
+    "n": 128,
+    "seconds": 29.67,
+    "empty_preds": 0,
+    "crops_per_s": 4.315,
+    "seconds_per_page": 234.6,
+    "usd_per_page": 0.001329,
+    "illinois_pilot_usd": 291.87,
+    "illinois_pilot_days": 596.1,
+    "national_1940_usd": 4917.89,
+    "national_1940_days": 10044.7
+  }
+}

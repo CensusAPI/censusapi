@@ -1,0 +1,376 @@
+{
+ "base_generic": {
+  "snippets": {
+   "n": 30,
+   "exact": 7,
+   "near": 21,
+   "protocol": "generic",
+   "details": [
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    }
+   ],
+   "labels_removed": true
+  },
+  "cells": {
+   "n": 13,
+   "exact": 4,
+   "near": 7,
+   "protocol": "generic",
+   "details": [
+    {
+     "image": "L42C7_name.jpg",
+     "truth": "Zollinger, Lee W",
+     "pred": "Bolbinger Le WO",
+     "edit": 4
+    },
+    {
+     "image": "L42C8_relationship.jpg",
+     "truth": "Head",
+     "pred": "Hland",
+     "edit": 2
+    },
+    {
+     "image": "L42C9_sex.jpg",
+     "truth": "M",
+     "pred": "in",
+     "edit": 2
+    },
+    {
+     "image": "L42C11_age.jpg",
+     "truth": "57",
+     "pred": "5-7",
+     "edit": 1
+    },
+    {
+     "image": "L42C3_household_visitation_number.jpg",
+     "truth": "48",
+     "pred": "48",
+     "edit": 0
+    },
+    {
+     "image": "L43C7_name.jpg",
+     "truth": "Alice M",
+     "pred": "Alice M",
+     "edit": 0
+    },
+    {
+     "image": "L43C8_relationship.jpg",
+     "truth": "Wife",
+     "pred": "w/p",
+     "edit": 3
+    },
+    {
+     "image": "L43C9_sex.jpg",
+     "truth": "F",
+     "pred": "\u5df2",
+     "edit": 1
+    },
+    {
+     "image": "L43C11_age.jpg",
+     "truth": "53",
+     "pred": "53",
+     "edit": 0
+    },
+    {
+     "image": "L44C7_name.jpg",
+     "truth": "Gates, John",
+     "pred": "Gate John",
+     "edit": 1
+    },
+    {
+     "image": "L44C8_relationship.jpg",
+     "truth": "Hired man",
+     "pred": "freud man",
+     "edit": 3
+    },
+    {
+     "image": "L44C9_sex.jpg",
+     "truth": "M",
+     "pred": "in",
+     "edit": 2
+    },
+    {
+     "image": "L44C11_age.jpg",
+     "truth": "24",
+     "pred": "24",
+     "edit": 0
+    }
+   ]
+  }
+ },
+ "final_leftpad_generic": {
+  "snippets": {
+   "n": 30,
+   "exact": 21,
+   "near": 26,
+   "protocol": "generic",
+   "details": [
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    }
+   ],
+   "labels_removed": true
+  },
+  "cells": {
+   "n": 13,
+   "exact": 6,
+   "near": 8,
+   "protocol": "generic",
+   "details": [
+    {
+     "image": "L42C7_name.jpg",
+     "truth": "Zollinger, Lee W",
+     "pred": "zollinger",
+     "edit": 6
+    },
+    {
+     "image": "L42C8_relationship.jpg",
+     "truth": "Head",
+     "pred": "heart",
+     "edit": 2
+    },
+    {
+     "image": "L42C9_sex.jpg",
+     "truth": "M",
+     "pred": "m",
+     "edit": 0
+    },
+    {
+     "image": "L42C11_age.jpg",
+     "truth": "57",
+     "pred": "57",
+     "edit": 0
+    },
+    {
+     "image": "L42C3_household_visitation_number.jpg",
+     "truth": "48",
+     "pred": "h-2",
+     "edit": 3
+    },
+    {
+     "image": "L43C7_name.jpg",
+     "truth": "Alice M",
+     "pred": "labor",
+     "edit": 6
+    },
+    {
+     "image": "L43C8_relationship.jpg",
+     "truth": "Wife",
+     "pred": "wife",
+     "edit": 0
+    },
+    {
+     "image": "L43C9_sex.jpg",
+     "truth": "F",
+     "pred": "0",
+     "edit": 1
+    },
+    {
+     "image": "L43C11_age.jpg",
+     "truth": "53",
+     "pred": "3",
+     "edit": 1
+    },
+    {
+     "image": "L44C7_name.jpg",
+     "truth": "Gates, John",
+     "pred": "gates john",
+     "edit": 0
+    },
+    {
+     "image": "L44C8_relationship.jpg",
+     "truth": "Hired man",
+     "pred": "foustman",
+     "edit": 6
+    },
+    {
+     "image": "L44C9_sex.jpg",
+     "truth": "M",
+     "pred": "m",
+     "edit": 0
+    },
+    {
+     "image": "L44C11_age.jpg",
+     "truth": "24",
+     "pred": "24",
+     "edit": 0
+    }
+   ]
+  }
+ }
+}

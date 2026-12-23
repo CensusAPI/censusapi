@@ -1,0 +1,16 @@
+# Bulk census data is never committed: only manifests (small, provenance-bearing)
+# travel in git. The images live in the public NARA bucket and are reproducible
+# from a manifest via `scripts/fetch_1940_ed.py`.
+#
+# The repo root .gitignore also lists `data/raw/` — that entry remains correct
+# and is simply subsumed by the `*` below. This file is the authoritative rule
+# for everything under data/.
+*
+!.gitignore
+!manifests/
+!manifests/**
+
+# `--limit` writes an N-image `partial: true` manifest to a `*-partial.json`
+# sibling instead of the real one. Those are scratch artifacts of a development
+# run, never a committed record of an ED.
+manifests/*-partial.json

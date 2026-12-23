@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>CensusAPI</title>
+  <rect width="32" height="32" rx="6" fill="#1c1917" />
+  <!-- A census schedule: ruled lines, one of them filled in with a name. -->
+  <g stroke="#fafaf9" stroke-width="2" stroke-linecap="round" opacity="0.35">
+    <path d="M8 11h16" />
+    <path d="M8 16h16" />
+    <path d="M8 21h16" />
+  </g>
+  <path d="M8 16h9" stroke="#fafaf9" stroke-width="2.6" stroke-linecap="round" />
+</svg>

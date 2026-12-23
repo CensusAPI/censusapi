@@ -1,0 +1,229 @@
+/**
+ * Single source of truth for the facts the site states publicly.
+ *
+ * Everything here is verifiable in the repository — keep it that way. The
+ * project's positioning (DESIGN.md §8) is to publish honest numbers rather than
+ * overclaim, so nothing in this file should describe work that is not done.
+ */
+
+export const SITE = {
+  name: "CensusAPI",
+  domain: "censusapi.org",
+  repoUrl: "https://github.com/CensusAPI/censusapi",
+  /** DESIGN.md §1 — the mission, in one sentence. */
+  mission:
+    "The first open, machine-readable, name-searchable index of historical US census records (1850–1950): CC0 bulk data plus a hosted API that welcomes both humans and AI agents.",
+} as const;
+
+/** Repo paths quoted on the site, resolved to their canonical GitHub blob URL. */
+export function repoPath(path: string): string {
+  return `${SITE.repoUrl}/blob/main/${path}`;
+}
+
+export function repoIssue(n: number): string {
+  return `${SITE.repoUrl}/issues/${n}`;
+}
+
+/**
+ * The research paper (papers/census-reader.{version} in the repo), hosted on
+ * the site as a WORKING DRAFT — the audited terminal revision of the current
+ * writing pass. Wording (and possibly numbers) may still change in future
+ * passes. When a new draft is posted, update `version` and `repoDir` here and
+ * replace the file behind `pdfPath` (the URL is deliberately version-less so
+ * links do not rot).
+ */
+export const PAPER = {
+  title: "The Path to an Open Census Reading Model",
+  subtitle:
+    "Why Scale Loses to Domain Data on 1940s Handwriting, and How to Close the Gap",
+  author: "Robb Walters, CensusAPI Project",
+  version: "v10",
+  updated: "August 2026",
+  status:
+    "Working draft — under active revision, not peer-reviewed, not yet on arXiv.",
+  pdfPath: "/papers/census-reader-draft.pdf",
+  repoDir: "papers/census-reader.10",
+} as const;
+
+/**
+ * Daily per-key request quotas, mirroring `TIER_DAILY_QUOTA` in
+ * `workers/api/src/env.ts` — the table the Worker actually enforces.
+ *
+ * Duplicated rather than imported because the site is a separate build with its
+ * own tsconfig and no path into `workers/`. If these ever disagree, the Worker
+ * is right and this is a bug: `GET /v1/usage` returns the live numbers, which is
+ * why the /account page reads them from the API instead of from here.
+ */
+export const TIER_QUOTAS = {
+  free: 100,
+  paid: 25_000,
+} as const;
+
+/** Phase-0 progress as of the last commit — see docs/phase0.md. */
+export const PHASE_0 = {
+  ed: "53-51",
+  county: "Livingston County, Illinois",
+  township: "Sullivan Township outside Cullom Village",
+  year: 1940,
+  imageCount: 19,
+  schedulePages: 18,
+  edDescriptionSheets: 1,
+  totalMegabytes: 56.3,
+  manifestPath: "data/manifests/il-53-51.json",
+  writeupPath: "docs/phase0.md",
+  roll: "m-t0627-00837",
+  frames: "01072–01089",
+} as const;
+
+/**
+ * Transcription economics — the numbers behind the /economics page.
+ *
+ * Every figure here is either MEASURED on real imagery or derived from a
+ * measurement by arithmetic stated on the page. Nothing is an industry estimate.
+ * Sources: docs/experiments/2026-12-22-two-reader-reread (the current run over
+ * ED 53-51 and its token counts), docs/phase0.md §7 (the August run),
+ * docs/local-inference.md (the Apple-silicon throughput run), DESIGN.md §7.
+ *
+ * Keep the honesty property: a cost claim on this page must be traceable to a
+ * run recorded in the repository. If a number here cannot be sourced, delete it
+ * rather than soften it.
+ */
+export const ECONOMICS = {
+  /** DESIGN.md §7. The 1940 schedules, all states. */
+  nationalPages: 3_700_000,
+  /** 1940 US resident population — the number of people in those pages. */
+  nationalPeople: "132 million",
+  /**
+   * Illinois, all 8,328 EDs: the page count projections multiply by.
+   */
+  illinoisPages: 219_590,
+  illinoisEds: 8_328,
+
+  /** Measured on ED 53-51: 17,287 escalated cells over 18 pages. */
+  cellsPerPage: 960,
+  /** cellsPerPage x nationalPages, i.e. the real unit count of the problem. */
+  nationalCells: "3.6 billion",
+
+  /** December 2026 run manifest — where the 31,608 cells of one ED landed. */
+  ed: {
+    pages: 18,
+    cellsTotal: 31_608,
+    cellsReadable: 25_056,
+    cellsEscalated: 17_287,
+    cellsSettledTier1: 7_769,
+    tier1SharePct: 31.0,
+    personRows: 720,
+    households: 146,
+  },
+
+  /**
+   * API path. Tokens per cell are measured (Sonnet 5.6, low effort, 12 cells per
+   * request: 223 in, 52.4 out as JSON; 21.3 out as `lines`), then priced at list
+   * price. Per page = 960.4 cells; Illinois and national multiply the unrounded
+   * per-page figure. `checked` is correct out of 103 blind-labelled cells.
+   * Batch API pricing is half of list; that path has not been run.
+   */
+  api: {
+    /** What the run actually cost, through the CLI, which bills cache writes. */
+    actualRunUsd: 24.49,
+    actualPerPage: 1.36,
+    /** Share of $/page that is the reply, i.e. output tokens, at list price. */
+    outputTokenSharePct: 54,
+    ladder: [
+      { name: "Full form, as measured", checked: "95–100", perPage: 0.9318, illinois: 204_609, national: 3_447_576 },
+      { name: "+ batch pricing (half price)", checked: "not run", perPage: 0.4659, illinois: 102_304, national: 1_723_788 },
+      { name: "+ terser reply format", checked: "95", perPage: 0.3165, illinois: 69_504, national: 1_171_117 },
+      { name: "+ read only indexed columns", checked: "—", perPage: 0.0929, illinois: 20_397, national: 343_673 },
+    ],
+    /** Haiku 5.5, batch + terse, full form. Far cheaper, clearly less accurate. */
+    small: { name: "Smallest model, full form", checked: "75–82", perPage: 0.0231, illinois: 5_072, national: 85_460 },
+    /** The last rung of the ladder. */
+    leveredNational: 343_673,
+    leveredIllinois: 20_397,
+  },
+
+  /** docs/local-inference.md — M3 Ultra, olmOCR-2-7B + the X3 r=16 adapter. */
+  local: {
+    cropsPerSecond: 7.28,
+    wattsMeasured: 101.8,
+    secondsPerPage: 139,
+    perPageUsd: 0.000788,
+    edMinutes: 42,
+    edUsd: 0.014,
+    illinoisDays: 353,
+    illinoisUsd: 173,
+    illinoisDaysSelective: 88,
+    illinoisUsdSelective: 43,
+    nationalYears: 16.3,
+    nationalUsd: 2_915,
+  },
+
+  /** DESIGN.md §7's original envelope, which the naive configuration misses. */
+  designEnvelope: "$20,000–75,000",
+} as const;
+
+/**
+ * The December 2026 re-read of ED 53-51.
+ * Source: docs/experiments/2026-12-22-two-reader-reread/README.md.
+ */
+export const REREAD = {
+  writeupPath: "docs/experiments/2026-12-22-two-reader-reread/README.md",
+  checkedCells: 103,
+  rows: [
+    { name: "August run", correct: "83" },
+    { name: "December, Sonnet 5.6", correct: "95–100" },
+    { name: "December, Opus 5.6", correct: "98" },
+  ],
+  readersAgreePct: 93,
+  namesAgreePct: 68,
+  examples: [
+    { id: 1, before: "PW", after: "NP" },
+    { id: 2, before: "blank", after: "OA" },
+    { id: 3, before: "OA", after: "blank" },
+  ],
+} as const;
+
+/**
+ * Status of each Phase-0 work item. `state` drives the badge; nothing may be
+ * marked "done" that is not actually merged.
+ */
+export type StatusState = "done" | "in-progress" | "planned";
+
+export interface StatusItem {
+  title: string;
+  state: StatusState;
+  detail: string;
+  /** Tracking issue, when the work is not finished. */
+  issue?: number;
+}
+
+export const PHASE_0_STATUS: StatusItem[] = [
+  {
+    title: "One 1940 ED fetched, with provenance",
+    state: "done",
+    detail: `ED ${PHASE_0.ed} (${PHASE_0.county}) — ${PHASE_0.imageCount} images (${PHASE_0.schedulePages} schedule pages + ${PHASE_0.edDescriptionSheets} ED-description sheet, ${PHASE_0.totalMegabytes} MB) pulled from NARA's public S3 bucket. Every image is SHA256-pinned in a committed manifest, so a re-read years from now is a diff rather than a migration.`,
+  },
+  {
+    title: "Tier-1 / Tier-2 OCR pipeline",
+    state: "done",
+    detail:
+      "The full ED was re-read in December 2026 after fixing how cells are cut out of tilted pages. Two newer vision models each read all 17,287 written cells. On the one household a person has verified, each got 12 of 13 cells exactly right, up from 11 in August. That is a very small sample; large-sample grading is still to come. No transcriptions are published yet.",
+  },
+  {
+    title: "Grading against the 1940 volunteer index",
+    state: "planned",
+    detail:
+      "The FamilySearch 1940 index covers every person, making it a free answer key: per-column accuracy and per-cell confidence calibration get published with the data, not summarized away.",
+  },
+  {
+    title: "API keys and per-key metering",
+    state: "done",
+    detail: `Issue a key with an email, and every metered request is counted against a per-key, per-UTC-day quota (${TIER_QUOTAS.free}/day free) with 429 + Retry-After on exceed. Only the SHA-256 hash of a key is stored. There is no search endpoint yet — nothing to search — and paid tiers ship disabled until a Stripe account exists.`,
+  },
+  {
+    title: "Public bulk release on R2",
+    state: "planned",
+    detail:
+      "Graded Parquet behind a release manifest, with zero-egress downloads. The uploader and manifest format are in the repo; no release has been published.",
+  },
+];

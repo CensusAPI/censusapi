@@ -1,0 +1,2220 @@
+{
+ "base_native": {
+  "snippets": {
+   "n": 30,
+   "exact": 1,
+   "near": 3,
+   "protocol": "native",
+   "details": [
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 10
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 24
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 13
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 10
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 9
+    }
+   ],
+   "labels_removed": true
+  },
+  "cells": {
+   "n": 13,
+   "exact": 2,
+   "near": 5,
+   "protocol": "native",
+   "details": [
+    {
+     "image": "L42C7_name.jpg",
+     "truth": "Zollinger, Lee W",
+     "pred": "Bolinger Sowe",
+     "edit": 7,
+     "raw": "---\nprimary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---\nBolinger Sowe"
+    },
+    {
+     "image": "L42C8_relationship.jpg",
+     "truth": "Head",
+     "pred": "Heland",
+     "edit": 2,
+     "raw": "---\nprimary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---\nHeland"
+    },
+    {
+     "image": "L42C9_sex.jpg",
+     "truth": "M",
+     "pred": "",
+     "edit": 1,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L42C11_age.jpg",
+     "truth": "57",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L42C3_household_visitation_number.jpg",
+     "truth": "48",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L43C7_name.jpg",
+     "truth": "Alice M",
+     "pred": "Alice m",
+     "edit": 0,
+     "raw": "---\nprimary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---\nAlice m"
+    },
+    {
+     "image": "L43C8_relationship.jpg",
+     "truth": "Wife",
+     "pred": "",
+     "edit": 4,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L43C9_sex.jpg",
+     "truth": "F",
+     "pred": "",
+     "edit": 1,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L43C11_age.jpg",
+     "truth": "53",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L44C7_name.jpg",
+     "truth": "Gates, John",
+     "pred": "Gates John",
+     "edit": 0,
+     "raw": "---\nprimary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---\nGates John"
+    },
+    {
+     "image": "L44C8_relationship.jpg",
+     "truth": "Hired man",
+     "pred": "Hindman",
+     "edit": 3,
+     "raw": "---\nprimary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---\nHindman"
+    },
+    {
+     "image": "L44C9_sex.jpg",
+     "truth": "M",
+     "pred": "",
+     "edit": 1,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L44C11_age.jpg",
+     "truth": "24",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    }
+   ]
+  },
+  "census_hwr_test": {
+   "n": 300,
+   "exact": 20,
+   "near": 129,
+   "protocol": "native",
+   "details": [
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 9
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 8
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 702
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 14
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 161
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 8
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 49
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 407
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 9
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 16
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 8
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 850
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 11
+    },
+    {
+     "edit": 1
+    }
+   ],
+   "labels_removed": true
+  }
+ },
+ "lora_native": {
+  "snippets": {
+   "n": 30,
+   "exact": 3,
+   "near": 7,
+   "protocol": "native",
+   "details": [
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 2
+    }
+   ],
+   "labels_removed": true
+  },
+  "cells": {
+   "n": 13,
+   "exact": 3,
+   "near": 5,
+   "protocol": "native",
+   "details": [
+    {
+     "image": "L42C7_name.jpg",
+     "truth": "Zollinger, Lee W",
+     "pred": "bollinger saw mill",
+     "edit": 8,
+     "raw": "bollinger saw mill"
+    },
+    {
+     "image": "L42C8_relationship.jpg",
+     "truth": "Head",
+     "pred": "heland",
+     "edit": 2,
+     "raw": "heland"
+    },
+    {
+     "image": "L42C9_sex.jpg",
+     "truth": "M",
+     "pred": "m",
+     "edit": 0,
+     "raw": "m"
+    },
+    {
+     "image": "L42C11_age.jpg",
+     "truth": "57",
+     "pred": "c-7",
+     "edit": 2,
+     "raw": "primary_language: en\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\nc-7"
+    },
+    {
+     "image": "L42C3_household_visitation_number.jpg",
+     "truth": "48",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L43C7_name.jpg",
+     "truth": "Alice M",
+     "pred": "alcoa",
+     "edit": 4,
+     "raw": "alcoa"
+    },
+    {
+     "image": "L43C8_relationship.jpg",
+     "truth": "Wife",
+     "pred": "labor",
+     "edit": 5,
+     "raw": "labor"
+    },
+    {
+     "image": "L43C9_sex.jpg",
+     "truth": "F",
+     "pred": "",
+     "edit": 1,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L43C11_age.jpg",
+     "truth": "53",
+     "pred": "",
+     "edit": 2,
+     "raw": "---\nprimary_language: None\nis_rotation_valid: True\nrotation_correction: 0\nis_table: False\nis_diagram: False\n---"
+    },
+    {
+     "image": "L44C7_name.jpg",
+     "truth": "Gates, John",
+     "pred": "gales john",
+     "edit": 1,
+     "raw": "gales john"
+    },
+    {
+     "image": "L44C8_relationship.jpg",
+     "truth": "Hired man",
+     "pred": "farmer",
+     "edit": 7,
+     "raw": "farmer"
+    },
+    {
+     "image": "L44C9_sex.jpg",
+     "truth": "M",
+     "pred": "m",
+     "edit": 0,
+     "raw": "m"
+    },
+    {
+     "image": "L44C11_age.jpg",
+     "truth": "24",
+     "pred": "24",
+     "edit": 0,
+     "raw": "24"
+    }
+   ]
+  },
+  "census_hwr_test": {
+   "n": 300,
+   "exact": 107,
+   "near": 171,
+   "protocol": "native",
+   "details": [
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 8
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 7
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 4
+    },
+    {
+     "edit": 5
+    },
+    {
+     "edit": 6
+    },
+    {
+     "edit": 3
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 0
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 1
+    },
+    {
+     "edit": 2
+    },
+    {
+     "edit": 1
+    }
+   ],
+   "labels_removed": true
+  }
+ }
+}

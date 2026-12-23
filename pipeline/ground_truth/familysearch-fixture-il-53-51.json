@@ -1,0 +1,54 @@
+{
+  "schema": "censusapi/ground-truth/v1",
+  "source": "familysearch-index",
+  "source_detail": "FABRICATED TEST DATA -- not a FamilySearch extract. Hand-written for pipeline/test_weak_label.py so pipeline/weak_label.py can be exercised end to end on a file in the exact shape FamilySearchIndexSource expects. No FamilySearch content was fetched, scraped or copied to build it; every name, age and relationship below is invented. A real extract is operator work (FamilySearchIndexSource.MANUAL_STEPS in pipeline/grading.py) and must never be committed here.",
+  "census_year": 1940,
+  "state": "il",
+  "ed": "53-51",
+  "county": "Livingston County",
+  "notes": [
+    "The roll, frame and line numbers are real addresses on the ED 53-51 imagery (roll m-t0627-00837, frame 01077, sheet 3B = side B, lines 45-47) so the tool crops a genuine, registerable region of a genuine page. The *values* are invented, so running this against the real frame verifies geometry -- the crop is the cell the index row addresses -- not text: the crops will show whoever was actually enumerated on those lines, not the fabricated names below.",
+    "The shape follows pipeline/ground_truth/il-53-51.json exactly, because FamilySearchIndexSource.expectations() delegates to HandVerifiedSource(path=...). Loading this file through the production source is the point: the fixture exercises the real code path an operator would use at MANUAL_STEPS step 3-4, not a test-only shortcut.",
+    "Line 45 and line 47 carry a comma in `name`, so grading emits separate kind='surname' and kind='given' expectations for them. Those two point at the *same* name cell as the whole-cell expectation, so pipeline/weak_label.py must skip them rather than label one crop with two different strings -- that exclusion is what test_weak_label.py's surname/given test asserts.",
+    "Line 46 has no comma (a continuation line, surname inherited), so only a kind='given' expectation is emitted for it."
+  ],
+  "households": [
+    {
+      "household_number": "51",
+      "roll": "m-t0627-00837",
+      "frame": "01077",
+      "sheet": "3B",
+      "side": "B",
+      "people": [
+        {
+          "line": 45,
+          "name": "Fictional, Ada B",
+          "surname": "Fictional",
+          "given": "Ada B",
+          "relationship": "Head",
+          "sex": "F",
+          "age": "41",
+          "household_visitation_number": "51"
+        },
+        {
+          "line": 46,
+          "name": "Bertram J",
+          "surname": "Fictional",
+          "given": "Bertram J",
+          "relationship": "Son",
+          "sex": "M",
+          "age": "17"
+        },
+        {
+          "line": 47,
+          "name": "Placeholder, Cora",
+          "surname": "Placeholder",
+          "given": "Cora",
+          "relationship": "Lodger",
+          "sex": "F",
+          "age": "63"
+        }
+      ]
+    }
+  ]
+}

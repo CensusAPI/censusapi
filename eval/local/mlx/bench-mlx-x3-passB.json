@@ -1,0 +1,99 @@
+{
+  "model": "allenai/olmOCR-2-7B-1025",
+  "adapter": "~/models/exp2-x3-olmocr2-census-lora/last-mlx",
+  "backend": "mlx-vlm",
+  "load_seconds": 7.2,
+  "protocol": "exp1-generic (frozen)",
+  "batching": "shape-grouped (mlx-vlm batch_generate)",
+  "crops_dir": "/private/tmp/claude-501/-Users-rwalters-GitHub-censusapi/56e243ea-d946-4417-aef0-e898886b7a24/scratchpad/bench-1000/images",
+  "n_available": 1000,
+  "power_assumption": {
+    "watts": 102.0,
+    "price_kwh": 0.2,
+    "note": "assumed, not metered"
+  },
+  "workload": {
+    "cells_per_page": 1012,
+    "source": "docs/phase0.md \u00a77.4"
+  },
+  "trials": [
+    {
+      "batch": 1,
+      "n": 128,
+      "seconds": 56.1,
+      "empty_preds": 0,
+      "crops_per_s": 2.281,
+      "seconds_per_page": 443.6,
+      "usd_per_page": 0.002514,
+      "illinois_pilot_usd": 551.95,
+      "illinois_pilot_days": 1127.4,
+      "national_1940_usd": 9300.18,
+      "national_1940_days": 18995.5
+    },
+    {
+      "batch": 8,
+      "n": 128,
+      "seconds": 46.86,
+      "empty_preds": 0,
+      "crops_per_s": 2.732,
+      "seconds_per_page": 370.5,
+      "usd_per_page": 0.002099,
+      "illinois_pilot_usd": 461.02,
+      "illinois_pilot_days": 941.6,
+      "national_1940_usd": 7767.96,
+      "national_1940_days": 15865.9
+    },
+    {
+      "batch": 16,
+      "n": 128,
+      "seconds": 43.39,
+      "empty_preds": 0,
+      "crops_per_s": 2.95,
+      "seconds_per_page": 343.1,
+      "usd_per_page": 0.001944,
+      "illinois_pilot_usd": 426.87,
+      "illinois_pilot_days": 871.9,
+      "national_1940_usd": 7192.66,
+      "national_1940_days": 14690.9
+    },
+    {
+      "batch": 32,
+      "n": 128,
+      "seconds": 35.74,
+      "empty_preds": 0,
+      "crops_per_s": 3.581,
+      "seconds_per_page": 282.6,
+      "usd_per_page": 0.001601,
+      "illinois_pilot_usd": 351.64,
+      "illinois_pilot_days": 718.2,
+      "national_1940_usd": 5925.01,
+      "national_1940_days": 12101.7
+    },
+    {
+      "batch": 64,
+      "n": 128,
+      "seconds": 30.42,
+      "empty_preds": 0,
+      "crops_per_s": 4.208,
+      "seconds_per_page": 240.5,
+      "usd_per_page": 0.001363,
+      "illinois_pilot_usd": 299.26,
+      "illinois_pilot_days": 611.2,
+      "national_1940_usd": 5042.49,
+      "national_1940_days": 10299.2
+    }
+  ],
+  "best": {
+    "batch": 64,
+    "n": 128,
+    "seconds": 30.42,
+    "empty_preds": 0,
+    "crops_per_s": 4.208,
+    "seconds_per_page": 240.5,
+    "usd_per_page": 0.001363,
+    "illinois_pilot_usd": 299.26,
+    "illinois_pilot_days": 611.2,
+    "national_1940_usd": 5042.49,
+    "national_1940_days": 10299.2
+  }
+}

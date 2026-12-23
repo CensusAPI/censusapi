@@ -1,0 +1,131 @@
+{
+  "args": {
+    "tsv": "/home/ubuntu/exp1/data/metadata_train.tsv",
+    "image_root": "/home/ubuntu/exp1/data",
+    "target": 250000,
+    "val": 2000,
+    "seed": 40,
+    "hard_frac": 0.0,
+    "min_conf": {
+      "global": 0.95,
+      "overrides": {}
+    }
+  },
+  "kinds": {
+    "education": {
+      "parsed": 396586,
+      "floor": 0.95,
+      "floor_source": "global",
+      "kept": 355409,
+      "retained_frac": 0.8962,
+      "confidence": {
+        "median": 0.999921,
+        "bands": {
+          "<0.5": 17540,
+          "0.5-0.9": 17255,
+          "0.9-0.99": 21184,
+          ">=0.99": 340607,
+          "no_conf": 0
+        }
+      },
+      "sampled": 77143,
+      "hard_sampled": 0
+    },
+    "industry": {
+      "parsed": 19574,
+      "floor": 0.95,
+      "floor_source": "global",
+      "kept": 18571,
+      "retained_frac": 0.9488,
+      "confidence": {
+        "median": 0.998016,
+        "bands": {
+          "<0.5": 346,
+          "0.5-0.9": 390,
+          "0.9-0.99": 1872,
+          ">=0.99": 16966,
+          "no_conf": 0
+        }
+      },
+      "sampled": 18571,
+      "hard_sampled": 0
+    },
+    "occupation": {
+      "parsed": 91386,
+      "floor": 0.95,
+      "floor_source": "global",
+      "kept": 78031,
+      "retained_frac": 0.8539,
+      "confidence": {
+        "median": 0.998294,
+        "bands": {
+          "<0.5": 6281,
+          "0.5-0.9": 4590,
+          "0.9-0.99": 12570,
+          ">=0.99": 67945,
+          "no_conf": 0
+        }
+      },
+      "sampled": 77143,
+      "hard_sampled": 0
+    },
+    "surname": {
+      "parsed": 942066,
+      "floor": 0.95,
+      "floor_source": "global",
+      "kept": 335040,
+      "retained_frac": 0.3556,
+      "confidence": {
+        "median": 0.878772,
+        "bands": {
+          "<0.5": 239198,
+          "0.5-0.9": 261574,
+          "0.9-0.99": 339220,
+          ">=0.99": 102074,
+          "no_conf": 0
+        }
+      },
+      "sampled": 77143,
+      "hard_sampled": 0
+    }
+  },
+  "provenance_map": {
+    "education": "machine",
+    "industry": "machine",
+    "occupation": "machine",
+    "surname": "human"
+  },
+  "train": {
+    "total": 248000,
+    "by_kind": {
+      "education": 76544,
+      "industry": 18407,
+      "occupation": 76489,
+      "surname": 76560
+    },
+    "provenance": {
+      "human": 76560,
+      "machine": 171440,
+      "unknown": 0
+    },
+    "human_frac": 0.3087,
+    "machine_frac": 0.6913
+  },
+  "val": {
+    "total": 2000,
+    "by_kind": {
+      "education": 599,
+      "industry": 164,
+      "occupation": 654,
+      "surname": 583
+    },
+    "provenance": {
+      "human": 583,
+      "machine": 1417,
+      "unknown": 0
+    },
+    "human_frac": 0.2915,
+    "machine_frac": 0.7085
+  },
+  "missing_images": 0
+}

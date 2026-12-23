@@ -1,0 +1,22 @@
+{
+  "issue": "censusapi#61",
+  "metric_for_best_model": "eval_loss",
+  "trainer_final_step": 7750,
+  "outputs": {
+    "best": {
+      "dir": "/home/ubuntu/exp1/runs/x3/best",
+      "global_step": 7500,
+      "metric_value": 0.01917290687561035,
+      "source_checkpoint": "/home/ubuntu/exp1/runs/x3/checkpoint-7500",
+      "role": "best"
+    },
+    "last": {
+      "dir": "/home/ubuntu/exp1/runs/x3/last",
+      "global_step": 7750,
+      "source_checkpoint": "/home/ubuntu/exp1/runs/x3/checkpoint-7750",
+      "role": "last"
+    }
+  },
+  "best_is_last": false,
+  "caveat": "CAVEAT (censusapi#62): eval_loss on the filtered val split is distribution-relative \u2014 val shares the training filter and human/machine label mix \u2014 so the 'best' adapter is best by eval_loss only, not a guaranteed external-quality winner. External benchmarks decide final model selection."
+}

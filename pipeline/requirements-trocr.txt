@@ -1,0 +1,38 @@
+# OPTIONAL dependencies for the handwriting Tier-1 engine (`--tier1 trocr`).
+#
+# This file is NOT part of the base install. `pipeline/requirements.txt` alone
+# runs the whole pipeline and the whole test suite; nothing here is needed for
+# either, and the test suite never imports, downloads or executes any of it.
+# Install it only to actually run a handwriting model locally:
+#
+#     python3 -m venv .venv
+#     ./.venv/bin/pip install -r pipeline/requirements.txt
+#     ./.venv/bin/pip install -r pipeline/requirements-trocr.txt
+#     PYTHONPATH=. ./.venv/bin/python -m pipeline.run --tier1 trocr --frames 01077
+#
+# Both packages are imported lazily inside `pipeline.ocr.TrOcrEngine`, never at
+# module import and never at engine construction -- `pipeline/ocr.py` answers
+# "is trocr available?" from the filesystem (importlib.util.find_spec) so a run
+# that does not ask for it pays nothing. When they are absent, `--tier1 trocr`
+# fails with an actionable error naming this file, and `--tier1 auto` is
+# unaffected (auto never selects trocr: the first read downloads a multi-GB
+# checkpoint and wants a GPU, so it has to be asked for).
+
+# Model + tokenizer for microsoft/trocr-large-handwritten and any fine-tuned
+# checkpoint of it. Pinned below 5: transformers 5.x has a TrOCR tokenizer
+# regression; 4.57.6 is the measured-good version.
+transformers>=4.40,<5
+
+# Inference backend. MPS on the Mac Studio, CUDA on a rented GPU, CPU anywhere
+# (slow but correct). Install the build that matches your accelerator --
+# https://pytorch.org/get-started/locally/ -- if the default wheel is CPU-only
+# on your platform.
+torch>=2.1
+
+# --- checkpoint selection ---------------------------------------------------
+#
+# The default checkpoint is microsoft/trocr-large-handwritten, downloaded to the
+# Hugging Face cache on first use. Set CENSUSAPI_TROCR_MODEL to a different
+# model id or to a local directory to run a fine-tuned checkpoint -- e.g. a
+# census-trained model -- with no code change. CENSUSAPI_TROCR_DEVICE overrides
+# the auto-detected torch device.

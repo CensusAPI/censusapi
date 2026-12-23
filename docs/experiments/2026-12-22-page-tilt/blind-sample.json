@@ -1,0 +1,482 @@
+[
+ {
+  "frame": "01084",
+  "cell": "L26.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01079",
+  "cell": "L49.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": "Yes"
+ },
+ {
+  "frame": "01086",
+  "cell": "L04.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01081",
+  "cell": "L55.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01075",
+  "cell": "L74.main_20_residence_1935_on_farm",
+  "truth": "",
+  "api_original": "Yes",
+  "api_old_crop": "yes",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01082",
+  "cell": "L07.main_20_residence_1935_on_farm",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01072",
+  "cell": "L12.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01081",
+  "cell": "L80.main_20_residence_1935_on_farm",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01084",
+  "cell": "L35.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": "Yes"
+ },
+ {
+  "frame": "01079",
+  "cell": "L54.main_20_residence_1935_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": "Yes"
+ },
+ {
+  "frame": "01085",
+  "cell": "L60.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "Yes",
+  "api_old_crop": "|",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01088",
+  "cell": "L27.main_06_lives_on_farm",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01082",
+  "cell": "L01.main_06_lives_on_farm",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01086",
+  "cell": "L20.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01084",
+  "cell": "L34.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01078",
+  "cell": "L09.main_06_lives_on_farm",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01084",
+  "cell": "L11.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01072",
+  "cell": "L01.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01086",
+  "cell": "L05.main_06_lives_on_farm",
+  "truth": "Yes",
+  "api_original": "No",
+  "api_old_crop": "Yes",
+  "api_new_crop": "yes"
+ },
+ {
+  "frame": "01085",
+  "cell": "L48.main_06_lives_on_farm",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01074",
+  "cell": "L09.main_30_class_of_worker",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01079",
+  "cell": "L54.main_30_class_of_worker",
+  "truth": "OA",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": "A"
+ },
+ {
+  "frame": "01078",
+  "cell": "L06.main_30_class_of_worker",
+  "truth": "NP",
+  "api_original": "NP",
+  "api_old_crop": "PW",
+  "api_new_crop": "NP"
+ },
+ {
+  "frame": "01074",
+  "cell": "L27.main_30_class_of_worker",
+  "truth": "OA",
+  "api_original": "OA",
+  "api_old_crop": "OA",
+  "api_new_crop": "PW"
+ },
+ {
+  "frame": "01077",
+  "cell": "L68.main_30_class_of_worker",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01088",
+  "cell": "L06.main_30_class_of_worker",
+  "truth": "OA",
+  "api_original": "OA",
+  "api_old_crop": "OA",
+  "api_new_crop": "OA"
+ },
+ {
+  "frame": "01075",
+  "cell": "L53.main_30_class_of_worker",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01072",
+  "cell": "L35.main_30_class_of_worker",
+  "truth": "NP",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": "NP"
+ },
+ {
+  "frame": "01081",
+  "cell": "L70.main_30_class_of_worker",
+  "truth": "OA",
+  "api_original": "PW",
+  "api_old_crop": "H",
+  "api_new_crop": "OA"
+ },
+ {
+  "frame": "01086",
+  "cell": "L19.main_30_class_of_worker",
+  "truth": "NP",
+  "api_original": "NP",
+  "api_old_crop": "PW",
+  "api_new_crop": "PW"
+ },
+ {
+  "frame": "01078",
+  "cell": "L10.main_14_highest_grade_completed",
+  "truth": "5",
+  "api_original": "3",
+  "api_old_crop": "8",
+  "api_new_crop": "5"
+ },
+ {
+  "frame": "01074",
+  "cell": "L11.main_14_highest_grade_completed",
+  "truth": "4",
+  "api_original": "4",
+  "api_old_crop": "4",
+  "api_new_crop": "4"
+ },
+ {
+  "frame": "01088",
+  "cell": "L29.main_14_highest_grade_completed",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01082",
+  "cell": "L23.main_14_highest_grade_completed",
+  "truth": "3",
+  "api_original": "3",
+  "api_old_crop": "3",
+  "api_new_crop": "3"
+ },
+ {
+  "frame": "01084",
+  "cell": "L26.main_14_highest_grade_completed",
+  "truth": "8",
+  "api_original": "8",
+  "api_old_crop": "8",
+  "api_new_crop": "8"
+ },
+ {
+  "frame": "01074",
+  "cell": "L32.main_14_highest_grade_completed",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01072",
+  "cell": "L21.main_14_highest_grade_completed",
+  "truth": "8",
+  "api_original": "8",
+  "api_old_crop": "8",
+  "api_new_crop": "8"
+ },
+ {
+  "frame": "01073",
+  "cell": "L76.main_14_highest_grade_completed",
+  "truth": "H-2",
+  "api_original": "H-4",
+  "api_old_crop": "H4",
+  "api_new_crop": "2"
+ },
+ {
+  "frame": "01088",
+  "cell": "L13.main_14_highest_grade_completed",
+  "truth": null,
+  "api_original": "1",
+  "api_old_crop": "9",
+  "api_new_crop": "9"
+ },
+ {
+  "frame": "01078",
+  "cell": "L38.main_14_highest_grade_completed",
+  "truth": "8",
+  "api_original": "8",
+  "api_old_crop": "8",
+  "api_new_crop": "8"
+ },
+ {
+  "frame": "01073",
+  "cell": "L63.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01080",
+  "cell": "L29.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01081",
+  "cell": "L42.main_04_home_owned_or_rented",
+  "truth": null,
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01073",
+  "cell": "L72.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01085",
+  "cell": "L50.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01074",
+  "cell": "L14.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01083",
+  "cell": "L41.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01078",
+  "cell": "L04.main_04_home_owned_or_rented",
+  "truth": null,
+  "api_original": "O",
+  "api_old_crop": "O",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01084",
+  "cell": "L29.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01083",
+  "cell": "L56.main_04_home_owned_or_rented",
+  "truth": "R",
+  "api_original": "R",
+  "api_old_crop": "R",
+  "api_new_crop": "R"
+ },
+ {
+  "frame": "01076",
+  "cell": "L37.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01073",
+  "cell": "L55.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01077",
+  "cell": "L46.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01074",
+  "cell": "L17.main_33_other_income_50_plus",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01084",
+  "cell": "L39.main_33_other_income_50_plus",
+  "truth": "",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01085",
+  "cell": "L64.main_33_other_income_50_plus",
+  "truth": "",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01088",
+  "cell": "L04.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01088",
+  "cell": "L14.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "",
+  "api_old_crop": "",
+  "api_new_crop": "no"
+ },
+ {
+  "frame": "01084",
+  "cell": "L12.main_33_other_income_50_plus",
+  "truth": "",
+  "api_original": "Yes",
+  "api_old_crop": "Yes",
+  "api_new_crop": ""
+ },
+ {
+  "frame": "01072",
+  "cell": "L33.main_33_other_income_50_plus",
+  "truth": "No",
+  "api_original": "No",
+  "api_old_crop": "no",
+  "api_new_crop": "no"
+ }
+]

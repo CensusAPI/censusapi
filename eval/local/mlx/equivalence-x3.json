@@ -1,0 +1,722 @@
+{
+  "a": {
+    "file": "eval/local/mlx/preds-torch-x3.json",
+    "label": "pytorch-mps",
+    "adapter": "~/models/exp2-x3-olmocr2-census-lora/last",
+    "batch": 1
+  },
+  "b": {
+    "file": "eval/local/mlx/preds-mlx-x3.json",
+    "label": "mlx-vlm",
+    "adapter": "~/models/exp2-x3-olmocr2-census-lora/last-mlx",
+    "batch": 1
+  },
+  "normalization": "strip + lowercase + collapse internal whitespace",
+  "n": 100,
+  "exact_matches": 56,
+  "mismatches": 44,
+  "exact_match_rate": 0.56,
+  "mean_similarity_ratio": 0.6863,
+  "detail": [
+    {
+      "image": "01072_L12.main_11_age_at_last_birthday.png",
+      "a": "60",
+      "b": "h-0",
+      "exact": false,
+      "ratio": 0.4
+    },
+    {
+      "image": "01072_L16.main_34_farm_schedule_number.png",
+      "a": "5",
+      "b": "5",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01072_L30.main_07_name.png",
+      "a": "cook",
+      "b": "private home",
+      "exact": false,
+      "ratio": 0.125
+    },
+    {
+      "image": "01072_L38.main_07_name.png",
+      "a": "theresa",
+      "b": "therina",
+      "exact": false,
+      "ratio": 0.7143
+    },
+    {
+      "image": "01073_L41.main_22_at_public_emergency_work.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01073_L46.main_24_had_a_job.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01073_L57.main_04_home_owned_or_rented.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01073_L64.main_12_marital_status.png",
+      "a": "5",
+      "b": "s",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01073_L65.main_09_sex.png",
+      "a": "m",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01073_L65.main_17_residence_1935_city.png",
+      "a": "farm laborer",
+      "b": "farm laborer",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01073_L67.main_08_relationship_to_head.png",
+      "a": "wyle",
+      "b": "wife",
+      "exact": false,
+      "ratio": 0.5
+    },
+    {
+      "image": "01074_L01.main_19_residence_1935_state.png",
+      "a": "0",
+      "b": "c",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01074_L12.main_10_color_or_race.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01074_L32.main_26_hours_worked_week_mar_24_30.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01074_L37.main_12_marital_status.png",
+      "a": "8",
+      "b": "8",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01074_L37.main_25_activity_if_not_working.png",
+      "a": "h-2",
+      "b": "h-2",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L42.main_26_hours_worked_week_mar_24_30.png",
+      "a": "50",
+      "b": "50",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L44.main_05_home_value_or_monthly_rent.png",
+      "a": "5",
+      "b": "5",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L44.main_15_place_of_birth.png",
+      "a": "almano",
+      "b": "almano",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L45.main_32_wage_or_salary_income_1939.png",
+      "a": "0",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01075_L48.main_08_relationship_to_head.png",
+      "a": "sonne",
+      "b": "son",
+      "exact": false,
+      "ratio": 0.75
+    },
+    {
+      "image": "01075_L55.supp_41_war_or_military_service.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L57.main_27_duration_of_unemployment_weeks.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01075_L68.main_07_name.png",
+      "a": "mooke",
+      "b": "private home",
+      "exact": false,
+      "ratio": 0.2353
+    },
+    {
+      "image": "01075_L71.main_19_residence_1935_state.png",
+      "a": "jee",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01076_L06.main_05_home_value_or_monthly_rent.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01076_L06.main_29_industry.png",
+      "a": "farmer",
+      "b": "farmer",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01076_L17.main_12_marital_status.png",
+      "a": "3",
+      "b": "3",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01076_L21.main_08_relationship_to_head.png",
+      "a": "son",
+      "b": "son",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01077_L43.main_07_name.png",
+      "a": "labor",
+      "b": "alice m",
+      "exact": false,
+      "ratio": 0.1667
+    },
+    {
+      "image": "01077_L47.main_29_industry.png",
+      "a": "farm",
+      "b": "farm",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01077_L50.main_31_weeks_worked_1939.png",
+      "a": "5",
+      "b": "5",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01077_L52.main_28_occupation.png",
+      "a": "farmer",
+      "b": "farmer",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01077_L68.main_28_occupation.png",
+      "a": "peterson",
+      "b": "fousting",
+      "exact": false,
+      "ratio": 0.25
+    },
+    {
+      "image": "01077_L68.main_32_wage_or_salary_income_1939.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01077_L70.main_19_residence_1935_state.png",
+      "a": "jellen",
+      "b": "selberg",
+      "exact": false,
+      "ratio": 0.4615
+    },
+    {
+      "image": "01077_L79.main_01_street.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01078_L09.main_10_color_or_race.png",
+      "a": "w",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01078_L14.main_10_color_or_race.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01078_L21.main_07_name.png",
+      "a": "jennelle",
+      "b": "jennette",
+      "exact": false,
+      "ratio": 0.75
+    },
+    {
+      "image": "01078_L28.main_23_seeking_work.png",
+      "a": "h",
+      "b": "cook",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01078_L29.main_07_name.png",
+      "a": "ethel",
+      "b": "ethel",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01078_L29.main_24_had_a_job.png",
+      "a": "m",
+      "b": "m",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01078_L32.main_27_duration_of_unemployment_weeks.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01079_L54.main_07_name.png",
+      "a": "karris clarence",
+      "b": "harrin",
+      "exact": false,
+      "ratio": 0.4762
+    },
+    {
+      "image": "01079_L57.main_22_at_public_emergency_work.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01079_L57.main_23_seeking_work.png",
+      "a": "m",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01079_L59.main_05_home_value_or_monthly_rent.png",
+      "a": "5",
+      "b": "5",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01079_L64.main_33_other_income_50_plus.png",
+      "a": "h",
+      "b": "maid",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01079_L68.supp_38_mother_tongue.png",
+      "a": "cook",
+      "b": "english",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01079_L71.main_32_wage_or_salary_income_1939.png",
+      "a": "h-2",
+      "b": "h-2",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01080_L01.main_15_place_of_birth.png",
+      "a": "0",
+      "b": "labor",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01080_L06.main_32_wage_or_salary_income_1939.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01080_L07.main_22_at_public_emergency_work.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01080_L17.main_11_age_at_last_birthday.png",
+      "a": "2",
+      "b": "2",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01080_L32.main_12_marital_status.png",
+      "a": "h",
+      "b": "maid",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01080_L33.main_11_age_at_last_birthday.png",
+      "a": "h-2",
+      "b": "h-4",
+      "exact": false,
+      "ratio": 0.6667
+    },
+    {
+      "image": "01080_L35.main_20_residence_1935_on_farm.png",
+      "a": "h-2",
+      "b": "h-4",
+      "exact": false,
+      "ratio": 0.6667
+    },
+    {
+      "image": "01081_L45.main_05_home_value_or_monthly_rent.png",
+      "a": "7",
+      "b": "7",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01081_L58.main_07_name.png",
+      "a": "bellerbeck",
+      "b": "billerbeck",
+      "exact": false,
+      "ratio": 0.9
+    },
+    {
+      "image": "01081_L59.main_07_name.png",
+      "a": "farmer",
+      "b": "farmer",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01081_L59.main_17_residence_1935_city.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01081_L62.main_08_relationship_to_head.png",
+      "a": "0",
+      "b": "cook",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01081_L66.main_31_weeks_worked_1939.png",
+      "a": "0",
+      "b": "h-2",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01081_L68.supp_35_name.png",
+      "a": "browneugene",
+      "b": "brown",
+      "exact": false,
+      "ratio": 0.625
+    },
+    {
+      "image": "01082_L01.main_19_residence_1935_state.png",
+      "a": "johns",
+      "b": "johns",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01082_L13.main_07_name.png",
+      "a": "huslem",
+      "b": "huslem",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01082_L21.main_23_seeking_work.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01082_L27.main_34_farm_schedule_number.png",
+      "a": "h-2",
+      "b": "0",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01083_L45.main_17_residence_1935_city.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01083_L45.main_24_had_a_job.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01083_L51.main_01_street.png",
+      "a": "h",
+      "b": "0",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01083_L58.main_08_relationship_to_head.png",
+      "a": "hend",
+      "b": "beard",
+      "exact": false,
+      "ratio": 0.4444
+    },
+    {
+      "image": "01083_L61.main_28_occupation.png",
+      "a": "farm laborer",
+      "b": "private home",
+      "exact": false,
+      "ratio": 0.25
+    },
+    {
+      "image": "01083_L61.main_32_wage_or_salary_income_1939.png",
+      "a": "240",
+      "b": "240",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01083_L64.main_26_hours_worked_week_mar_24_30.png",
+      "a": "50",
+      "b": "50",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01083_L68.supp_35_name.png",
+      "a": "rosandahl electric",
+      "b": "rosendahl",
+      "exact": false,
+      "ratio": 0.5926
+    },
+    {
+      "image": "01084_L07.main_17_residence_1935_city.png",
+      "a": "h",
+      "b": "h",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01084_L08.main_18_residence_1935_county.png",
+      "a": "mington",
+      "b": "cook",
+      "exact": false,
+      "ratio": 0.1818
+    },
+    {
+      "image": "01084_L40.main_05_home_value_or_monthly_rent.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01085_L61.main_21_at_work_for_pay.png",
+      "a": "yes",
+      "b": "yes",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01085_L63.main_05_home_value_or_monthly_rent.png",
+      "a": "200",
+      "b": "2000",
+      "exact": false,
+      "ratio": 0.8571
+    },
+    {
+      "image": "01085_L65.main_30_class_of_worker.png",
+      "a": "h-",
+      "b": "h-2",
+      "exact": false,
+      "ratio": 0.8
+    },
+    {
+      "image": "01085_L68.supp_44_deduction_share.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01085_L71.main_12_marital_status.png",
+      "a": "8",
+      "b": "8",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01086_L10.main_33_other_income_50_plus.png",
+      "a": "h-0",
+      "b": "h",
+      "exact": false,
+      "ratio": 0.5
+    },
+    {
+      "image": "01086_L21.main_07_name.png",
+      "a": "america",
+      "b": "america",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01086_L29.main_32_wage_or_salary_income_1939.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01086_L30.main_19_residence_1935_state.png",
+      "a": "jeffins",
+      "b": "illins",
+      "exact": false,
+      "ratio": 0.4615
+    },
+    {
+      "image": "01086_L34.main_32_wage_or_salary_income_1939.png",
+      "a": "220",
+      "b": "h220",
+      "exact": false,
+      "ratio": 0.8571
+    },
+    {
+      "image": "01087_L47.main_07_name.png",
+      "a": "clara",
+      "b": "clara",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01088_L04.main_03_household_visitation_number.png",
+      "a": "h-4",
+      "b": "cook",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01088_L09.main_28_occupation.png",
+      "a": "retired",
+      "b": "retired",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01089_L44.main_20_residence_1935_on_farm.png",
+      "a": "6",
+      "b": "0",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01089_L45.main_34_farm_schedule_number.png",
+      "a": "4",
+      "b": "0",
+      "exact": false,
+      "ratio": 0.0
+    },
+    {
+      "image": "01089_L54.main_10_color_or_race.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01089_L55.main_15_place_of_birth.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01089_L62.main_19_residence_1935_state.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01089_L68.main_05_home_value_or_monthly_rent.png",
+      "a": "0",
+      "b": "0",
+      "exact": true,
+      "ratio": 1.0
+    },
+    {
+      "image": "01089_L78.main_32_wage_or_salary_income_1939.png",
+      "a": "0",
+      "b": "-",
+      "exact": false,
+      "ratio": 0.0
+    }
+  ]
+}

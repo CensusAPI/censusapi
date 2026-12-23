@@ -1,0 +1,41 @@
+{
+  // Typecheck-only config for the Worker (issue #11; the gap flagged by the PR
+  // #12 review). `wrangler deploy --dry-run` bundles with esbuild, which STRIPS
+  // types without checking them — so `npm run cf:validate` would happily ship a
+  // type error. `npm run workers:typecheck` closes that hole and is wired into
+  // `npm run check:all`.
+  //
+  // It emits nothing: this project is bundled by wrangler for the Worker and run
+  // directly by Node's native TypeScript support for the tests.
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022"],
+    "module": "esnext",
+    // "bundler" matches how the code is actually consumed (esbuild via wrangler,
+    // and Node's type-stripping loader), both of which want explicit specifiers.
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    // Node types for the test files (node:test / node:assert) alongside the
+    // Cloudflare runtime globals from worker-configuration.d.ts. DOM is
+    // deliberately absent: the Worker runtime is not a browser, and its own
+    // Request/Response/crypto declarations are the authoritative ones.
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    // Generated at the repo root by `wrangler types` (gitignored): this is what
+    // gives KVNamespace / D1Database / R2Bucket / Fetcher real types instead of
+    // the `unknown` placeholders the #9 Worker carried.
+    "../../worker-configuration.d.ts"
+  ]
+}

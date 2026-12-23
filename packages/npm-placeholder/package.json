@@ -1,0 +1,19 @@
+{
+  "name": "js-censusapi",
+  "version": "0.0.1",
+  "description": "Name reserved for CensusAPI (https://censusapi.org). Real SDK forthcoming.",
+  "license": "Apache-2.0",
+  "private": false,
+  "homepage": "https://censusapi.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CensusAPI/censusapi.git"
+  },
+  "keywords": [
+    "censusapi",
+    "placeholder"
+  ],
+  "files": [
+    "README.md"
+  ]
+}

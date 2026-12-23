@@ -1,0 +1,48 @@
+{
+  "model": "allenai/olmOCR-2-7B-1025",
+  "adapter": "~/models/exp2-x3-olmocr2-census-lora/last",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "load_seconds": 8.5,
+  "protocol": "exp1-generic (frozen)",
+  "padding_side": "left",
+  "crops_dir": "/private/tmp/claude-501/-Users-rwalters-GitHub-censusapi/56e243ea-d946-4417-aef0-e898886b7a24/scratchpad/bench-1000/images",
+  "n_available": 1000,
+  "power_assumption": {
+    "watts": 200.0,
+    "price_kwh": 0.2,
+    "note": "assumed, not metered \u2014 see --watts"
+  },
+  "workload": {
+    "cells_per_page": 1012,
+    "source": "docs/phase0.md \u00a77.4"
+  },
+  "trials": [
+    {
+      "batch": 64,
+      "n": 512,
+      "seconds": 70.34,
+      "empty_preds": 0,
+      "crops_per_s": 7.279,
+      "seconds_per_page": 139.0,
+      "usd_per_page": 0.001545,
+      "illinois_pilot_usd": 339.2,
+      "illinois_pilot_days": 353.3,
+      "national_1940_usd": 5715.43,
+      "national_1940_days": 5953.6
+    }
+  ],
+  "best": {
+    "batch": 64,
+    "n": 512,
+    "seconds": 70.34,
+    "empty_preds": 0,
+    "crops_per_s": 7.279,
+    "seconds_per_page": 139.0,
+    "usd_per_page": 0.001545,
+    "illinois_pilot_usd": 339.2,
+    "illinois_pilot_days": 353.3,
+    "national_1940_usd": 5715.43,
+    "national_1940_days": 5953.6
+  }
+}

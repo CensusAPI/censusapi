@@ -1,0 +1,53 @@
+{
+  "group": "X3 + X5 (2026-08-02, censusapi#73) -- r=16/alpha=32, 2 epochs, 248k",
+  "arms": [
+    {
+      "model": "x3-ckpt2000",
+      "padding": "left",
+      "path": "eval_x3_ckpt2000_leftpad.json",
+      "key": "x3_ckpt2000_generic"
+    },
+    {
+      "model": "x3-ckpt2000",
+      "padding": "right",
+      "path": "eval_x3_ckpt2000_rightpad.json",
+      "key": "x3_ckpt2000_generic"
+    },
+    {
+      "model": "x3-ckpt4000",
+      "padding": "left",
+      "path": "eval_x3_ckpt4000_leftpad.json",
+      "key": "x3_ckpt4000_generic"
+    },
+    {
+      "model": "x3-ckpt4000",
+      "padding": "right",
+      "path": "eval_x3_ckpt4000_rightpad.json",
+      "key": "x3_ckpt4000_generic"
+    },
+    {
+      "model": "x3-best",
+      "padding": "left",
+      "path": "eval_x3_best_leftpad.json",
+      "key": "x3_best_generic"
+    },
+    {
+      "model": "x3-best",
+      "padding": "right",
+      "path": "eval_x3_best_rightpad.json",
+      "key": "x3_best_generic"
+    },
+    {
+      "model": "x3-last",
+      "padding": "left",
+      "path": "eval_x3_last_leftpad.json",
+      "key": "x3_last_generic"
+    },
+    {
+      "model": "x3-last",
+      "padding": "right",
+      "path": "eval_x3_last_rightpad.json",
+      "key": "x3_last_generic"
+    }
+  ]
+}

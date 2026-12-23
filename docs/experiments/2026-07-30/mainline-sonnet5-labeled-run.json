@@ -1,0 +1,392 @@
+{
+  "cache": {
+    "invalidated_unsettled": 1088,
+    "new": 0,
+    "reprocessed": 1088,
+    "reused": 668,
+    "touched": 1088
+  },
+  "cells": {
+    "not_transcribed": 364,
+    "tier1_settled": 304,
+    "tier1_unsettled": 12,
+    "tier2": 1076
+  },
+  "cost": {
+    "input_tokens": 113968,
+    "mean_crop_pixels": 17162.1,
+    "output_tokens": 75512,
+    "page_count": 1,
+    "pages": [
+      {
+        "input_tokens": 113968,
+        "output_tokens": 75512,
+        "page": "m-t0627-00837-01077.jpg",
+        "stubbed": false,
+        "tier1_cells": 1088,
+        "tier1_ocr_calls": 50,
+        "tier2_cells": 1076,
+        "tier2_crop_pixels": 18466382,
+        "tier2_requests": 90,
+        "tier2_would_escalate": 0,
+        "usd": 0.988738
+      }
+    ],
+    "stubbed": false,
+    "tier1_usd": 0.0,
+    "tier2_cells_read": 1076,
+    "tier2_cells_would_escalate": 0,
+    "tier2_crop_pixels": 18466382,
+    "total_usd": 0.988738,
+    "usd_per_page": 0.988738
+  },
+  "ed": "53-51",
+  "grade": {
+    "calibration": [
+      {
+        "accuracy": null,
+        "bin": "0.0-0.2",
+        "correct": 0,
+        "count": 0
+      },
+      {
+        "accuracy": 0.5,
+        "bin": "0.2-0.4",
+        "correct": 1,
+        "count": 2
+      },
+      {
+        "accuracy": 0.25,
+        "bin": "0.4-0.6",
+        "correct": 2,
+        "count": 8
+      },
+      {
+        "accuracy": 0.6666666666666666,
+        "bin": "0.6-0.8",
+        "correct": 2,
+        "count": 3
+      },
+      {
+        "accuracy": null,
+        "bin": "0.8-1.0",
+        "correct": 0,
+        "count": 0
+      }
+    ],
+    "columns": [
+      {
+        "column_name": "age_at_last_birthday",
+        "exact_rate": 0.0,
+        "graded": 3,
+        "near_rate": 0.3333333333333333
+      },
+      {
+        "column_name": "household_visitation_number",
+        "exact_rate": 0.0,
+        "graded": 1,
+        "near_rate": 0.0
+      },
+      {
+        "column_name": "name",
+        "exact_rate": 0.6666666666666666,
+        "graded": 3,
+        "near_rate": 0.6666666666666666
+      },
+      {
+        "column_name": "relationship_to_head",
+        "exact_rate": 0.3333333333333333,
+        "graded": 3,
+        "near_rate": 0.3333333333333333
+      },
+      {
+        "column_name": "sex",
+        "exact_rate": 0.6666666666666666,
+        "graded": 3,
+        "near_rate": 1.0
+      }
+    ],
+    "detail": [
+      {
+        "actual": "Head",
+        "column": "name",
+        "confidence": 0.5,
+        "edit_distance": 14,
+        "exact": false,
+        "expected": "Zollinger, Lee W",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "M",
+        "column": "relationship_to_head",
+        "confidence": 0.5,
+        "edit_distance": 4,
+        "exact": false,
+        "expected": "Head",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "W",
+        "column": "sex",
+        "confidence": 0.5,
+        "edit_distance": 1,
+        "exact": false,
+        "expected": "M",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "37",
+        "column": "age_at_last_birthday",
+        "confidence": 0.55,
+        "edit_distance": 1,
+        "exact": false,
+        "expected": "57",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "10",
+        "column": "household_visitation_number",
+        "confidence": 0.6,
+        "edit_distance": 2,
+        "exact": false,
+        "expected": "48",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Head",
+        "column": "name",
+        "confidence": 0.5,
+        "edit_distance": 9,
+        "exact": false,
+        "expected": "Zollinger",
+        "frame": "01077",
+        "kind": "surname",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Head",
+        "column": "name",
+        "confidence": 0.5,
+        "edit_distance": 4,
+        "exact": false,
+        "expected": "Lee W",
+        "frame": "01077",
+        "kind": "given",
+        "line": 42,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Alice M",
+        "column": "name",
+        "confidence": 0.3,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "Alice M",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 43,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Wife",
+        "column": "relationship_to_head",
+        "confidence": 0.6,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "Wife",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 43,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "F",
+        "column": "sex",
+        "confidence": 0.5,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "F",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 43,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "37",
+        "column": "age_at_last_birthday",
+        "confidence": 0.4,
+        "edit_distance": 2,
+        "exact": false,
+        "expected": "53",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 43,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Alice M",
+        "column": "name",
+        "confidence": 0.3,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "Alice M",
+        "frame": "01077",
+        "kind": "given",
+        "line": 43,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Gates, John",
+        "column": "name",
+        "confidence": 0.75,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "Gates, John",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Head",
+        "column": "relationship_to_head",
+        "confidence": 0.3,
+        "edit_distance": 6,
+        "exact": false,
+        "expected": "Hired man",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "M",
+        "column": "sex",
+        "confidence": 0.55,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "M",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "53",
+        "column": "age_at_last_birthday",
+        "confidence": 0.4,
+        "edit_distance": 2,
+        "exact": false,
+        "expected": "24",
+        "frame": "01077",
+        "kind": "cell",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Gates, John",
+        "column": "name",
+        "confidence": 0.75,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "Gates",
+        "frame": "01077",
+        "kind": "surname",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      },
+      {
+        "actual": "Gates, John",
+        "column": "name",
+        "confidence": 0.75,
+        "edit_distance": 0,
+        "exact": true,
+        "expected": "John",
+        "frame": "01077",
+        "kind": "given",
+        "line": 44,
+        "roll": "m-t0627-00837",
+        "tier": 2
+      }
+    ],
+    "exact": 8,
+    "exact_rate": 0.4444444444444444,
+    "fallback_reason": "FamilySearch index not available locally (login-walled; see FamilySearchIndexSource.MANUAL_STEPS), so the hand-verified household in docs/phase0.md \u00a76 was used instead",
+    "given_exact_rate": 0.6666666666666666,
+    "given_near_rate": 0.6666666666666666,
+    "graded_cells": 18,
+    "near": 10,
+    "near_rate": 0.5555555555555556,
+    "source": "hand-verified",
+    "source_description": "hand-verified: 3 people in 1 household(s) of ED 53-51, confirmed cell-by-cell against the NARA frame (ground_truth/il-53-51.json)",
+    "surname_exact_rate": 0.5,
+    "surname_near_rate": 0.5
+  },
+  "households": {
+    "by_key_source": {
+      "boundary-inferred": 3,
+      "read": 9
+    },
+    "count": 12,
+    "max_size": 8,
+    "mean_size": 3.25,
+    "occupied_lines": 40,
+    "spanning_pages": 0
+  },
+  "layout_version": "1.0.0",
+  "pages": {
+    "attempted": 1,
+    "failed": [],
+    "succeeded": 1
+  },
+  "pipeline_version": "0.1.0",
+  "run_id": "01961b10d440",
+  "run_timestamp": "2026-07-30T19:28:45Z",
+  "schema": "censusapi/ed-transcription/v1",
+  "seconds": 792.94,
+  "state": "il",
+  "tier1": {
+    "engine": "tesseract",
+    "version": "tesseract 5.5.3"
+  },
+  "tier2": {
+    "backend": "api",
+    "description": "live Anthropic Messages API, model claude-sonnet-5 (billed per call)",
+    "prompt_version": "1940-cell-read/v1",
+    "stubbed": false,
+    "threshold": 0.8
+  }
+}

@@ -1,0 +1,123 @@
+{
+  // Cloudflare Workers project for censusapi (DESIGN.md §4 "Hosting":
+  // Parquet + manifests in R2 for zero-egress bulk distribution, API metering
+  // in Workers KV).
+  //
+  // This is the FOUNDATION config (issue #9), extended by:
+  //   #10 (site scaffold)  -> the live "assets" block at the bottom
+  //   #11 (API metering)   -> the API_METERING KV binding (per-key daily usage
+  //                           counters), the CENSUS_DB D1 binding (account/key
+  //                           records), and the BILLING_ENABLED var
+  //
+  // Validating this file needs NO Cloudflare credentials:
+  //   npm --prefix site run build                     (assets.directory must exist)
+  //   npx wrangler deploy --dry-run --outdir=dist     (or: npm run cf:validate)
+  //
+  // Creating the bucket/namespace and deploying for real are operator steps —
+  // see docs/cloudflare.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "censusapi",
+  "main": "workers/api/src/index.ts",
+  "compatibility_date": "2026-07-29",
+
+  // Custom domains (operator, 2026-07-30): censusapi.org zone lives in the
+  // personal Cloudflare account; custom_domain routes make Cloudflare manage
+  // the DNS records + certs for the Worker automatically.
+  "routes": [
+    { "pattern": "censusapi.org", "custom_domain": true },
+    { "pattern": "www.censusapi.org", "custom_domain": true }
+  ],
+
+  // Turn OFF the *.workers.dev subdomain (#30). It defaults to true when this
+  // key is absent, which left the Worker serving the same content on both
+  // censusapi.<subdomain>.workers.dev and the custom domains above — duplicate
+  // public surface, and an unpolished URL that leaked into early smoke tests.
+  // The custom_domain routes are independent of this flag and are unaffected.
+  //
+  // NOTE: this takes effect on the next REAL deploy (`npm run cf:deploy`, an
+  // operator step). Committing it does not change live behaviour on its own;
+  // `npm run cf:validate` only proves the config is well-formed. Once deployed,
+  // use the custom domain in any documentation/smoke test, not workers.dev.
+  "workers_dev": false,
+  "observability": {
+    "enabled": true
+  },
+
+  // Bulk data: versioned Parquet + release manifests.
+  // Declaring the binding does not require the bucket to exist; a real deploy
+  // does. Operator: `wrangler r2 bucket create census-data`.
+  "r2_buckets": [
+    {
+      "binding": "CENSUS_DATA",
+      "bucket_name": "census-data"
+    }
+  ],
+
+  // API metering (#11): per-key, per-UTC-day request counters, written with an
+  // expirationTtl so buckets expire themselves instead of needing a sweeper.
+  // Namespace created 2026-07-30 on the personal account (docs/cloudflare.md).
+  "kv_namespaces": [
+    {
+      "binding": "API_METERING",
+      "id": "3fd073aa768847098021d71c3ba27c4f"
+    }
+  ],
+
+  // Accounts + API keys (#11). D1 rather than KV because "is this key valid and
+  // what tier is it" must be read-your-writes consistent — a paid upgrade or a
+  // revocation that takes up to a minute to propagate is a support ticket (or a
+  // security hole). Usage counters stay in KV above, where eventual consistency
+  // is cheap and acceptable. Rationale + schema: docs/api-billing.md.
+  //
+  // Database created 2026-07-30 on the personal account; schema applied from
+  // workers/api/migrations/. See docs/cloudflare.md.
+  "d1_databases": [
+    {
+      "binding": "CENSUS_DB",
+      "database_name": "censusapi",
+      "database_id": "d3bb51ec-f574-4d4b-a116-5ad4f0e5a52c",
+      "migrations_dir": "workers/api/migrations"
+    }
+  ],
+
+  // Plain (non-secret) vars. BILLING_ENABLED gates every Stripe code path and
+  // defaults OFF: with it unset/"false" the billing routes answer 503 and no
+  // Stripe credential is ever read, so the Worker deploys and runs correctly
+  // before a Stripe account exists. Flipping it on is an operator step that
+  // also requires the STRIPE_* secrets (`wrangler secret put`) — never vars,
+  // never committed. See docs/cloudflare.md "Operator checklist".
+  "vars": {
+    "BILLING_ENABLED": "false"
+  },
+
+  // --- Static assets (issue #10) ---------------------------------------------
+  // The censusapi.org website: a Vite + React SPA in site/, built to site/dist.
+  //
+  // "directory" must EXIST before `wrangler deploy --dry-run` (and before a real
+  // deploy) — build it first: `npm --prefix site run build`. site/dist is
+  // gitignored, so a clean checkout has to build the site before validating.
+  //
+  // Request order (with "run_worker_first" unset): Cloudflare matches STATIC
+  // ASSETS FIRST. A request that matches a file in site/dist is served from
+  // here without ever invoking the Worker; only paths with no matching asset
+  // are passed to the Worker ("main"), and the Worker's response is FINAL.
+  //
+  // Consequence: "not_found_handling" is applied by THIS handler, not to the
+  // Worker's output — so it only takes effect for unmatched paths if the Worker
+  // hands them back via env.ASSETS.fetch(request). workers/api/src/index.ts
+  // does exactly that for everything except its own routes, which is what makes
+  // "single-page-application" (rewrite unknown paths to index.html, HTTP 200)
+  // reach the client-side router and its 404 page on direct hits/refreshes.
+  // Without that fall-back call, every client route would get the Worker's own
+  // response instead. A new Worker route added later shadows the same path on
+  // the site only if it is a path with no matching asset.
+  //
+  // "binding" exposes env.ASSETS to the Worker for exactly this programmatic
+  // fall-back. #11 kept the final `return env.ASSETS.fetch(request)` and added
+  // its /v1/* routes ABOVE it; every later route must do the same.
+  "assets": {
+    "directory": "./site/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}

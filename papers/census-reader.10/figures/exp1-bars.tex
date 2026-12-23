@@ -1,0 +1,56 @@
+% Experiments 1 + 1b bar chart (edit-distance<=1), inline PGFPlots.
+% CORRECTED left-padded data (censusapi#66/#68). Data sources:
+% refs/exp1b-run-record/eval_results_1b_leftpad.json (base + exp1b),
+% refs/exp1b-run-record/eval_exp1_leftpad.json (exp1),
+% refs/tier2-model-matrix.md Benchmark B (CRNN measured bar: 28/30 = 93% on
+% snippets, 0/13 on bordered cells). The held-out-test column carries NO CRNN
+% bar: the CENSUS-HWR paper (joshi2023census) reports CER only (mean 4.65%,
+% 10-fold CV) -- no comparable word-level figure exists (v2 audit flag #2).
+% Companion source script: figures/src/exp1_bars.py (same data).
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=0.95\linewidth,
+    height=6.2cm,
+    ymin=0, ymax=105,
+    ylabel={edit-distance $\le 1$ (\%)},
+    symbolic x coords={Snippets (n=30), Bordered cells (n=13), Held-out test (n=2000)},
+    xtick=data,
+    x tick label style={font=\small},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\small,
+                  /tikz/every even column/.append style={column sep=0.4cm}},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    enlarge x limits=0.2,
+]
+% base olmOCR-2-7B, corrected same-protocol control (left-padded)
+\addplot+[style={fill=blue!25,draw=blue!60!black}] coordinates {
+    (Snippets (n=30), 70.0)
+    (Bordered cells (n=13), 53.8)
+    (Held-out test (n=2000), 67.3)
+};
+% Experiment 1 LoRA ($18), corrected left-padded
+\addplot+[style={fill=blue!55,draw=blue!75!black}] coordinates {
+    (Snippets (n=30), 73.3)
+    (Bordered cells (n=13), 69.2)
+    (Held-out test (n=2000), 89.3)
+};
+% Experiment 1b LoRA ($48; r=32, 2 epochs, 248k crops)
+\addplot+[style={fill=blue!85,draw=blue!90!black}] coordinates {
+    (Snippets (n=30), 86.7)
+    (Bordered cells (n=13), 61.5)
+    (Held-out test (n=2000), 90.9)
+};
+% census-trained CRNN bar (measured only: 28/30 = 93 on snippets, 0/13 on
+% cells). No held-out-test coordinate: the CENSUS-HWR paper reports CER only,
+% so no comparable word-level CRNN bar exists for that column.
+\addplot+[style={fill=gray!30,draw=gray!70!black,postaction={pattern=north east lines, pattern color=gray!70}}] coordinates {
+    (Snippets (n=30), 93)
+    (Bordered cells (n=13), 0)
+};
+\legend{base olmOCR-2 (corrected), Exp.~1 LoRA (\$18), Exp.~1b LoRA (\$48), CENSUS-HWR CRNN (measured)}
+\end{axis}
+\end{tikzpicture}

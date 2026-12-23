@@ -1,0 +1,33 @@
+{
+  "name": "censusapi",
+  "description": "Open, AI-transcribed index of historical US census records",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check:ci": "npm run test",
+    "check:all": "npm run test && npm run workers:typecheck && npm run site:build && npm run site:audit && npm run cf:validate",
+    "test": "npm run test:scripts && npm run test:pipeline && npm run test:workers",
+    "test:scripts": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+    "test:pipeline": "python3 -m unittest discover -s pipeline -p 'test_*.py' -t .",
+    "test:workers": "node --test 'workers/api/src/**/*.test.ts'",
+    "workers:types": "wrangler types",
+    "workers:typecheck": "npm run workers:types --silent && tsc -p workers/api/tsconfig.json",
+    "lint": "echo 'No linter configured. Customize this script for your project.' && exit 0",
+    "site:install": "npm --prefix site install",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site ci --no-audit --no-fund && npm --prefix site run build",
+    "site:audit": "node scripts/audit-site.mjs",
+    "cf:validate": "wrangler deploy --dry-run --outdir=dist",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "typescript": "~6.0.2",
+    "wrangler": "^4.152.0"
+  },
+  "overrides": {
+    "undici@>=7 <7.30.1": "7.30.1"
+  }
+}

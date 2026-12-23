@@ -1,0 +1,24 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+NOTE: padding_side forced to 'left' -- this is a CONTROL arm and is NOT protocol-comparable with exp1.
+padding_side in effect: left
+benchmarks: snippets=30 cells=13 census_hwr_test=2000
+adapter: /home/ubuntu/exp1/runs/x3/KEEP-checkpoint-4000
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.43s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.41s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.19s/it]
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  lora_generic/snippets: 30/30
+lora_generic/snippets: exact 18/30 (60.0%)  edit<=1 27/30 (90.0%)
+  lora_generic/cells: 13/13
+lora_generic/cells: exact 6/13 (46.2%)  edit<=1 9/13 (69.2%)
+  lora_generic/census_hwr_test: 32/2000
+  lora_generic/census_hwr_test: 352/2000
+  lora_generic/census_hwr_test: 672/2000
+  lora_generic/census_hwr_test: 992/2000
+  lora_generic/census_hwr_test: 1312/2000
+  lora_generic/census_hwr_test: 1632/2000
+  lora_generic/census_hwr_test: 1952/2000
+lora_generic/census_hwr_test: exact 1469/2000 (73.5%)  edit<=1 1806/2000 (90.3%)
+checkpointed -> /home/ubuntu/exp1/evals/eval_x3_ckpt4000_leftpad.json
+WROTE /home/ubuntu/exp1/evals/eval_x3_ckpt4000_leftpad.json

@@ -1,0 +1,198 @@
+{
+ "qwen3vl": {
+  "snippets": {
+   "exact": 3,
+   "near": 9,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 4,
+   "near": 7,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "\u0417\u043e\u043b\u0432\u0438\u043d\u0433\u0435\u0440 \u042d\u043c\u0438\u043b",
+    "L42C8_relationship": "H. K. K.",
+    "L42C9_sex": "m",
+    "L42C11_age": "5-7",
+    "L42C3_household_visitation_number": "48",
+    "L43C7_name": "abre m",
+    "L43C8_relationship": "wrk",
+    "L43C9_sex": "p",
+    "L43C11_age": "3",
+    "L44C7_name": "Gates john",
+    "L44C8_relationship": "Fred mar",
+    "L44C9_sex": "in",
+    "L44C11_age": "24"
+   }
+  }
+ },
+ "olmocr2": {
+  "snippets": {
+   "exact": 8,
+   "near": 21,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 4,
+   "near": 8,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "Bolinger Lee W.",
+    "L42C8_relationship": "Hend",
+    "L42C9_sex": "in",
+    "L42C11_age": "5-7",
+    "L42C3_household_visitation_number": "48",
+    "L43C7_name": "Alice M",
+    "L43C8_relationship": "wpe",
+    "L43C9_sex": "\u53e3",
+    "L43C11_age": "53",
+    "L44C7_name": "Gate John",
+    "L44C8_relationship": "Vfired man",
+    "L44C9_sex": "in",
+    "L44C11_age": "24"
+   }
+  }
+ },
+ "nanonets": {
+  "snippets": {
+   "exact": 6,
+   "near": 18,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 5,
+   "near": 6,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "Bollinger Law",
+    "L42C8_relationship": "Black",
+    "L42C9_sex": "m",
+    "L42C11_age": "s-7",
+    "L42C3_household_visitation_number": "48",
+    "L43C7_name": "alrea m",
+    "L43C8_relationship": "wife",
+    "L43C9_sex": "#",
+    "L43C11_age": "M",
+    "L44C7_name": "Gates John",
+    "L44C8_relationship": "Hendman",
+    "L44C9_sex": "in",
+    "L44C11_age": "24"
+   }
+  }
+ },
+ "got": {
+  "snippets": {
+   "exact": 4,
+   "near": 6,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 3,
+   "near": 6,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "Borthinges",
+    "L42C8_relationship": "IBLan1",
+    "L42C9_sex": "m",
+    "L42C11_age": "5-7",
+    "L42C3_household_visitation_number": "ya",
+    "L43C7_name": "0.1\u5de5\u4f5c\u91cfm",
+    "L43C8_relationship": "WIn",
+    "L43C9_sex": "e",
+    "L43C11_age": "3",
+    "L44C7_name": "Mater John",
+    "L44C8_relationship": "VULMA",
+    "L44C9_sex": "m",
+    "L44C11_age": "24"
+   }
+  }
+ },
+ "hunyuan": {
+  "snippets": {
+   "exact": 0,
+   "near": 0,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 0,
+   "near": 2,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "PATTON",
+    "L42C8_relationship": "H",
+    "L42C9_sex": "2",
+    "L42C11_age": "T",
+    "L42C3_household_visitation_number": "H",
+    "L43C7_name": "___",
+    "L43C8_relationship": ".",
+    "L43C9_sex": "14",
+    "L43C11_age": "S",
+    "L44C7_name": "Hatter",
+    "L44C8_relationship": "Firmum",
+    "L44C9_sex": "2",
+    "L44C11_age": "#"
+   }
+  }
+ },
+ "paddle": {
+  "snippets": {
+   "exact": 0,
+   "near": 0,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 0,
+   "near": 0,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L42C8_relationship": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L42C9_sex": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L42C11_age": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L42C3_household_visitation_number": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L43C7_name": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L43C8_relationship": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L43C9_sex": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L43C11_age": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L44C7_name": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L44C8_relationship": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L44C9_sex": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>",
+    "L44C11_age": "<error: TypeError: create_causal_mask() got an unexpected keyword argument 'inputs_embeds'>"
+   }
+  }
+ },
+ "deepseek": {
+  "snippets": {
+   "exact": 0,
+   "near": 0,
+   "n": 30,
+   "labels_removed": true
+  },
+  "cells": {
+   "exact": 0,
+   "near": 0,
+   "n": 13,
+   "preds": {
+    "L42C7_name": "None",
+    "L42C8_relationship": "None",
+    "L42C9_sex": "None",
+    "L42C11_age": "None",
+    "L42C3_household_visitation_number": "None",
+    "L43C7_name": "None",
+    "L43C8_relationship": "None",
+    "L43C9_sex": "None",
+    "L43C11_age": "None",
+    "L44C7_name": "None",
+    "L44C8_relationship": "None",
+    "L44C9_sex": "None",
+    "L44C11_age": "None"
+   }
+  }
+ }
+}

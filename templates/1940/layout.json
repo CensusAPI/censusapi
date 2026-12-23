@@ -1,0 +1,2039 @@
+{
+  "schema": "censusapi/page-layout/v1",
+  "layout_version": "1.0.0",
+  "census_year": 1940,
+  "form": {
+    "title": "Sixteenth Census of the United States: 1940 -- Population Schedule",
+    "printing_office_form_number": "16-004",
+    "lines_per_side": 40,
+    "lines_per_sheet": 80,
+    "main_grid_column_count": 34,
+    "supplementary_column_count": 16,
+    "total_numbered_columns": 50,
+    "column_list_verified_against": [
+      "https://www.archives.gov/research/census/1940",
+      "https://1940census.archives.gov/",
+      "https://www.census.gov/history/pdf/1940instructions.pdf",
+      "the printed column headings on the calibration image itself (see calibration.reference_image)"
+    ]
+  },
+  "coordinates": {
+    "origin": "top-left",
+    "units": "fraction",
+    "x": "fraction of image width (0.0 = left edge, 1.0 = right edge)",
+    "y": "fraction of image height (0.0 = top edge, 1.0 = bottom edge)",
+    "note": "Fractions, not pixels, so the template survives a change in NARA scan resolution. Multiply by the actual image width/height to get pixels."
+  },
+  "calibration": {
+    "reference_image": {
+      "manifest": "data/manifests/il-53-51.json",
+      "local_root": "data/raw/1940/il/livingston-county/53-51",
+      "filename": "m-t0627-00837-01077.jpg",
+      "roll": "m-t0627-00837",
+      "frame": "01077",
+      "side": "B",
+      "sheet_no": "3B",
+      "width_px": 7160,
+      "height_px": 5372,
+      "dpi": 300,
+      "mode": "L"
+    },
+    "method": "Dark-pixel projection profiles over the calibration image: vertical rules detected per 140px-tall band and clustered across the whole data area; horizontal rules detected per x-band. Every boundary was then cross-checked against the printed column-number row (the row of '1 2 3 ... 34' / '35 ... 50 K ... Z' digits directly above the data area) so each cell is attributed to the right printed column.",
+    "residual_px": {
+      "columns": 12,
+      "rows": 16,
+      "comment": "Microfilm frames carry ~0.3 degrees of skew plus mild non-linear film distortion, so a single rectilinear grid cannot fit every rule exactly. Observed worst-case deviation between a template boundary and the printed rule on the calibration image: ~12px horizontally, ~16px vertically (out of a 76px row pitch). Crop cells with padding, or deskew/register per image, before OCR."
+    }
+  },
+  "sides": {
+    "A": {
+      "side": "A",
+      "first_line": 1,
+      "last_line": 40,
+      "supplementary_lines": [
+        14,
+        29
+      ],
+      "note": "Side A of the sheet. One JPEG frame = one side."
+    },
+    "B": {
+      "side": "B",
+      "first_line": 41,
+      "last_line": 80,
+      "supplementary_lines": [
+        55,
+        68
+      ],
+      "note": "Side B of the sheet. Which physical frame is A vs B comes from the sheet-number field (see zones.page_header field 'sheet_no'), not from this template."
+    }
+  },
+  "zones": {
+    "page_header": {
+      "label": "Printed sheet header (state/county/place, S.D. and E.D. numbers, sheet number, enumerator)",
+      "bounds": {
+        "x0": 0.041899,
+        "y0": 0.035369,
+        "x1": 0.949721,
+        "y1": 0.108153
+      },
+      "precision": "approximate -- the header is filled on ruled lines, not in boxed cells",
+      "fields": [
+        {
+          "id": "state",
+          "label": "State",
+          "type": "text",
+          "bounds": {
+            "x0": 0.060056,
+            "y0": 0.06143,
+            "x1": 0.107542,
+            "y1": 0.075391
+          }
+        },
+        {
+          "id": "county",
+          "label": "County",
+          "type": "text",
+          "bounds": {
+            "x0": 0.061453,
+            "y0": 0.080045,
+            "x1": 0.131285,
+            "y1": 0.094006
+          }
+        },
+        {
+          "id": "incorporated_place",
+          "label": "Incorporated place",
+          "type": "text",
+          "bounds": {
+            "x0": 0.196927,
+            "y0": 0.06143,
+            "x1": 0.287709,
+            "y1": 0.075391
+          }
+        },
+        {
+          "id": "township_or_other_division",
+          "label": "Township or other division of county",
+          "type": "text",
+          "bounds": {
+            "x0": 0.208101,
+            "y0": 0.080045,
+            "x1": 0.294693,
+            "y1": 0.094006
+          }
+        },
+        {
+          "id": "ward_of_city",
+          "label": "Ward of city",
+          "type": "text",
+          "bounds": {
+            "x0": 0.324022,
+            "y0": 0.06143,
+            "x1": 0.350559,
+            "y1": 0.075391
+          }
+        },
+        {
+          "id": "block_nos",
+          "label": "Block Nos.",
+          "type": "text",
+          "bounds": {
+            "x0": 0.319832,
+            "y0": 0.080045,
+            "x1": 0.350559,
+            "y1": 0.094006
+          }
+        },
+        {
+          "id": "unincorporated_place",
+          "label": "Unincorporated place",
+          "type": "text",
+          "bounds": {
+            "x0": 0.410615,
+            "y0": 0.06143,
+            "x1": 0.50419,
+            "y1": 0.075391
+          }
+        },
+        {
+          "id": "institution",
+          "label": "Institution",
+          "type": "text",
+          "bounds": {
+            "x0": 0.389665,
+            "y0": 0.080045,
+            "x1": 0.50419,
+            "y1": 0.094006
+          }
+        },
+        {
+          "id": "supervisors_district_no",
+          "label": "S. D. No.",
+          "type": "text",
+          "bounds": {
+            "x0": 0.782123,
+            "y0": 0.050633,
+            "x1": 0.828212,
+            "y1": 0.069806
+          }
+        },
+        {
+          "id": "enumeration_district_no",
+          "label": "E. D. No.",
+          "type": "text",
+          "bounds": {
+            "x0": 0.851257,
+            "y0": 0.050633,
+            "x1": 0.899441,
+            "y1": 0.069806
+          }
+        },
+        {
+          "id": "sheet_no",
+          "label": "Sheet No. (number + side letter A/B)",
+          "type": "text",
+          "bounds": {
+            "x0": 0.901536,
+            "y0": 0.069806,
+            "x1": 0.936453,
+            "y1": 0.088421
+          }
+        },
+        {
+          "id": "enumeration_date",
+          "label": "Enumerated by me on ____, 1940",
+          "type": "text",
+          "bounds": {
+            "x0": 0.817737,
+            "y0": 0.074088,
+            "x1": 0.880587,
+            "y1": 0.088421
+          }
+        },
+        {
+          "id": "enumerator_name",
+          "label": "Enumerator (signature)",
+          "type": "text",
+          "bounds": {
+            "x0": 0.764665,
+            "y0": 0.090283,
+            "x1": 0.891061,
+            "y1": 0.105175
+          }
+        }
+      ]
+    },
+    "column_header": {
+      "label": "Printed column headings (group bands + per-column question text)",
+      "bounds": {
+        "x0": 0.047207,
+        "y0": 0.108153,
+        "x1": 0.936034,
+        "y1": 0.218913
+      },
+      "column_number_row": {
+        "x0": 0.047207,
+        "y0": 0.212211,
+        "x1": 0.936034,
+        "y1": 0.218913
+      }
+    },
+    "main_grid": {
+      "label": "40-line person grid, columns 1-34",
+      "bounds": {
+        "x0": 0.047207,
+        "y0": 0.218913,
+        "x1": 0.936034,
+        "y1": 0.787789
+      },
+      "row_count": 40,
+      "row_pitch": 0.014222
+    },
+    "supplementary_block": {
+      "label": "SUPPLEMENTARY QUESTIONS -- columns 35-50, asked only of the two sampled lines on this side",
+      "bounds": {
+        "x0": 0.048045,
+        "y0": 0.788161,
+        "x1": 0.937011,
+        "y1": 0.914743
+      },
+      "header_bounds": {
+        "x0": 0.048045,
+        "y0": 0.788161,
+        "x1": 0.937011,
+        "y1": 0.873232
+      },
+      "column_number_row": {
+        "x0": 0.048045,
+        "y0": 0.873232,
+        "x1": 0.937011,
+        "y1": 0.883656
+      },
+      "row_count": 2,
+      "note": "Distinct sub-region with its own column geometry; it is NOT part of the 40-line main row grid. The two rows correspond to the sampled lines listed in sides.<side>.supplementary_lines, which are pre-printed on the form."
+    },
+    "footer_notes": {
+      "label": "Printed symbols/explanatory notes and coding instructions (no enumerator entries)",
+      "bounds": {
+        "x0": 0.047207,
+        "y0": 0.914743,
+        "x1": 0.936034,
+        "y1": 0.986783
+      }
+    }
+  },
+  "column_types": {
+    "line_number": "Pre-printed line number; an anchor, not a transcription target.",
+    "text": "Free text (handwritten words).",
+    "person_name": "Surname, given name(s); an '(X)' after a name marks the household informant.",
+    "place": "Place name (state, county, city, or foreign country); heavily ditto-marked.",
+    "integer": "Whole number.",
+    "currency": "Dollar amount (no cents on this form).",
+    "yes_no": "Single-mark yes/no answer.",
+    "enum": "Single-mark answer from a small printed code set.",
+    "code": "Office-use coding box -- 'CODE (Leave blank)'. Filled by Census Bureau coders, not the enumerator; not a transcription target."
+  },
+  "column_flags": {
+    "printed": "Cell content is pre-printed on the form.",
+    "ditto_prone": "Enumerators routinely dittoed this column (quote marks, 'do.', a vertical stroke). Downstream fill-down logic is expected.",
+    "single_mark": "One or two characters only -- the checkbox equivalent on this form. Crop tightly and classify rather than running full handwriting OCR.",
+    "office_use": "Filled by Census Bureau coders after collection; skip for transcription, keep for provenance."
+  },
+  "registration": {
+    "note": "Fractional bounds are calibrated on ONE frame. Sibling frames of the same roll differ in pixel size (7144-7208 x 5356-5468 px across ED 53-51) and in where the paper sits inside the frame, so the template must be registered to each page before cropping. These four anchors are the printed rules a registration pass should find: the table's outermost left/right vertical rules and its outermost top/bottom horizontal rules. Map detected anchor pixels onto these fractions (translate + scale per axis) to obtain that page's transform.",
+    "x_left": 0.047207,
+    "x_right": 0.936034,
+    "y_top": 0.108153,
+    "y_bottom": 0.914743
+  },
+  "columns": [
+    {
+      "id": "main_line_line_number_left",
+      "column": null,
+      "code_letter": null,
+      "name": "line_number_left",
+      "label": "Line No. (pre-printed, left margin)",
+      "group": "line_number",
+      "group_label": "Line No.",
+      "type": "line_number",
+      "flags": [
+        "printed"
+      ],
+      "x0": 0.047207,
+      "x1": 0.058659
+    },
+    {
+      "id": "main_01_street",
+      "column": 1,
+      "code_letter": null,
+      "name": "street",
+      "label": "Street, avenue, road, etc.",
+      "group": "location",
+      "group_label": "LOCATION",
+      "type": "text",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.058659,
+      "x1": 0.069693
+    },
+    {
+      "id": "main_02_house_number",
+      "column": 2,
+      "code_letter": null,
+      "name": "house_number",
+      "label": "House number (in cities and towns)",
+      "group": "location",
+      "group_label": "LOCATION",
+      "type": "text",
+      "flags": [],
+      "x0": 0.069693,
+      "x1": 0.08757
+    },
+    {
+      "id": "main_03_household_visitation_number",
+      "column": 3,
+      "code_letter": null,
+      "name": "household_visitation_number",
+      "label": "Number of household in order of visitation",
+      "group": "household_data",
+      "group_label": "HOUSEHOLD DATA",
+      "type": "integer",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.08757,
+      "x1": 0.098603
+    },
+    {
+      "id": "main_04_home_owned_or_rented",
+      "column": 4,
+      "code_letter": null,
+      "name": "home_owned_or_rented",
+      "label": "Home owned (O) or rented (R)",
+      "group": "household_data",
+      "group_label": "HOUSEHOLD DATA",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.098603,
+      "x1": 0.109637
+    },
+    {
+      "id": "main_05_home_value_or_monthly_rent",
+      "column": 5,
+      "code_letter": null,
+      "name": "home_value_or_monthly_rent",
+      "label": "Value of home, if owned, or monthly rental, if rented",
+      "group": "household_data",
+      "group_label": "HOUSEHOLD DATA",
+      "type": "currency",
+      "flags": [],
+      "x0": 0.109637,
+      "x1": 0.131006
+    },
+    {
+      "id": "main_06_lives_on_farm",
+      "column": 6,
+      "code_letter": null,
+      "name": "lives_on_farm",
+      "label": "Does this household live on a farm? (Yes or No)",
+      "group": "household_data",
+      "group_label": "HOUSEHOLD DATA",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.131006,
+      "x1": 0.141899
+    },
+    {
+      "id": "main_07_name",
+      "column": 7,
+      "code_letter": null,
+      "name": "name",
+      "label": "Name of each person whose usual place of residence on April 1, 1940, was in this household",
+      "group": "name",
+      "group_label": "NAME",
+      "type": "person_name",
+      "flags": [],
+      "x0": 0.141899,
+      "x1": 0.235615
+    },
+    {
+      "id": "main_08_relationship_to_head",
+      "column": 8,
+      "code_letter": null,
+      "name": "relationship_to_head",
+      "label": "Relationship of this person to the head of the household",
+      "group": "relation",
+      "group_label": "RELATION",
+      "type": "text",
+      "flags": [],
+      "x0": 0.235615,
+      "x1": 0.273184
+    },
+    {
+      "id": "main_A_code_relationship",
+      "column": null,
+      "code_letter": "A",
+      "name": "code_relationship",
+      "label": "CODE (Leave blank)",
+      "group": "relation",
+      "group_label": "RELATION",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.273184,
+      "x1": 0.280866
+    },
+    {
+      "id": "main_09_sex",
+      "column": 9,
+      "code_letter": null,
+      "name": "sex",
+      "label": "Sex -- Male (M), Female (F)",
+      "group": "personal_description",
+      "group_label": "PERSONAL DESCRIPTION",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.280866,
+      "x1": 0.292318
+    },
+    {
+      "id": "main_10_color_or_race",
+      "column": 10,
+      "code_letter": null,
+      "name": "color_or_race",
+      "label": "Color or race",
+      "group": "personal_description",
+      "group_label": "PERSONAL DESCRIPTION",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.292318,
+      "x1": 0.307263
+    },
+    {
+      "id": "main_11_age_at_last_birthday",
+      "column": 11,
+      "code_letter": null,
+      "name": "age_at_last_birthday",
+      "label": "Age at last birthday",
+      "group": "personal_description",
+      "group_label": "PERSONAL DESCRIPTION",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.307263,
+      "x1": 0.318715
+    },
+    {
+      "id": "main_12_marital_status",
+      "column": 12,
+      "code_letter": null,
+      "name": "marital_status",
+      "label": "Marital status -- Single (S), Married (M), Widowed (Wd), Divorced (D)",
+      "group": "personal_description",
+      "group_label": "PERSONAL DESCRIPTION",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.318715,
+      "x1": 0.33338
+    },
+    {
+      "id": "main_13_attended_school_since_mar_1_1940",
+      "column": 13,
+      "code_letter": null,
+      "name": "attended_school_since_mar_1_1940",
+      "label": "Attended school or college any time since March 1, 1940? (Yes or No)",
+      "group": "education",
+      "group_label": "EDUCATION",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.33338,
+      "x1": 0.344274
+    },
+    {
+      "id": "main_14_highest_grade_completed",
+      "column": 14,
+      "code_letter": null,
+      "name": "highest_grade_completed",
+      "label": "Highest grade of school completed",
+      "group": "education",
+      "group_label": "EDUCATION",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.344274,
+      "x1": 0.355307
+    },
+    {
+      "id": "main_B_code_education",
+      "column": null,
+      "code_letter": "B",
+      "name": "code_education",
+      "label": "CODE (Leave blank)",
+      "group": "education",
+      "group_label": "EDUCATION",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.355307,
+      "x1": 0.366341
+    },
+    {
+      "id": "main_15_place_of_birth",
+      "column": 15,
+      "code_letter": null,
+      "name": "place_of_birth",
+      "label": "Place of birth. If born in the United States, give State, Territory, or possession. If foreign born, give country in which birthplace was situated on January 1, 1937",
+      "group": "place_of_birth",
+      "group_label": "PLACE OF BIRTH",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.366341,
+      "x1": 0.413687
+    },
+    {
+      "id": "main_C_code_place_of_birth",
+      "column": null,
+      "code_letter": "C",
+      "name": "code_place_of_birth",
+      "label": "CODE (Leave blank)",
+      "group": "place_of_birth",
+      "group_label": "PLACE OF BIRTH",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.413687,
+      "x1": 0.424581
+    },
+    {
+      "id": "main_16_citizenship_if_foreign_born",
+      "column": 16,
+      "code_letter": null,
+      "name": "citizenship_if_foreign_born",
+      "label": "Citizenship of the foreign born",
+      "group": "place_of_birth",
+      "group_label": "PLACE OF BIRTH",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.424581,
+      "x1": 0.435615
+    },
+    {
+      "id": "main_17_residence_1935_city",
+      "column": 17,
+      "code_letter": null,
+      "name": "residence_1935_city",
+      "label": "Residence, April 1, 1935: City, town, or village",
+      "group": "residence_1935",
+      "group_label": "RESIDENCE, APRIL 1, 1935",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.435615,
+      "x1": 0.476257
+    },
+    {
+      "id": "main_18_residence_1935_county",
+      "column": 18,
+      "code_letter": null,
+      "name": "residence_1935_county",
+      "label": "Residence, April 1, 1935: County",
+      "group": "residence_1935",
+      "group_label": "RESIDENCE, APRIL 1, 1935",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.476257,
+      "x1": 0.513966
+    },
+    {
+      "id": "main_19_residence_1935_state",
+      "column": 19,
+      "code_letter": null,
+      "name": "residence_1935_state",
+      "label": "Residence, April 1, 1935: State (or Territory or foreign country)",
+      "group": "residence_1935",
+      "group_label": "RESIDENCE, APRIL 1, 1935",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.513966,
+      "x1": 0.551257
+    },
+    {
+      "id": "main_20_residence_1935_on_farm",
+      "column": 20,
+      "code_letter": null,
+      "name": "residence_1935_on_farm",
+      "label": "Residence, April 1, 1935: On a farm? (Yes or No)",
+      "group": "residence_1935",
+      "group_label": "RESIDENCE, APRIL 1, 1935",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.551257,
+      "x1": 0.562291
+    },
+    {
+      "id": "main_D_code_residence_1935",
+      "column": null,
+      "code_letter": "D",
+      "name": "code_residence_1935",
+      "label": "CODE (Leave blank)",
+      "group": "residence_1935",
+      "group_label": "RESIDENCE, APRIL 1, 1935",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.562291,
+      "x1": 0.58324
+    },
+    {
+      "id": "main_21_at_work_for_pay",
+      "column": 21,
+      "code_letter": null,
+      "name": "at_work_for_pay",
+      "label": "Was this person AT WORK for pay or profit in private or nonemergency Govt. work during week of March 24-30? (Yes or No)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.58324,
+      "x1": 0.597486
+    },
+    {
+      "id": "main_22_at_public_emergency_work",
+      "column": 22,
+      "code_letter": null,
+      "name": "at_public_emergency_work",
+      "label": "If not, was he at work on, or assigned to, public EMERGENCY WORK (WPA, NYA, CCC, etc.) during week of March 24-30? (Yes or No)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.597486,
+      "x1": 0.611732
+    },
+    {
+      "id": "main_23_seeking_work",
+      "column": 23,
+      "code_letter": null,
+      "name": "seeking_work",
+      "label": "Was this person SEEKING WORK? (Yes or No)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.611732,
+      "x1": 0.625978
+    },
+    {
+      "id": "main_24_had_a_job",
+      "column": 24,
+      "code_letter": null,
+      "name": "had_a_job",
+      "label": "If not seeking work, did he HAVE A JOB, business, etc.? (Yes or No)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.625978,
+      "x1": 0.640363
+    },
+    {
+      "id": "main_25_activity_if_not_working",
+      "column": 25,
+      "code_letter": null,
+      "name": "activity_if_not_working",
+      "label": "Indicate whether engaged in home housework (H), in school (S), unable to work (U), or other (Ot)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.640363,
+      "x1": 0.657961
+    },
+    {
+      "id": "main_E_code_employment_status",
+      "column": null,
+      "code_letter": "E",
+      "name": "code_employment_status",
+      "label": "CODE (Leave blank)",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.657961,
+      "x1": 0.665642
+    },
+    {
+      "id": "main_26_hours_worked_week_mar_24_30",
+      "column": 26,
+      "code_letter": null,
+      "name": "hours_worked_week_mar_24_30",
+      "label": "Number of hours worked during week of March 24-30, 1940",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.665642,
+      "x1": 0.686592
+    },
+    {
+      "id": "main_27_duration_of_unemployment_weeks",
+      "column": 27,
+      "code_letter": null,
+      "name": "duration_of_unemployment_weeks",
+      "label": "Duration of unemployment up to March 30, 1940 -- in weeks",
+      "group": "employment_status",
+      "group_label": "PERSONS 14 YEARS OLD AND OVER -- EMPLOYMENT STATUS",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.686592,
+      "x1": 0.707821
+    },
+    {
+      "id": "main_28_occupation",
+      "column": 28,
+      "code_letter": null,
+      "name": "occupation",
+      "label": "OCCUPATION: Trade, profession, or particular kind of work",
+      "group": "occupation_industry_class",
+      "group_label": "OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "text",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.707821,
+      "x1": 0.761872
+    },
+    {
+      "id": "main_29_industry",
+      "column": 29,
+      "code_letter": null,
+      "name": "industry",
+      "label": "INDUSTRY: Industry or business",
+      "group": "occupation_industry_class",
+      "group_label": "OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "text",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.761872,
+      "x1": 0.815922
+    },
+    {
+      "id": "main_30_class_of_worker",
+      "column": 30,
+      "code_letter": null,
+      "name": "class_of_worker",
+      "label": "Class of worker",
+      "group": "occupation_industry_class",
+      "group_label": "OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.815922,
+      "x1": 0.826955
+    },
+    {
+      "id": "main_F_code_occupation_industry_class",
+      "column": null,
+      "code_letter": "F",
+      "name": "code_occupation_industry_class",
+      "label": "CODE (Leave blank)",
+      "group": "occupation_industry_class",
+      "group_label": "OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.826955,
+      "x1": 0.86676,
+      "sub_cells": [
+        {
+          "x0": 0.826955,
+          "x1": 0.844693
+        },
+        {
+          "x0": 0.844693,
+          "x1": 0.858799
+        },
+        {
+          "x0": 0.858799,
+          "x1": 0.86676
+        }
+      ]
+    },
+    {
+      "id": "main_31_weeks_worked_1939",
+      "column": 31,
+      "code_letter": null,
+      "name": "weeks_worked_1939",
+      "label": "Number of weeks worked in 1939 (equivalent full-time weeks)",
+      "group": "income_1939",
+      "group_label": "INCOME IN 1939 (12 months ending December 31, 1939)",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.86676,
+      "x1": 0.877793
+    },
+    {
+      "id": "main_32_wage_or_salary_income_1939",
+      "column": 32,
+      "code_letter": null,
+      "name": "wage_or_salary_income_1939",
+      "label": "Amount of money wages or salary received (including commissions), 1939",
+      "group": "income_1939",
+      "group_label": "INCOME IN 1939 (12 months ending December 31, 1939)",
+      "type": "currency",
+      "flags": [],
+      "x0": 0.877793,
+      "x1": 0.898883
+    },
+    {
+      "id": "main_33_other_income_50_plus",
+      "column": 33,
+      "code_letter": null,
+      "name": "other_income_50_plus",
+      "label": "Did this person receive income of $50 or more from sources other than money wages or salary? (Yes or No)",
+      "group": "income_1939",
+      "group_label": "INCOME IN 1939 (12 months ending December 31, 1939)",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.898883,
+      "x1": 0.913268
+    },
+    {
+      "id": "main_34_farm_schedule_number",
+      "column": 34,
+      "code_letter": null,
+      "name": "farm_schedule_number",
+      "label": "Number of Farm Schedule",
+      "group": "farm_schedule",
+      "group_label": "Number of Farm Schedule",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.913268,
+      "x1": 0.924441
+    },
+    {
+      "id": "main_line_line_number_right",
+      "column": null,
+      "code_letter": null,
+      "name": "line_number_right",
+      "label": "Line No. (pre-printed, right margin)",
+      "group": "line_number",
+      "group_label": "Line No.",
+      "type": "line_number",
+      "flags": [
+        "printed"
+      ],
+      "x0": 0.924441,
+      "x1": 0.936034
+    }
+  ],
+  "supplementary_columns": [
+    {
+      "id": "supp_line_line_number_left",
+      "column": null,
+      "code_letter": null,
+      "name": "line_number_left",
+      "label": "Line No. (pre-printed, left margin)",
+      "group": "line_number",
+      "group_label": "Line No.",
+      "type": "line_number",
+      "flags": [
+        "printed"
+      ],
+      "x0": 0.048045,
+      "x1": 0.059497
+    },
+    {
+      "id": "supp_35_name",
+      "column": 35,
+      "code_letter": null,
+      "name": "name",
+      "label": "NAME (of the person enumerated on the sampled line)",
+      "group": "supplementary_name",
+      "group_label": "SUPPLEMENTARY QUESTIONS -- NAME",
+      "type": "person_name",
+      "flags": [],
+      "x0": 0.059497,
+      "x1": 0.157123
+    },
+    {
+      "id": "supp_36_fathers_birthplace",
+      "column": 36,
+      "code_letter": null,
+      "name": "fathers_birthplace",
+      "label": "Place of birth of FATHER",
+      "group": "parent_birthplace",
+      "group_label": "PLACE OF BIRTH OF FATHER AND MOTHER",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.157123,
+      "x1": 0.217877
+    },
+    {
+      "id": "supp_37_mothers_birthplace",
+      "column": 37,
+      "code_letter": null,
+      "name": "mothers_birthplace",
+      "label": "Place of birth of MOTHER",
+      "group": "parent_birthplace",
+      "group_label": "PLACE OF BIRTH OF FATHER AND MOTHER",
+      "type": "place",
+      "flags": [
+        "ditto_prone"
+      ],
+      "x0": 0.217877,
+      "x1": 0.278492
+    },
+    {
+      "id": "supp_G_code_parent_birthplace",
+      "column": null,
+      "code_letter": "G",
+      "name": "code_parent_birthplace",
+      "label": "CODE (Leave blank)",
+      "group": "parent_birthplace",
+      "group_label": "PLACE OF BIRTH OF FATHER AND MOTHER",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.278492,
+      "x1": 0.29595
+    },
+    {
+      "id": "supp_38_mother_tongue",
+      "column": 38,
+      "code_letter": null,
+      "name": "mother_tongue",
+      "label": "MOTHER TONGUE (OR NATIVE LANGUAGE): Language spoken in home in earliest childhood",
+      "group": "mother_tongue",
+      "group_label": "MOTHER TONGUE (OR NATIVE LANGUAGE)",
+      "type": "text",
+      "flags": [],
+      "x0": 0.29595,
+      "x1": 0.356425
+    },
+    {
+      "id": "supp_H_code_mother_tongue",
+      "column": null,
+      "code_letter": "H",
+      "name": "code_mother_tongue",
+      "label": "CODE (Leave blank)",
+      "group": "mother_tongue",
+      "group_label": "MOTHER TONGUE (OR NATIVE LANGUAGE)",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.356425,
+      "x1": 0.37067
+    },
+    {
+      "id": "supp_39_veteran",
+      "column": 39,
+      "code_letter": null,
+      "name": "veteran",
+      "label": "VETERANS: Is this person a veteran of the United States military forces; or the wife, widow, or under-18-year-old child of a veteran? If so, enter “Yes”",
+      "group": "veterans",
+      "group_label": "VETERANS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.37067,
+      "x1": 0.384916
+    },
+    {
+      "id": "supp_40_veteran_father_dead",
+      "column": 40,
+      "code_letter": null,
+      "name": "veteran_father_dead",
+      "label": "If child, is veteran-father dead? (Yes or No)",
+      "group": "veterans",
+      "group_label": "VETERANS",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.384916,
+      "x1": 0.399302
+    },
+    {
+      "id": "supp_41_war_or_military_service",
+      "column": 41,
+      "code_letter": null,
+      "name": "war_or_military_service",
+      "label": "War or military service",
+      "group": "veterans",
+      "group_label": "VETERANS",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.399302,
+      "x1": 0.413547
+    },
+    {
+      "id": "supp_I_code_veterans",
+      "column": null,
+      "code_letter": "I",
+      "name": "code_veterans",
+      "label": "CODE (Leave blank)",
+      "group": "veterans",
+      "group_label": "VETERANS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.413547,
+      "x1": 0.424581
+    },
+    {
+      "id": "supp_42_has_social_security_number",
+      "column": 42,
+      "code_letter": null,
+      "name": "has_social_security_number",
+      "label": "Does this person have a Federal Social Security Number? (Yes or No)",
+      "group": "social_security",
+      "group_label": "SOCIAL SECURITY",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.424581,
+      "x1": 0.438827
+    },
+    {
+      "id": "supp_43_deductions_made_1939",
+      "column": 43,
+      "code_letter": null,
+      "name": "deductions_made_1939",
+      "label": "Were deductions for Federal Old-Age Insurance or Railroad Retirement made from this person’s wages or salary in 1939? (Yes or No)",
+      "group": "social_security",
+      "group_label": "SOCIAL SECURITY",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.438827,
+      "x1": 0.459637
+    },
+    {
+      "id": "supp_44_deduction_share",
+      "column": 44,
+      "code_letter": null,
+      "name": "deduction_share",
+      "label": "If so, were deductions made from (1) all, (2) one-half or more, (3) part, but less than half, of wages or salary?",
+      "group": "social_security",
+      "group_label": "SOCIAL SECURITY",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.459637,
+      "x1": 0.477235
+    },
+    {
+      "id": "supp_45_usual_occupation",
+      "column": 45,
+      "code_letter": null,
+      "name": "usual_occupation",
+      "label": "USUAL OCCUPATION",
+      "group": "usual_occupation_industry_class",
+      "group_label": "USUAL OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "text",
+      "flags": [],
+      "x0": 0.477235,
+      "x1": 0.534358
+    },
+    {
+      "id": "supp_46_usual_industry",
+      "column": 46,
+      "code_letter": null,
+      "name": "usual_industry",
+      "label": "USUAL INDUSTRY",
+      "group": "usual_occupation_industry_class",
+      "group_label": "USUAL OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "text",
+      "flags": [],
+      "x0": 0.534358,
+      "x1": 0.591341
+    },
+    {
+      "id": "supp_47_usual_class_of_worker",
+      "column": 47,
+      "code_letter": null,
+      "name": "usual_class_of_worker",
+      "label": "Usual class of worker",
+      "group": "usual_occupation_industry_class",
+      "group_label": "USUAL OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "enum",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.591341,
+      "x1": 0.605726
+    },
+    {
+      "id": "supp_J_code_usual_occupation_industry_class",
+      "column": null,
+      "code_letter": "J",
+      "name": "code_usual_occupation_industry_class",
+      "label": "CODE (Leave blank)",
+      "group": "usual_occupation_industry_class",
+      "group_label": "USUAL OCCUPATION, INDUSTRY, AND CLASS OF WORKER",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.605726,
+      "x1": 0.645251,
+      "sub_cells": [
+        {
+          "x0": 0.605726,
+          "x1": 0.623184
+        },
+        {
+          "x0": 0.623184,
+          "x1": 0.63743
+        },
+        {
+          "x0": 0.63743,
+          "x1": 0.645251
+        }
+      ]
+    },
+    {
+      "id": "supp_48_married_more_than_once",
+      "column": 48,
+      "code_letter": null,
+      "name": "married_more_than_once",
+      "label": "FOR ALL WOMEN WHO ARE OR HAVE BEEN MARRIED: Has this woman been married more than once? (Yes or No)",
+      "group": "women_ever_married",
+      "group_label": "FOR ALL WOMEN WHO ARE OR HAVE BEEN MARRIED",
+      "type": "yes_no",
+      "flags": [
+        "single_mark"
+      ],
+      "x0": 0.645251,
+      "x1": 0.659497
+    },
+    {
+      "id": "supp_49_age_at_first_marriage",
+      "column": 49,
+      "code_letter": null,
+      "name": "age_at_first_marriage",
+      "label": "Age at first marriage",
+      "group": "women_ever_married",
+      "group_label": "FOR ALL WOMEN WHO ARE OR HAVE BEEN MARRIED",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.659497,
+      "x1": 0.680447
+    },
+    {
+      "id": "supp_50_children_ever_born",
+      "column": 50,
+      "code_letter": null,
+      "name": "children_ever_born",
+      "label": "Number of children ever born (Do not include stillbirths)",
+      "group": "women_ever_married",
+      "group_label": "FOR ALL WOMEN WHO ARE OR HAVE BEEN MARRIED",
+      "type": "integer",
+      "flags": [],
+      "x0": 0.680447,
+      "x1": 0.698045
+    },
+    {
+      "id": "supp_K_office_tenure",
+      "column": null,
+      "code_letter": "K",
+      "name": "office_tenure",
+      "label": "Ten. (4)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.698045,
+      "x1": 0.709078
+    },
+    {
+      "id": "supp_L_office_value_rent",
+      "column": null,
+      "code_letter": "L",
+      "name": "office_value_rent",
+      "label": "V-R (5)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.709078,
+      "x1": 0.720112
+    },
+    {
+      "id": "supp_M_office_farm_residence_and_sex",
+      "column": null,
+      "code_letter": "M",
+      "name": "office_farm_residence_and_sex",
+      "label": "Fm. res. and Sex (6 and 9)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.720112,
+      "x1": 0.731006
+    },
+    {
+      "id": "supp_N_office_color_and_nativity",
+      "column": null,
+      "code_letter": "N",
+      "name": "office_color_and_nativity",
+      "label": "Color and nat. (10, 15, 20, and 37)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.731006,
+      "x1": 0.741899
+    },
+    {
+      "id": "supp_O_office_age",
+      "column": null,
+      "code_letter": "O",
+      "name": "office_age",
+      "label": "Age (11)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.741899,
+      "x1": 0.756145
+    },
+    {
+      "id": "supp_P_office_marital_status",
+      "column": null,
+      "code_letter": "P",
+      "name": "office_marital_status",
+      "label": "Mar. st. (12)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.756145,
+      "x1": 0.767039
+    },
+    {
+      "id": "supp_Q_office_grade_completed",
+      "column": null,
+      "code_letter": "Q",
+      "name": "office_grade_completed",
+      "label": "Gr. com. (B)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.767039,
+      "x1": 0.781564
+    },
+    {
+      "id": "supp_R_office_citizenship",
+      "column": null,
+      "code_letter": "R",
+      "name": "office_citizenship",
+      "label": "Cit. (16)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.781564,
+      "x1": 0.79581
+    },
+    {
+      "id": "supp_S_office_work_status",
+      "column": null,
+      "code_letter": "S",
+      "name": "office_work_status",
+      "label": "Wrk. st. (E)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.79581,
+      "x1": 0.810056
+    },
+    {
+      "id": "supp_T_office_hours_or_duration",
+      "column": null,
+      "code_letter": "T",
+      "name": "office_hours_or_duration",
+      "label": "Hrs. wkd. or Dur. un. (26 or 27)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.810056,
+      "x1": 0.82095
+    },
+    {
+      "id": "supp_U_office_occupation_industry_class",
+      "column": null,
+      "code_letter": "U",
+      "name": "office_occupation_industry_class",
+      "label": "Occupation, Industry, and class of worker (F)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.82095,
+      "x1": 0.860475,
+      "sub_cells": [
+        {
+          "x0": 0.82095,
+          "x1": 0.838547
+        },
+        {
+          "x0": 0.838547,
+          "x1": 0.852793
+        },
+        {
+          "x0": 0.852793,
+          "x1": 0.860475
+        }
+      ]
+    },
+    {
+      "id": "supp_V_office_weeks_worked",
+      "column": null,
+      "code_letter": "V",
+      "name": "office_weeks_worked",
+      "label": "Wks. wkd. (31)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.860475,
+      "x1": 0.874721
+    },
+    {
+      "id": "supp_W_office_wages",
+      "column": null,
+      "code_letter": "W",
+      "name": "office_wages",
+      "label": "Wages (32)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.874721,
+      "x1": 0.892458
+    },
+    {
+      "id": "supp_X_office_other_income",
+      "column": null,
+      "code_letter": "X",
+      "name": "office_other_income",
+      "label": "Ot. inc. (33)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.892458,
+      "x1": 0.903492
+    },
+    {
+      "id": "supp_Y_office_reserved_y",
+      "column": null,
+      "code_letter": "Y",
+      "name": "office_reserved_y",
+      "label": "(unlabeled office-use column)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.903492,
+      "x1": 0.914525
+    },
+    {
+      "id": "supp_Z_office_reserved_z",
+      "column": null,
+      "code_letter": "Z",
+      "name": "office_reserved_z",
+      "label": "(unlabeled office-use column)",
+      "group": "office_use_only",
+      "group_label": "FOR OFFICE USE ONLY -- DO NOT WRITE IN THESE COLUMNS",
+      "type": "code",
+      "flags": [
+        "office_use"
+      ],
+      "x0": 0.914525,
+      "x1": 0.925419
+    },
+    {
+      "id": "supp_line_line_number_right",
+      "column": null,
+      "code_letter": null,
+      "name": "line_number_right",
+      "label": "Line No. (pre-printed, right margin)",
+      "group": "line_number",
+      "group_label": "Line No.",
+      "type": "line_number",
+      "flags": [
+        "printed"
+      ],
+      "x0": 0.925419,
+      "x1": 0.937011
+    }
+  ],
+  "rows": {
+    "A": [
+      {
+        "line": 1,
+        "index": 0,
+        "y0": 0.218913,
+        "y1": 0.233135
+      },
+      {
+        "line": 2,
+        "index": 1,
+        "y0": 0.233135,
+        "y1": 0.247357
+      },
+      {
+        "line": 3,
+        "index": 2,
+        "y0": 0.247357,
+        "y1": 0.261579
+      },
+      {
+        "line": 4,
+        "index": 3,
+        "y0": 0.261579,
+        "y1": 0.2758
+      },
+      {
+        "line": 5,
+        "index": 4,
+        "y0": 0.2758,
+        "y1": 0.290022
+      },
+      {
+        "line": 6,
+        "index": 5,
+        "y0": 0.290022,
+        "y1": 0.304244
+      },
+      {
+        "line": 7,
+        "index": 6,
+        "y0": 0.304244,
+        "y1": 0.318466
+      },
+      {
+        "line": 8,
+        "index": 7,
+        "y0": 0.318466,
+        "y1": 0.332688
+      },
+      {
+        "line": 9,
+        "index": 8,
+        "y0": 0.332688,
+        "y1": 0.34691
+      },
+      {
+        "line": 10,
+        "index": 9,
+        "y0": 0.34691,
+        "y1": 0.361132
+      },
+      {
+        "line": 11,
+        "index": 10,
+        "y0": 0.361132,
+        "y1": 0.375354
+      },
+      {
+        "line": 12,
+        "index": 11,
+        "y0": 0.375354,
+        "y1": 0.389576
+      },
+      {
+        "line": 13,
+        "index": 12,
+        "y0": 0.389576,
+        "y1": 0.403797
+      },
+      {
+        "line": 14,
+        "index": 13,
+        "y0": 0.403797,
+        "y1": 0.418019
+      },
+      {
+        "line": 15,
+        "index": 14,
+        "y0": 0.418019,
+        "y1": 0.432241
+      },
+      {
+        "line": 16,
+        "index": 15,
+        "y0": 0.432241,
+        "y1": 0.446463
+      },
+      {
+        "line": 17,
+        "index": 16,
+        "y0": 0.446463,
+        "y1": 0.460685
+      },
+      {
+        "line": 18,
+        "index": 17,
+        "y0": 0.460685,
+        "y1": 0.474907
+      },
+      {
+        "line": 19,
+        "index": 18,
+        "y0": 0.474907,
+        "y1": 0.489129
+      },
+      {
+        "line": 20,
+        "index": 19,
+        "y0": 0.489129,
+        "y1": 0.503351
+      },
+      {
+        "line": 21,
+        "index": 20,
+        "y0": 0.503351,
+        "y1": 0.517573
+      },
+      {
+        "line": 22,
+        "index": 21,
+        "y0": 0.517573,
+        "y1": 0.531794
+      },
+      {
+        "line": 23,
+        "index": 22,
+        "y0": 0.531794,
+        "y1": 0.546016
+      },
+      {
+        "line": 24,
+        "index": 23,
+        "y0": 0.546016,
+        "y1": 0.560238
+      },
+      {
+        "line": 25,
+        "index": 24,
+        "y0": 0.560238,
+        "y1": 0.57446
+      },
+      {
+        "line": 26,
+        "index": 25,
+        "y0": 0.57446,
+        "y1": 0.588682
+      },
+      {
+        "line": 27,
+        "index": 26,
+        "y0": 0.588682,
+        "y1": 0.602904
+      },
+      {
+        "line": 28,
+        "index": 27,
+        "y0": 0.602904,
+        "y1": 0.617126
+      },
+      {
+        "line": 29,
+        "index": 28,
+        "y0": 0.617126,
+        "y1": 0.631348
+      },
+      {
+        "line": 30,
+        "index": 29,
+        "y0": 0.631348,
+        "y1": 0.64557
+      },
+      {
+        "line": 31,
+        "index": 30,
+        "y0": 0.64557,
+        "y1": 0.659792
+      },
+      {
+        "line": 32,
+        "index": 31,
+        "y0": 0.659792,
+        "y1": 0.674013
+      },
+      {
+        "line": 33,
+        "index": 32,
+        "y0": 0.674013,
+        "y1": 0.688235
+      },
+      {
+        "line": 34,
+        "index": 33,
+        "y0": 0.688235,
+        "y1": 0.702457
+      },
+      {
+        "line": 35,
+        "index": 34,
+        "y0": 0.702457,
+        "y1": 0.716679
+      },
+      {
+        "line": 36,
+        "index": 35,
+        "y0": 0.716679,
+        "y1": 0.730901
+      },
+      {
+        "line": 37,
+        "index": 36,
+        "y0": 0.730901,
+        "y1": 0.745123
+      },
+      {
+        "line": 38,
+        "index": 37,
+        "y0": 0.745123,
+        "y1": 0.759345
+      },
+      {
+        "line": 39,
+        "index": 38,
+        "y0": 0.759345,
+        "y1": 0.773567
+      },
+      {
+        "line": 40,
+        "index": 39,
+        "y0": 0.773567,
+        "y1": 0.787789
+      }
+    ],
+    "B": [
+      {
+        "line": 41,
+        "index": 0,
+        "y0": 0.218913,
+        "y1": 0.233135
+      },
+      {
+        "line": 42,
+        "index": 1,
+        "y0": 0.233135,
+        "y1": 0.247357
+      },
+      {
+        "line": 43,
+        "index": 2,
+        "y0": 0.247357,
+        "y1": 0.261579
+      },
+      {
+        "line": 44,
+        "index": 3,
+        "y0": 0.261579,
+        "y1": 0.2758
+      },
+      {
+        "line": 45,
+        "index": 4,
+        "y0": 0.2758,
+        "y1": 0.290022
+      },
+      {
+        "line": 46,
+        "index": 5,
+        "y0": 0.290022,
+        "y1": 0.304244
+      },
+      {
+        "line": 47,
+        "index": 6,
+        "y0": 0.304244,
+        "y1": 0.318466
+      },
+      {
+        "line": 48,
+        "index": 7,
+        "y0": 0.318466,
+        "y1": 0.332688
+      },
+      {
+        "line": 49,
+        "index": 8,
+        "y0": 0.332688,
+        "y1": 0.34691
+      },
+      {
+        "line": 50,
+        "index": 9,
+        "y0": 0.34691,
+        "y1": 0.361132
+      },
+      {
+        "line": 51,
+        "index": 10,
+        "y0": 0.361132,
+        "y1": 0.375354
+      },
+      {
+        "line": 52,
+        "index": 11,
+        "y0": 0.375354,
+        "y1": 0.389576
+      },
+      {
+        "line": 53,
+        "index": 12,
+        "y0": 0.389576,
+        "y1": 0.403797
+      },
+      {
+        "line": 54,
+        "index": 13,
+        "y0": 0.403797,
+        "y1": 0.418019
+      },
+      {
+        "line": 55,
+        "index": 14,
+        "y0": 0.418019,
+        "y1": 0.432241
+      },
+      {
+        "line": 56,
+        "index": 15,
+        "y0": 0.432241,
+        "y1": 0.446463
+      },
+      {
+        "line": 57,
+        "index": 16,
+        "y0": 0.446463,
+        "y1": 0.460685
+      },
+      {
+        "line": 58,
+        "index": 17,
+        "y0": 0.460685,
+        "y1": 0.474907
+      },
+      {
+        "line": 59,
+        "index": 18,
+        "y0": 0.474907,
+        "y1": 0.489129
+      },
+      {
+        "line": 60,
+        "index": 19,
+        "y0": 0.489129,
+        "y1": 0.503351
+      },
+      {
+        "line": 61,
+        "index": 20,
+        "y0": 0.503351,
+        "y1": 0.517573
+      },
+      {
+        "line": 62,
+        "index": 21,
+        "y0": 0.517573,
+        "y1": 0.531794
+      },
+      {
+        "line": 63,
+        "index": 22,
+        "y0": 0.531794,
+        "y1": 0.546016
+      },
+      {
+        "line": 64,
+        "index": 23,
+        "y0": 0.546016,
+        "y1": 0.560238
+      },
+      {
+        "line": 65,
+        "index": 24,
+        "y0": 0.560238,
+        "y1": 0.57446
+      },
+      {
+        "line": 66,
+        "index": 25,
+        "y0": 0.57446,
+        "y1": 0.588682
+      },
+      {
+        "line": 67,
+        "index": 26,
+        "y0": 0.588682,
+        "y1": 0.602904
+      },
+      {
+        "line": 68,
+        "index": 27,
+        "y0": 0.602904,
+        "y1": 0.617126
+      },
+      {
+        "line": 69,
+        "index": 28,
+        "y0": 0.617126,
+        "y1": 0.631348
+      },
+      {
+        "line": 70,
+        "index": 29,
+        "y0": 0.631348,
+        "y1": 0.64557
+      },
+      {
+        "line": 71,
+        "index": 30,
+        "y0": 0.64557,
+        "y1": 0.659792
+      },
+      {
+        "line": 72,
+        "index": 31,
+        "y0": 0.659792,
+        "y1": 0.674013
+      },
+      {
+        "line": 73,
+        "index": 32,
+        "y0": 0.674013,
+        "y1": 0.688235
+      },
+      {
+        "line": 74,
+        "index": 33,
+        "y0": 0.688235,
+        "y1": 0.702457
+      },
+      {
+        "line": 75,
+        "index": 34,
+        "y0": 0.702457,
+        "y1": 0.716679
+      },
+      {
+        "line": 76,
+        "index": 35,
+        "y0": 0.716679,
+        "y1": 0.730901
+      },
+      {
+        "line": 77,
+        "index": 36,
+        "y0": 0.730901,
+        "y1": 0.745123
+      },
+      {
+        "line": 78,
+        "index": 37,
+        "y0": 0.745123,
+        "y1": 0.759345
+      },
+      {
+        "line": 79,
+        "index": 38,
+        "y0": 0.759345,
+        "y1": 0.773567
+      },
+      {
+        "line": 80,
+        "index": 39,
+        "y0": 0.773567,
+        "y1": 0.787789
+      }
+    ]
+  },
+  "supplementary_rows": {
+    "A": [
+      {
+        "line": 14,
+        "index": 0,
+        "y0": 0.883656,
+        "y1": 0.897803
+      },
+      {
+        "line": 29,
+        "index": 1,
+        "y0": 0.897803,
+        "y1": 0.911951
+      }
+    ],
+    "B": [
+      {
+        "line": 55,
+        "index": 0,
+        "y0": 0.883656,
+        "y1": 0.897803
+      },
+      {
+        "line": 68,
+        "index": 1,
+        "y0": 0.897803,
+        "y1": 0.911951
+      }
+    ]
+  }
+}

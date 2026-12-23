@@ -1,0 +1,44 @@
+opus usd 47.82 read 17287 requests 1447
+sonnet usd 24.49 read 17287 requests 1447
+blind truth original run 83 / 103
+blind truth opus 98 / 103
+blind truth sonnet 100 / 103
+where both agree: 96 / 97
+cells 17287 opus=sonnet 0.928 old=opus 0.782 both new readers agree and old differs 2942
+name                               n= 686 opus=sonnet 0.68  old=opus 0.49
+sex                                n= 681 opus=sonnet 0.99  old=opus 0.90
+attended_school_since_mar_1_1940   n= 680 opus=sonnet 0.98  old=opus 0.93
+marital_status                     n= 671 opus=sonnet 0.97  old=opus 0.90
+color_or_race                      n= 669 opus=sonnet 0.99  old=opus 0.99
+age_at_last_birthday               n= 667 opus=sonnet 0.94  old=opus 0.77
+relationship_to_head               n= 655 opus=sonnet 0.98  old=opus 0.85
+place_of_birth                     n= 654 opus=sonnet 0.97  old=opus 0.87
+residence_1935_on_farm             n= 652 opus=sonnet 0.93  old=opus 0.65
+highest_grade_completed            n= 635 opus=sonnet 0.83  old=opus 0.67
+at_work_for_pay                    n= 626 opus=sonnet 0.97  old=opus 0.78
+at_public_emergency_work           n= 614 opus=sonnet 1.00  old=opus 0.96
+residence_1935_city                n= 610 opus=sonnet 0.72  old=opus 0.65
+seeking_work                       n= 608 opus=sonnet 1.00  old=opus 0.96
+had_a_job                          n= 607 opus=sonnet 1.00  old=opus 0.95
+residence_1935_county              n= 603 opus=sonnet 0.80  old=opus 0.52
+occupation                         n= 535 opus=sonnet 0.94  old=opus 0.54
+weeks_worked_1939                  n= 529 opus=sonnet 0.98  old=opus 0.71
+farm_schedule_number               n= 527 opus=sonnet 0.90  old=opus 0.71
+class_of_worker                    n= 520 opus=sonnet 0.88  old=opus 0.55
+residence_1935_state               n= 517 opus=sonnet 0.96  old=opus 0.77
+other_income_50_plus               n= 488 opus=sonnet 0.98  old=opus 0.77
+lives_on_farm                      n= 447 opus=sonnet 0.92  old=opus 0.78
+industry                           n= 430 opus=sonnet 0.92  old=opus 0.76
+citizenship_if_foreign_born        n= 399 opus=sonnet 0.99  old=opus 0.99
+household_visitation_number        n= 372 opus=sonnet 0.83  old=opus 0.74
+activity_if_not_working            n= 353 opus=sonnet 0.95  old=opus 0.71
+wage_or_salary_income_1939         n= 313 opus=sonnet 0.98  old=opus 0.78
+hours_worked_week_mar_24_30        n= 311 opus=sonnet 0.95  old=opus 0.67
+street                             n= 210 opus=sonnet 0.99  old=opus 0.99
+home_owned_or_rented               n= 199 opus=sonnet 0.96  old=opus 0.92
+home_value_or_monthly_rent         n= 195 opus=sonnet 0.87  old=opus 0.78
+duration_of_unemployment_weeks     n= 176 opus=sonnet 0.99  old=opus 0.93
+share of cells changed vs old run, by page: {'01072': 0.18, '01073': 0.45, '01074': 0.14, '01075': 0.45, '01076': 0.12, '01077': 0.14, '01078': 0.19, '01079': 0.19, '01080': 0.21, '01081': 0.18, '01082': 0.12, '01083': 0.27, '01084': 0.19, '01085': 0.49, '01086': 0.11, '01087': 0.12, '01088': 0.15, '01089': 0.0}
+42 [('Bollinger Lee W', 'Bolbinger Lea W ⊗'), ('Head', 'Head'), ('57', '57')]
+43 [('Alice M', 'Alice M'), ('Wife', 'Wife'), ('53', '53')]
+44 [('Gates John', 'Gates John'), ('Hired man', 'Hired man'), ('24', '24')]

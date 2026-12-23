@@ -1,0 +1,4 @@
+{
+  "$schema-note": "Reviewed npm-audit advisories that are accepted as not-applicable to this app. Consumed by scripts/audit-site.mjs (npm run site:audit). One entry per advisory ID; entries are matched against the advisory's own package, so a different future advisory in the same package still fails the audit.",
+  "exceptions": []
+}
