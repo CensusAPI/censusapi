@@ -40,7 +40,7 @@ import sys
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from . import PIPELINE_VERSION
@@ -54,6 +54,7 @@ from . import parquet as parquet_mod
 from . import registration as registration_mod
 from . import report as report_mod
 from . import tier1 as tier1_mod
+from . import namerows as namerows_mod
 from . import tier2 as tier2_mod
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -249,6 +250,7 @@ def process_page(
     tier2_columns: Optional[Sequence[str]] = None,
     workers: int = 1,
     max_usd: Optional[float] = None,
+    name_rows: int = 0,
 ) -> PageOutcome:
     from PIL import Image  # noqa: PLC0415 - optional dependency
 
@@ -318,6 +320,7 @@ def process_page(
             _run_tier2(
                 image, registration, to_escalate, reads, backend, page_cost,
                 ledger=ledger, workers=workers, max_usd=max_usd, verbose=verbose,
+                cells=cells, name_rows=name_rows,
             )
     else:
         page_cost.stubbed = backend.stubbed
@@ -367,6 +370,8 @@ def _run_tier2(
     workers: int = 1,
     max_usd: Optional[float] = None,
     verbose: bool = False,
+    cells=(),
+    name_rows: int = 0,
 ) -> None:
     grey = image.convert("L")
     requests = [
@@ -391,7 +396,10 @@ def _run_tier2(
         return
 
     size = max(1, backend.batch_size)
-    batches = [requests[start : start + size] for start in range(0, len(requests), size)]
+    batches = _name_row_batches(grey, registration, requests, cells, name_rows) if name_rows else []
+    taken = {r.cell.cell_id for batch in batches for r in batch}
+    rest = [r for r in requests if r.cell.cell_id not in taken]
+    batches += [rest[start : start + size] for start in range(0, len(rest), size)]
 
     def read(batch):
         # Checked per batch, so a run can overshoot by the batches in flight.
@@ -421,6 +429,27 @@ def _run_tier2(
     if failed or capped:
         print(f"    {failed} batch(es) failed, {capped} not sent (spending cap); "
               "re-run to read those cells", file=sys.stderr)
+
+
+def _name_row_batches(grey, registration, requests, cells, name_rows: int) -> list:
+    """One batch per block of ``name_rows`` lines, all sharing that block's image.
+
+    The image always shows the whole block, even if only some names need reading.
+    """
+    wanted = {r.cell.line: r for r in requests if namerows_mod.is_name(r.cell)}
+    boxes = {
+        (c.line, c.column_name): registration.padded_box(c.box, tier1_mod.PAD_X, tier1_mod.PAD_Y)
+        for c in cells
+        if not c.supplementary and c.column_name in (namerows_mod.NAME_COLUMN, namerows_mod.LAST_COLUMN)
+    }
+    lines = {line for line, column in boxes if column == namerows_mod.NAME_COLUMN}
+    batches = []
+    for block in namerows_mod.group_lines(lines, name_rows):
+        batch = [wanted[line] for line in block if line in wanted]
+        if batch:
+            picture = namerows_mod.render(grey, boxes, block)
+            batches.append([replace(r, rows_image=picture) for r in batch])
+    return batches
 
 
 def _fold_tier2(results, reads, page_cost) -> None:
@@ -534,6 +563,7 @@ def run(args: argparse.Namespace) -> RunResult:
             run_id=run_id, timestamp=timestamp, expected_side=args.side,
             verbose=args.verbose, tier2_columns=tier2_columns,
             workers=getattr(args, "tier2_workers", 1), max_usd=getattr(args, "max_usd", None),
+            name_rows=getattr(args, "tier2_name_rows", 0),
         )
         if not backend.stubbed:
             cache.save(cache_path)  # paid reads survive an interrupted run
@@ -716,6 +746,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--tier2-workers", type=int, default=1,
                         help="Tier-2 requests in flight at once (default: %(default)s)")
+    parser.add_argument("--tier2-name-rows", type=int, default=0, metavar="N",
+                        help="read names from one image of N consecutive rows instead of one "
+                             "crop per name (default: 0, off; 10 is the tested size)")
     parser.add_argument("--max-usd", type=float,
                         help="stop sending Tier-2 requests once this run has spent this much; "
                              "unread cells stay unsettled, so a re-run resumes")

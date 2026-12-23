@@ -42,6 +42,16 @@ What moved:
 effort and sending the 23% that differ to Sonnet scored 89 and 87 of 103, against 95 for Sonnet
 alone, for about 60% less at list price. Scored from the saved replies, not run as a pipeline.
 
+**Names: show ten rows at once.** A crop of one name cell cuts through tall letters and
+includes the bottom of the row above. `--tier2-name-rows 10` sends ten consecutive rows of the
+name column, with relationship and sex alongside, as one image. Every name keeps its own cell
+id, confidence and provenance (prompt version `1940-name-rows/v1`). It is off by default.
+
+On the anchor household, Sonnet 5.6 and Opus 5.6 both misread "Zollinger" from the single-cell
+crop and both read it correctly from ten rows. On 100 names, their exact agreement with each
+other rose from 66-68 to 79. Agreement is not accuracy. Re-reading all 654 names of ED 53-51
+with Sonnet 5.6 cost $0.84 through the CLI, about the same as reading them one crop at a time.
+
 **Open models, run locally on an M5 Max.** Best of the prompts and image sizes tried:
 
 | Model | Check /103 | Surnames exact, within 1 | Verified /13 |
