@@ -276,6 +276,102 @@ export default function EconomicsPage() {
             .
           </p>
         </div>
+
+        <h3 className="mt-10 text-xl font-semibold tracking-tight">
+          Google Gemini — list-price estimates (not yet run)
+        </h3>
+        <p className="text-muted-foreground mt-3 max-w-3xl leading-relaxed">
+          We have not yet run Google’s Gemini models on ED {PHASE_0.ed}, so
+          there is no accuracy column below. The estimates project Google’s
+          December 2026 Batch API rates (half of standard list price) onto the
+          same measured district workload, using the terse{" "}
+          <code className="font-mono text-xs">lines</code> reply (
+          {E.google.outputTokensPerCell} output tokens per cell) and{" "}
+          {E.google.batchSize} cells packed into one{" "}
+          <code className="font-mono text-xs">high</code>-resolution composite
+          image per request ({num(E.google.imageTokensPerSheetHigh)} image
+          tokens per batch, or {E.google.packedInputTokensPerCell} input tokens
+          per cell including the prompt):
+        </p>
+
+        <TableWrap>
+          <thead>
+            <tr>
+              <TH>Model</TH>
+              <TH right>Batch $/MTok</TH>
+              <TH right>Per page</TH>
+              <TH right>Illinois</TH>
+              <TH right>1940 national</TH>
+              <TH right>Indexed cols</TH>
+            </tr>
+          </thead>
+          <tbody>
+            {E.google.models.map((row) => (
+              <tr key={row.modelId}>
+                <TD strong>{row.name}</TD>
+                <TD right>{row.batchRate}</TD>
+                <TD right>{usd(row.perPage, 3)}</TD>
+                <TD right>{usd(row.illinois)}</TD>
+                <TD right>{usd(row.national)}</TD>
+                <TD right>{usd(row.indexedNational)}</TD>
+              </tr>
+            ))}
+          </tbody>
+        </TableWrap>
+
+        <div className="mt-6 max-w-3xl space-y-4 leading-relaxed">
+          <p>
+            <strong>Request shape decides the bill on Gemini.</strong> Unlike
+            Claude, which scales small images down with pixel area, Gemini 3 and
+            4 bill a fixed token floor per image part:{" "}
+            {num(E.google.imageTokensPerCropLow)} tokens at{" "}
+            <code className="font-mono text-xs">low</code> resolution and{" "}
+            {num(E.google.imageTokensPerSheetHigh)} at the{" "}
+            <code className="font-mono text-xs">high</code> default, regardless
+            of how small a single cell crop is. Packing {E.google.batchSize}{" "}
+            cells into one shared image — as the pipeline already does for
+            ten-row name strips — puts{" "}
+            <strong>Gemini Helium</strong> at{" "}
+            {usd(E.google.models[2].perPage, 3)} a page (
+            {usd(E.google.models[2].national)} full form,{" "}
+            <strong>{usd(E.google.models[2].indexedNational)}</strong> for the
+            indexed columns), roughly a third below Sonnet 5.6. Sending{" "}
+            {E.google.batchSize} separate crop images instead raises Helium to{" "}
+            {usd(E.google.heliumSeparateLow.perPage, 3)} a page (
+            {usd(E.google.heliumSeparateLow.national)} full form) even at{" "}
+            <code className="font-mono text-xs">low</code> resolution, and to{" "}
+            {usd(E.google.heliumSeparateHigh.perPage, 3)} a page (
+            {usd(E.google.heliumSeparateHigh.national)}) if left at the{" "}
+            <code className="font-mono text-xs">high</code> default.
+          </p>
+          <p className="text-muted-foreground">
+            The Flash-Lite models are the first commercial API options whose
+            indexed-column projections ({usd(E.google.models[4].indexedNational)}{" "}
+            to {usd(E.google.models[3].indexedNational)} nationally, or{" "}
+            {usd(E.google.models[4].indexedIllinois)} to{" "}
+            {usd(E.google.models[3].indexedIllinois)} for Illinois) fall inside
+            the project’s original {E.designEnvelope} budget envelope. Whether
+            they read 1940 microfilm cursive well enough to serve as a bulk
+            reader — or as a cheap first pass ahead of Helium or Carbon on
+            disagreements — has not been tested.
+          </p>
+          <p className="text-muted-foreground">
+            Two billing caveats apply. First, Gemini bills thinking tokens at
+            the output rate, and Gemini 4 defaults to{" "}
+            <code className="font-mono text-xs">medium</code> (Carbon) or{" "}
+            <code className="font-mono text-xs">high</code> (Neon, Helium)
+            thinking while Flash-Lite defaults to{" "}
+            <code className="font-mono text-xs">minimal</code>; the table
+            assumes <code className="font-mono text-xs">minimal</code> or{" "}
+            <code className="font-mono text-xs">low</code> thinking so total
+            output stays near {E.google.outputTokensPerCell} tokens per cell.
+            Second, Gemini 3.8 Flash carries a promotional batch rate of $0.375
+            / $1.875 per MTok ({usd(E.google.flash38Intro.perPage, 3)}/page,{" "}
+            {usd(E.google.flash38Intro.indexedNational)} indexed) through
+            December 31, 2026, after which Google’s published schedule doubles
+            it to $0.75 / $3.75 — identical to Gemini Helium.
+          </p>
+        </div>
       </section>
 
       <Separator className="my-12" />

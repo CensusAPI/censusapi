@@ -116,10 +116,13 @@ historical population schedules, person by person, from public-domain imagery.
   still planned (in the order it arrives).
 - [Economics](/economics): what transcribing the 1940 census actually costs,
   measured rather than estimated — escalation volume per page, the commercial-API
-  cost ladder and why batching does not fix it, and the local fine-tuned-model
-  path where electricity is cheap but wall-clock becomes the binding constraint.
-  Every figure traces to a run recorded in the repository. Safe to quote as
-  cost analysis; it is NOT a claim that the whole census is transcribed.
+  cost ladder (measured Claude runs plus unrun Google Gemini list-price
+  projections showing why Gemini's per-image token floor requires composite-strip
+  batching), and the local fine-tuned-model path where electricity is cheap but
+  wall-clock becomes the binding constraint. Every figure traces to a run
+  recorded in the repository or explicit token arithmetic over that workload.
+  Safe to quote as cost analysis; it is NOT a claim that the whole census is
+  transcribed or that Gemini accuracy has been measured.
 - [Paper](/paper): the research working draft — abstract, draft-status caveats,
   and the PDF (`/papers/census-reader-draft.pdf`, a version-less URL that always
   serves the current draft).

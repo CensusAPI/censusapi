@@ -82,11 +82,14 @@ export const PHASE_0 = {
  * measurement by arithmetic stated on the page. Nothing is an industry estimate.
  * Sources: docs/experiments/2026-12-22-two-reader-reread (the current run over
  * ED 53-51 and its token counts), docs/phase0.md §7 (the August run),
- * docs/local-inference.md (the Apple-silicon throughput run), DESIGN.md §7.
+ * docs/local-inference.md (the Apple-silicon throughput run), DESIGN.md §7,
+ * and Google's Gemini Developer API pricing and media-resolution docs
+ * (ai.google.dev/gemini-api/docs/pricing, checked 2026-12-23).
  *
  * Keep the honesty property: a cost claim on this page must be traceable to a
- * run recorded in the repository. If a number here cannot be sourced, delete it
- * rather than soften it.
+ * run recorded in the repository or to explicit token arithmetic over that
+ * measured workload. If a number here cannot be sourced, delete it rather than
+ * soften it.
  */
 export const ECONOMICS = {
   /** DESIGN.md §7. The 1940 schedules, all states. */
@@ -140,6 +143,97 @@ export const ECONOMICS = {
     /** The last rung of the ladder. */
     leveredNational: 343_673,
     leveredIllinois: 20_397,
+  },
+
+  /**
+   * Google Gemini Developer API list-price estimates (checked 2026-12-23 at
+   * ai.google.dev/gemini-api/docs/pricing and /docs/media-resolution).
+   *
+   * NOT RUN on ED 53-51 — accuracy and thinking-token volume on census cursive
+   * are unmeasured. Projected onto the measured ED 53-51 workload (17,287 / 18
+   * = 960.39 cells/page full form; 5,073 / 18 = 281.83 cells/page for the 8
+   * indexed columns), Batch API (50% off Standard), terse `lines` reply (21.3
+   * output tokens/cell assuming `minimal` or `low` thinking), and 12 cells
+   * packed into one `high`-resolution composite image per request (1,120 / 12 =
+   * 93.33 image tokens + 80.50 measured prompt text tokens = 173.83 input
+   * tokens/cell).
+   */
+  google: {
+    batchSize: 12,
+    imageTokensPerSheetHigh: 1_120,
+    imageTokensPerCropLow: 280,
+    promptTokensPerCell: 80.5,
+    packedInputTokensPerCell: 173.8,
+    separateLowInputTokensPerCell: 360.5,
+    separateHighInputTokensPerCell: 1_200.5,
+    outputTokensPerCell: 21.3,
+    models: [
+      {
+        name: "Gemini Carbon",
+        modelId: "gemini-4-carbon",
+        batchRate: "$2.00 / $10.00",
+        perPage: 0.5385,
+        illinois: 118_240,
+        national: 1_992_295,
+        indexedIllinois: 34_698,
+        indexedNational: 584_654,
+      },
+      {
+        name: "Gemini Neon",
+        modelId: "gemini-4-neon",
+        batchRate: "$1.50 / $7.50",
+        perPage: 0.4038,
+        illinois: 88_680,
+        national: 1_494_221,
+        indexedIllinois: 26_024,
+        indexedNational: 438_490,
+      },
+      {
+        name: "Gemini Helium",
+        modelId: "gemini-helium",
+        batchRate: "$0.75 / $3.75",
+        perPage: 0.2019,
+        illinois: 44_340,
+        national: 747_111,
+        indexedIllinois: 13_012,
+        indexedNational: 219_245,
+      },
+      {
+        name: "Gemini 3.5 Flash-Lite",
+        modelId: "gemini-3.5-flash-lite",
+        batchRate: "$0.15 / $1.25",
+        perPage: 0.0506,
+        illinois: 11_114,
+        national: 187_266,
+        indexedIllinois: 3_261,
+        indexedNational: 54_955,
+      },
+      {
+        name: "Gemini 3.1 Flash-Lite",
+        modelId: "gemini-3.1-flash-lite",
+        batchRate: "$0.125 / $0.75",
+        perPage: 0.0362,
+        illinois: 7_951,
+        national: 133_979,
+        indexedIllinois: 2_333,
+        indexedNational: 39_317,
+      },
+    ],
+    heliumSeparateLow: {
+      perPage: 0.3364,
+      national: 1_244_592,
+      indexedNational: 365_235,
+    },
+    heliumSeparateHigh: {
+      perPage: 0.9414,
+      national: 3_483_258,
+      indexedNational: 1_022_188,
+    },
+    flash38Intro: {
+      perPage: 0.101,
+      national: 373_555,
+      indexedNational: 109_623,
+    },
   },
 
   /** docs/local-inference.md — M3 Ultra, olmOCR-2-7B + the X3 r=16 adapter. */
