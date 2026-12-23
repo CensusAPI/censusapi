@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 
 const NAV = [
   { to: "/", label: "Overview" },
+  { to: "/search", label: "Search" },
   { to: "/data", label: "Data" },
   { to: "/api", label: "API" },
   { to: "/economics", label: "Economics" },
@@ -19,7 +20,7 @@ export function SiteHeader() {
         <Link to="/" className="font-semibold tracking-tight">
           Census<span className="text-muted-foreground">API</span>
         </Link>
-        <nav className="flex items-center gap-4 text-sm">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
           {NAV.map((item) => (
             <NavLink
               key={item.to}

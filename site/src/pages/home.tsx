@@ -45,10 +45,13 @@ export default function HomePage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to="/data">
-              Bulk data (CC0)
+            <Link to="/search">
+              Search the first district
               <ArrowRight aria-hidden="true" />
             </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/data">Bulk data (CC0)</Link>
           </Button>
           <Button asChild variant="outline">
             <Link to="/api">API status</Link>
@@ -148,7 +151,7 @@ export default function HomePage() {
               <div>
                 <dt className="text-muted-foreground">Transcription</dt>
                 <dd className="mt-1 font-medium">
-                  Read twice end to end; not published until it is graded
+                  Names, ages and birthplaces are searchable as an unchecked preview
                 </dd>
               </div>
             </dl>

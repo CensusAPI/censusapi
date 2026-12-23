@@ -207,7 +207,7 @@ export const PHASE_0_STATUS: StatusItem[] = [
     title: "Tier-1 / Tier-2 OCR pipeline",
     state: "done",
     detail:
-      "The full ED was re-read in December 2026 after fixing how cells are cut out of tilted pages. Two newer vision models each read all 17,287 written cells. On the one household a person has verified, each got 12 of 13 cells exactly right, up from 11 in August. That is a very small sample; large-sample grading is still to come. No transcriptions are published yet.",
+      "The full ED was re-read in December 2026 after fixing how cells are cut out of tilted pages. Two newer vision models each read all 17,287 written cells. On the one household a person has verified, each got 12 of 13 cells exactly right, up from 11 in August. That is a very small sample; large-sample grading is still to come. Names, ages and birthplaces from this district are searchable as an unchecked preview.",
   },
   {
     title: "Grading against the 1940 volunteer index",
@@ -218,7 +218,7 @@ export const PHASE_0_STATUS: StatusItem[] = [
   {
     title: "API keys and per-key metering",
     state: "done",
-    detail: `Issue a key with an email, and every metered request is counted against a per-key, per-UTC-day quota (${TIER_QUOTAS.free}/day free) with 429 + Retry-After on exceed. Only the SHA-256 hash of a key is stored. There is no search endpoint yet — nothing to search — and paid tiers ship disabled until a Stripe account exists.`,
+    detail: `Issue a key with an email, and every metered request is counted against a per-key, per-UTC-day quota (${TIER_QUOTAS.free}/day free) with 429 + Retry-After on exceed. Only the SHA-256 hash of a key is stored. There is no search endpoint yet, and paid tiers ship disabled until a Stripe account exists.`,
   },
   {
     title: "Public bulk release on R2",

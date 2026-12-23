@@ -7,6 +7,7 @@ import ApiPage from "@/pages/api";
 import EconomicsPage from "@/pages/economics";
 import PaperPage from "@/pages/paper";
 import AccountPage from "@/pages/account";
+import SearchPage from "@/pages/search";
 import NotFoundPage from "@/pages/not-found";
 
 /**
@@ -24,6 +25,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/data" element={<DataPage />} />
           <Route path="/api" element={<ApiPage />} />
           <Route path="/economics" element={<EconomicsPage />} />

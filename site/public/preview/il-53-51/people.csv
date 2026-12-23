@@ -1,0 +1,643 @@
+ed,frame,line,surname,surname_inferred,given,relationship,sex,age,place_of_birth,name_confidence,other_readings,source_image
+53-51,01072,1,Kluck,False,Benhardt,Head,M,49,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,2,Kluck,True,Mennie G,Wife,F,44,Illinois,0.8,Minnie G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,3,Benson,False,Arthur H,Head,M,59,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,4,Benson,True,Lula M,Wife,,53,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,5,Wagner,False,Gustave C,Head,M,60,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,6,Wagner,True,Agnes E,Wife,F,53,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,7,Wagner,True,Mardell A,Daughter,F,11,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,8,Malone,False,Wm,Head,M,69,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,9,Malone,True,Sophia,Wife,F,66,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,10,Malone,True,Irma M,Daughter,F,33,Illinois,0.9,Erma M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,11,Edman,False,Thas S,Head,M,65,Illinois,0.45,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,12,Edman,True,Arie Belle,Wife,F,60,Illinois,0.7,Anie Belle; Azie Belle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,13,Edman,True,Glenn A,Son,M,38,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,14,Edman,True,Cleo V,Son,M,18,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,15,Wiley,False,Chester S,Head,M,56,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,16,Wiley,True,Augusta B,Wife,F,65,Germany,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,17,Ringelman,False,Joseph W,Head,M,47,Illinois,0.5,Ringstman; Ringsliman,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,18,Ringelman,True,Edna,Wife,F,41,Illinois,0.8,Ringstman; Ringsliman,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,19,Ringelman,True,Paul J,Son,M,6,Illinois,0.85,Ringstman; Paul Jr; Ringsliman,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,20,Bray,False,Chas J,Head,M,46,Kentucky,0.88,O Chas,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,21,Bray,True,Pearle E,Wife,F,48,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,22,Bray,True,Dorothy H,Daughter,F,14,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,23,Bray,True,Janet N,Daughter,F,12,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,24,Finch,False,Chas R,Head,M,26,Iowa,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,25,Finch,True,Louise E,Wife,F,28,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,26,Schlipf,False,Janet S,Daughter,F,6,Illinois,0.7,Schlips; Schliff,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,27,Schlipf,False,Helena M,Daughter,F,3,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,28,Billerbeck,False,Henry G,Head,M,35,Illinois,0.75,Bellrbech,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,29,Billerbeck,True,Helen,Wife,F,31,Illinois,0.85,Bellrbech,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,30,Billerbeck,True,Keith H,Son,M,5,Illinois,0.85,Bellrbech,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,31,Billerbeck,True,Donald K,Son,M,3,St Louis,0.95,Bellrbech,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,32,Buren,False,Asa J,Head,M,52,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,33,Buren,True,Arthur M,Brother,M,67,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,34,Buren,True,Hetty,Sister,F,65,Illinois,0.8,Betty,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,35,Heppe,False,Florence E,Sister,F,49,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,36,Hornbaker,False,George W,,M,67,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,37,Landis,False,Lee S,Head,M,44,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,38,Landis,True,Theresa R,Wife,F,41,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,39,Landis,True,Duane R,Son,M,17,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01072,40,Landis,True,Donald,Son,M,11,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01072.jpg
+53-51,01073,41,Landis,False,Richard E,Son,M,5,Illinois,0.93,Landio,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,42,Landis,True,William,Son,M,1,Illinois,0.92,Landio,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,43,Galley,False,J J,Head,M,65,Illinois,0.7,O'Galley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,44,Galley,True,Phebe A,Wife,F,59,Illinois,0.9,O'Galley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,45,Galley,True,Zella A,Daughter,F,32,Illinois,0.92,Zilla A; O'Galley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,46,Galley,True,Ralph S,Son,M,26,Illinois,0.92,O'Galley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,47,Cays,False,Glenn,Hired man,M,19,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,48,Melvin,False,Evelyn E,Hired girl,F,24,Illinois,0.88,Evelym E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,49,Rich,False,Ernest H,Head,M,29,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,50,Rich,True,Ethel A,Wife,F,29,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,51,Rich,True,Morris D,Son,M,7,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,52,Rich,True,Dorris A,Daughter,F,7,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,53,Rich,True,Barbara A,Daughter,F,2,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,54,Frantz,False,Raymond P,Head,M,54,Illinois,0.8,Shrantz,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,55,Frantz,True,Blanche M,Wife,F,53,Illinois,0.88,Shrantz,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,56,Frantz,True,Margurie E,Daughter,F,22,Illinois,0.7,Shrantz; Marguerite E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,57,Frantz,True,Elwin C,Son,M,21,Illinois,0.7,Edwin C; Shrantz,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,58,Call,False,Ernest L,Head,M,66,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,59,Call,True,Theda G,Wife,F,54,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,60,Call,True,Erwin V,Son,M,26,Illinois,0.8,Ervin V,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,61,Donovan,False,Ernest,Hired man,M,20,Illinois,0.6,Damoron,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,62,George,False,Mary E,Mother in law,F,79,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,63,Waldo,False,Eldem C,Head,M,23,Illinois,0.6,Eldim C; Eldon C,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,64,Waldo,True,Gertrude M,Wife,F,20,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,65,Waldo,True,Joy M,Daughter,F,1,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,66,Reardon,False,Dell,Head,M,42,Illinois,0.6,Random; Dill,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,67,Reardon,True,Pearle,Wife,F,40,Illinois,0.85,Random,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,68,Reardon,True,Donald D,Son,M,21,Jdbn Ohio,0.85,Random; Donald Le,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,69,Reardon,True,Loyd M,Son,M,17,Illinois,0.85,Random,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,70,Reardon,True,Junior Dale,Son,M,10,Illinois,0.85,Random,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,71,Reardon,True,Dorris Jean,Daughter,F,5,Illinois,0.8,Random,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,72,Cays,False,Ira O,Head,M,39,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,73,Cays,True,May,Wife,F,39,Illonis,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,74,Cays,True,Alberta Fern,Daughter,F,15,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,75,Cays,True,Leutta Mae,Daughter,F,13,Illinois,0.7,Leutha Mae; B Leutta Mae,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,76,Rittenhouse,False,Chas,Head,M,34,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,77,Rittenhouse,True,Lola M,Wife,F,39,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,78,Rittenhouse,True,Mary Yvonne,Daughter,F,5,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,79,Flessner,False,Wm A,Head,M,37,Illinois,0.85,Glessner,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01073,80,Flessner,True,Luella R,Wife,F,33,Illinois,0.9,Glessner,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01073.jpg
+53-51,01074,1,Flessner,False,Paul W,Son,M,13,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,2,Flessner,True,Claire E,Son,M,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,3,Rothrock,False,Noble,Head,M,53,Indiana,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,4,Rothrock,True,Lola C,Wife,F,47,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,5,Rothrock,True,Wesley T,Son,M,16,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,6,Rothrock,True,Virgil N,Son,M,12,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,7,Fraher,False,Dennis,Head,M,46,Illinois,0.82,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,8,Fraher,True,Agnes P,Wife,F,48,South Dakota,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,9,Fraher,True,Eugene W,Son,M,14,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,10,Fraher,True,Robert J,Son,M,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,11,Fraher,True,Patricia A,Daughter,F,9,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,12,Fraher,True,Donald E,Son,M,7,Illinois,0.75,Donald R,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,13,Fraher,True,Raymond D,Son,M,3,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,14,Rich,False,Merrill J,Head,M,43,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,15,Rich,True,Ruth M,Wife,M,43,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,16,Rich,True,Robert M,Son,M,17,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,17,Rich,True,John C,Son,M,15,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,18,Rich,True,Arnold H,Son,M,11,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,19,Rich,True,Ann S,Daughter,F,9,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,20,Rich,True,Wm m,Son,M,7,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,21,Riley,False,Jerome W,Head,M,26,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,22,Riley,True,Genevieve A,Wife,F,22,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,23,Riley,True,Jerome J,Son,M,2,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,24,Fraher,False,Virgil J,Head,M,25,Illinois,0.8,Fraker,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,25,Fraher,True,Helen M,Wife,F,25,Illinois,0.92,Fraker,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,26,Fraher,True,Rodney J,Son,M,2,Illinois,0.9,Fraker,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,27,Shayland,False,Richard F,Head,M,34,Illinois,0.75,Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,28,Shayland,True,Edith R,Wife,F,31,Illinois,0.85,Edith E; Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,29,Shayland,True,Richard J,Son,M,9,Illinois,0.9,Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,30,Shayland,True,Raymond F,Son,M,8,Illinois,0.93,Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,31,Shayland,True,Edith L,Daughter,F,7,Illinois,0.85,Edith S; Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,32,Shayland,True,Margarie E,Daughter,F,5,Illinois,0.75,Shapland; Margaine E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,33,Shayland,True,Anna K,Daughter,F,4,Illinois,0.95,Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,34,Shayland,True,Lillian P,Niece,F,15,Illinois,0.9,Shapland,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,35,Wagner,False,Herman F,Head,M,42,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,36,Wagner,True,Elma E,Wife,F,36,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,37,Wagner,True,Lorraine A,Daughter,F,16,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,38,Wagner,True,Beverly S,Daughter,F,12,Illinois,0.95,Bewerly S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,39,Wagner,True,Paul H,Son,M,8,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01074,40,Wright,False,Herbert E,Head,M,46,Kentucky,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01074.jpg
+53-51,01075,41,Wright,False,Mary E,Wife,F,43,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,42,Wright,True,Elizebeth A,Daughter,F,7,Illinois,0.85,Elizabeth A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,43,Dubree,False,Raymond L,Hired man,M,20,Kentucky,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,44,Thorndyke,False,Chas J,Head,M,56,Illinois,0.7,Thos J,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,45,Thorndyke,True,Bertha,Wife,F,59,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,46,Thorndyke,True,Herald E,Son,M,19,Illinois,0.8,Gerald E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,47,Weaver,False,Poris S,Head,M,75,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,48,Weaver,True,Clarinda,Wife,F,71,Tennessee,0.75,Clerinda,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,49,Weaver,True,Harley H,Son hh,M,45,Tennessee,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,50,Lange,False,Paul,Head,M,39,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,51,Lange,True,Bernice,Wife,F,32,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,52,Lange,True,Glenn A,Son,M,12,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,53,Lange,True,John E,Son,M,9,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,54,Lange,True,Bonnie G,Daughter,F,2,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,55,Baker,False,Wm O,Head,M,32,Missouri,0.8,Wm,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,56,Baker,True,Vada D,Wife,F,26,Kentucky,0.85,Vada Lo; Vada L,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,57,Baker,True,Wm Jr,Son,M,4,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,58,Baker,True,Danial L,Son,M,9,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,59,Baker,True,Doris E,Daughter,F,7,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,60,Ferguson,False,Herbert,Brother son in,M,20,Kentucky,0.92,Baker; Ferguson Herbert; Fergerson,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,61,Kiley,False,George R,Head,M,38,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,62,Greenfield,False,Edton,Hired man,M,25,Illinois,0.6,Fearfield; Elton,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,63,Kiley,True,Hazel,Daughter in law,F,23,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,64,Kiley,True,Joseph,Son,M,3,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,65,Kiley,True,Robert,Son,M,1,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,66,Koerner,False,Chas,Head,M,57,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,67,Koerner,True,Anna,Wife,F,57,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,68,Moore,False,George W,Head,M,51,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,69,Moore,True,Anna G,Wife,F,46,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,70,Moore,True,Mary G,Daughter,F,13,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,71,Colclausure,False,Cletus,Head,M,34,Illinois,0.7,Colclasured,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,72,Colclausure,True,Jaene M,Wife,F,24,Illinois,0.55,Colclasured; Jaeme M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,73,Colclausure,True,Andrew A,Son,M,2,Illinois,0.95,Colclasured,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,74,Colclausure,True,Stanley L,Son,M,34,Illinois,0.9,Colclasured; Stanley S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,75,Geraher,False,Dennis,Head,M,60,Illinois,0.7,Fraher,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,76,Geraher,True,Johanna,Sister,F,76,Illinois,0.95,Fraher,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,77,Flynn,False,Vincent P,Nephew,M,10,Illinois,0.85,Vencent D,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,78,Weller,False,Allie,Head,M,56,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,79,Weller,True,Josephine,Wife,F,43,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01075,80,Weller,True,Marjorie H,Daughter,F,13,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01075.jpg
+53-51,01076,1,Weller,False,Geraldine D,Daughter,F,11,Illinois,0.85,Jeraldine Jo; Jeraldine,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,2,Weller,True,Paul A,Son,M,10,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,3,Weller,True,Leo J,Son,M,5,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,4,Weller,True,Reta J,Daughter,F,4,Illinois,0.85,Reta k,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,5,Sheehan,False,Jerry,Head,M,70,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,6,Sheehan,True,Roy R,Son,M,15,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,7,Sheehan,True,Bernice E,Daughter,F,26,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,8,Kordashi,False,Chas W,Head,M,59,Illinois,0.65,Kordashu; Koudashe,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,9,Kordashi,True,Opal F,Wife,F,45,Indiana,0.75,Kordashu; Koudashe,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,10,Kordashi,True,Shirley E,Daughter,F,15,Illinois,0.93,Kordashu; Koudashe,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,11,Gish,False,Ray G,Head,M,45,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,12,Gish,True,Cecilia M,Wife,F,38,Illinois,0.85,Cecelia M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,13,Gish,True,De Wayne R,Son,M,18,Illinois,0.92,De Wayne B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,14,Gish,True,Lorraine C,Daughter,F,17,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,15,Gish,True,Dale E,Son,M,15,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,16,Gish,True,Lois F,Daughter,F,13,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,17,Gish,True,Dean G,Son,M,6,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,18,Gish,True,Louise M,Daughter,F,4,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,19,McPherson,False,Dewey,Head,M,45,Kentucky,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,20,McPherson,True,Sylvia,Wife,F,45,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,21,McPherson,True,Gerald W,Son,M,19,Illinois,0.6,Jerald W; Jerald,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,22,McPherson,True,Erma M,Daughter,F,18,Illinois,0.85,Jerald,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,23,McPherson,True,Agnes J,Daughter,F,15,Illinois,0.9,Jerald,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,24,McPherson,True,Kenneth F,Son,M,14,Delaware,0.85,Kenneth J; Jerald,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,25,McPherson,True,Phyliss J,Daughter,F,8,Illinois,0.75,Plyliss J; Jerald,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,26,Gasser,False,Andrew J,Head,M,52,Illinois,0.55,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,27,Gasser,True,Irene A,Wife,F,38,Illinois,0.8,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,28,Gasser,True,Francis J,Daughter,F,14,Illinois,0.85,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,29,Gasser,True,John W,Son,M,12,Illinois,0.9,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,30,Gasser,True,Ruth V,Daughter,F,10,Illinois,0.5,Gasslyn; Ruth D; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,31,Gasser,True,Arthur G,Son,M,7,Illinois,0.95,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,32,Gasser,True,Gloria B,Daughter,F,5,Illinois,0.95,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,33,Gasser,True,Eugene A,Son,M,3,Illinois,0.95,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,34,Gasser,True,Richard C,Son,M,2,Illinois,0.95,Gasslyn; Gasshyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,35,Gasser,True,Robert G,Son,M,1,Illinois,0.95,Gasslyn; Gasshyer; O Robert G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,36,Kenny,False,Ira,Head,M,52,Illinois,0.7,Remy; Ora,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,37,Kenny,True,Elva V,Wife,F,49,Illinois,0.6,Remy; Eva V; Elva,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,38,Wright,False,Marguerite,Neice,F,13,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,39,Wright,True,D Noyce,Niece,F,10,Illinois,0.5,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01076,40,Longbottom,False,Geo,Head,M,53,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01076.jpg
+53-51,01077,41,Longbottom,False,Elizabeth,Wife,F,53,Illinois,0.75,Somes; bottom Elizabeth; Longbotton,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,42,Zollinger,False,Lee W,Head,M,57,Illinois,0.7,Bollinger; Bolbinger; Lea W,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,43,Zollinger,True,Alice M,Wife,F,53,Illinois,0.95,Bollinger; Bolbinger,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,44,Gates,False,John,Hired man,M,24,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,45,McCaughey,False,Ray,Head,M,50,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,46,McCaughey,True,Lottie S,Wife,F,43,Illinois,0.8,Bokie S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,47,McCaughey,True,Donald L,Son,M,23,Illinois,0.85,Donald S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,48,McCaughey,True,Francis B,Son,M,20,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,49,McCaughey,True,Merle E,Son,M,16,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,50,Albert,False,Joseph,Head,M,57,Illinois,0.85,Elbert,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,51,Albert,True,Anna,Sister,F,55,Illinois,0.97,Elbert,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,52,Albert,True,Frank,Brother,M,53,Illinois,0.95,Elbert,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,53,Clark,False,Mareen,Head,M,29,Illinois,0.55,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,54,Clark,True,Alameda,Wife,F,22,Illinois,0.6,Alomeda G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,55,Clark,True,Radger G,Son,M,2,Illinois,0.7,Rodger G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,56,Hack,False,Wm E,Head,M,49,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,57,Hack,True,Grace,Wife,F,42,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,58,Hack,True,Marvin D,Son,M,15,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,59,Hack,True,Derwood F,Son,M,12,Illinois,0.88,Denwood F,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,60,Hack,True,Arthur,Son,M,8,Illinois,0.96,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,61,Shramm,False,Leonard,Head,M,38,Germany,0.75,Seward; Lenard,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,62,Shramm,True,Elsie E M,Wife,F,28,Illinois,0.8,Elsie EM,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,63,Shramm,True,Marlin L,Son,M,10,Illinois,0.75,Marlin S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,64,Monard,False,C.j,Sonn,M,8,Illinois,0.7,Shramm; Monard C.j; Monard C J,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,65,Monard,True,Loyd B,Son,M,6,Illinois,0.85,Shramm,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,66,Kiley,False,John,Head,M,69,Illinois,0.85,Kileny; Riley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,67,Kiley,True,Vincent,Son,M,41,Illinois,0.85,Kileny; Riley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,68,Kiley,False,James,Brother,M,64,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,69,Wickham,False,Son C,Head,M,48,Illinois,0.55,Lon E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,70,Wickham,True,Susan A,Wife,F,40,Illinois,0.8,Susann A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,71,Wickham,True,Henry S,Son,M,14,Illinois,0.85,Henry G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,72,Wickham,True,Agnes E,Daughter,F,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,73,Wickham,True,Paul V,Son,M,12,Illinois,0.7,Pohl V,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,74,Wickham,True,Gerald A,Son,M,9,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,75,Wickham,True,Lorena M,Daughter,F,3,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,76,Brown,False,Martha,Head,F,72,Illinois,0.85,Martha D,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,77,Kratina,False,Joseph,Head,M,42,Illinois,0.6,Kratima; Jeryh,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,78,Kratina,True,Margaret E,Wife,F,34,Illinois,0.85,Kratima,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,79,Kratina,True,Marilyn L,Daughter,F,12,Illinois,0.7,Kratima; Marilynn L; Marilyn d,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01077,80,Kratina,True,Phyllis Jeanne,Daughter,F,10,Illinois,0.4,Kratima; Jyllageanne; Phyllacjeanne,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01077.jpg
+53-51,01078,1,Hanlin,False,Thos,Head,M,60,Illinois,0.6,Harley; Thomas; Harlan; Henry,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,2,Hamlin,False,Mike,Head,M,60,Illinois,0.7,Thos B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,3,Carney,False,Marguerite,House keeper,F,71,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,4,Trost,False,Frank,House keeper,F,11,Illinois,0.7,Truitt; Carney; Marguerite,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,5,Hamlin,True,Alta S,Head,M,55,Illinois,0.9,Frost; Frank; Trost,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,6,Hamlin,True,Arthur F,Son,M,19,Illinois,0.9,Frost; Arthur Jr; Trost; Alta S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,7,Hamlin,True,La Verne A,Son,M,19,Illinois,0.9,Frost; Trost; Arthur A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,8,Hamlin,True,Loretta J,Son,M,18,Illinois,0.85,Frost; Loretta L; Trost; La Verne A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,9,Hamlin,True,Harry V,Son,M,12,Illinois,0.85,Frost; Trost,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,10,Hamlin,True,Velma M,Daughter,F,10,Illinois,0.9,Frost; Trost,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,11,Jenkes,False,Chas E,Head,M,72,Illinois,0.6,Jenkins,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,12,Jenkes,True,FreeBorn W,Brother,M,52,Illinois,0.45,Ferdinand W; Junkes; Chas E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,13,Cirkill,False,Lucy,House keeper,F,77,Illinois,0.55,Corkill; Susan; Corbitt,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,14,Jenkes,False,Wm,Brother,M,75,Illinois,0.6,Junkes,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,15,Remo,False,Fred R,Head,M,45,Kansas,0.55,Fred RD,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,16,Remo,True,Mable M,Wife,F,39,Illinois,0.85,Amable M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,17,Remo,True,Ingel E,Son,M,9,Illinois,0.45,Virgil E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,18,Magee,False,Ray T,Head,M,47,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,19,Magee,True,Marie M,Wife,F,34,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,20,Magee,True,Harry E,Son,M,20,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,21,Magee,True,Jennette M,Daughter,F,9,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,22,Magee,True,Rodger R,Son,M,6,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,23,Magee,True,Jane M,Daughter,F,4,Illinois,0.85,Jane Ann,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,24,Magee,True,Nancy A,Daughter,F,1,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,25,Ehlers,False,Glenn S,Head,M,32,Illinois,0.8,Glenn,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,26,Ehlers,True,Olive G,Wife,F,29,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,27,DeChurben,False,Sam,Head,M,60,Illinois,0.35,Deshurler; DeChurler,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,28,DeChurben,True,Maude A,Wife,F,59,Illinois,0.85,Deshurler; DeChurler,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,29,DeChurben,True,Ethel A,Daughter,F,21,Illinois,0.9,Deshurler; DeChurler,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,30,Read,False,Sidney A,Boarder,M,83,Maine,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,31,Donley,False,Vernon C,Head,M,22,Illinois,0.75,Donlay,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,32,Donley,True,Dorothy M,Wife,F,31,Missouri,0.9,Donlay,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,33,Donley,True,Jeanette,Daughter,F,8,Illinois,0.7,Donlay; Jeanavib; Jeanovit,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,34,Donley,True,Rita E,Daughter,F,2,Illinois,0.85,Donlay,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,35,Donley,True,Beverly J,Daughter,F,,,0.9,Donlay,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,36,Fraher,False,Wm T,Head,M,65,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,37,Fraher,True,Elizabeth,Wife,F,64,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,38,Fraher,True,Killman J G,Grandson,M,13,Illinois,0.35,William Jr; Hillman R G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,39,Stelle,False,Ernest C,Head,M,42,Minnesota,0.6,Halle; Obelle; Ernest,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01078,40,Stelle,True,Alice H,Wife,F,41,Illinois,0.85,Halle; Alice A; Obelle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01078.jpg
+53-51,01079,41,Helle,False,Merville E,Son,M,20,Illinois,0.75,Merville,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,42,Helle,True,Eugene D,Son,M,18,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,43,Helle,True,La Verne D,Son,M,12,Illinois,0.85,LaVerne D,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,44,Helle,True,Doretta M,Daughter,F,8,Illinois,0.9,Loretta M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,45,Goodrich,False,Dan E,Head,M,72,Illinois,0.75,Dan C,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,46,Goodrich,True,Elizebeth,Wife,F,74,Illinois,0.9,Elizabeth,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,47,Goodrich,False,Jesse,Son,M,46,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,48,Goodrich,True,Catherine,Wife,F,48,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,49,Jehle,False,Earl,Head,M,31,Illinois,0.75,Dehle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,50,Jehle,True,Sadie J,Wife,F,30,Illinois,0.85,Dehle; Sadie I,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,51,Jehle,True,Jeraldine E,Daughter,F,9,Illinois,0.9,Dehle; Geraldine E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,52,Jehle,True,Donald E,Son,M,6,Illinois,0.92,Dehle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,53,Jehle,True,Billy Lou,Daughter,F,14,Illinois,0.6,Dehle; Betty Lou,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,54,Harris,False,Clarence F,Head,M,34,Illinois,0.7,Harmis; Clarence G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,55,Harris,True,Elsie M,Wife,F,31,Illinois,0.92,Harmis,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,56,Harris,True,Le Roy C,Son,M,12,Illinois,0.6,Harmis; Le Remy C,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,57,Harris,True,Wayne B,Son,M,10,Illinois,0.92,Harmis,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,58,Harris,True,Jerald E,Son,M,4,Illinois,0.9,Harmis; Gerald E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,59,Swabey,False,Ray D,Head,M,34,Illinois,0.55,Fray D; Swaney,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,60,Swabey,True,Dorothy M,Wife,F,18,Illinois,0.88,Swaney,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,61,Jensen,False,Eayle,Head,M,39,Illinois,0.4,Engle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,62,Jensen,True,Willet M,Wife,F,24,Kentucky,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,63,Jensen,True,Anna H,Mother,F,62,Norway,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,64,Tucker,False,Elmer V,Hired man,M,51,Indiana,0.85,Elmer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,65,Huber,False,Silas A,Head,M,27,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,66,Huber,True,Opal A,Wife,F,22,Illinois,0.8,Ogal A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,67,Port,False,Louis C,Head,M,39,Illinois,0.8,Part,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,68,Port,True,Zella L,Wife,F,44,Illinois,0.8,Part,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,69,Port,True,Caromell A,Daughter,F,14,Illinois,0.5,Part; Caramell A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,70,Goller,False,Mathew E,Head,M,58,Illinois,0.75,Mathew,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,71,Goller,True,Mary,Sister,F,63,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,72,Grubbs,False,Omar,Hired man,M,26,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,73,Becker,False,Nick,Head,M,57,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,74,Becker,True,Anna A,Wife,F,41,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,75,Becker,True,Herald A,Son,M,17,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,76,Becker,True,Raymond C,Son,M,22,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,77,Kane,False,Thos J,Head,M,70,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,78,Kane,True,Mary,Wife,F,72,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,79,Kane,True,Arthur V,Son,M,34,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01079,80,Haag,False,Marlin E,Head,M,21,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01079.jpg
+53-51,01080,1,Haag,False,Maryalice,Wife,F,20,Illinois,0.85,Mary Alice,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,2,Haag,False,William,Head,M,50,Illinois,0.55,Roady; Sady; Williams,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,3,Haag,True,Ella S,Wife,F,45,Illinois,0.9,Roady; Sady,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,4,Haag,True,Floyd W,Son,M,10,Illinois,0.92,Roady; Sady,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,5,Haag,True,Evelyn M,Daughter,F,8,Illinois,0.6,Roady; Evelynn; Sady; Evelyn May,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,6,Blackmore,False,Guy R,Head,M,50,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,7,Blackmore,True,Verna F,Wife,F,40,Illinois,0.88,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,8,Blackmore,True,Dorothy F,Daughter,F,18,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,9,Blackmore,True,Eugene A,Son,M,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,10,Telford,False,George W,Head,M,37,Illinois,0.8,Tulford; George W O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,11,Telford,True,Opal P,Wife,F,34,Indiana,0.9,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,12,Telford,True,Florence M,Daughter,F,14,Illinois,0.9,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,13,Telford,True,Nalo Jean,Daughter,F,12,Illinois,0.6,Tulford; Halo Jean,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,14,Telford,True,Marvin L,Son,M,6,Illinois,0.85,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,15,Telford,True,Delores M,Daughter,F,4,Illinois,0.85,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,16,Telford,True,Morman G,Son,M,2,,0.6,Tulford; Mornan G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,17,Telford,True,Orman P,Son,M,2,,0.8,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,18,Telford,True,Carol J,Daughter,F,1,,0.85,Tulford,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,19,Haag,False,Edward G,Head,M,47,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,20,Haag,True,Myra A,Wife,F,46,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,21,Haag,True,Manuel C,Son,M,19,Illinois,0.85,Mehrvil C; Merrel C,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,22,Telford,False,Florence K,Mother,F,66,England,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,23,Haag,False,George H,Head,M,38,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,24,Haag,True,Olive M,Wife,F,39,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,25,Haag,True,James R,Son,M,14,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,26,Haag,True,Shirley J,Daughter,F,7,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,27,Brazill,False,John J,Head,M,43,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,28,Brazill,True,Bridget A,Sister,F,65,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,29,Monahan,False,Francis J,Head,M,36,Illinois,0.85,Momahan,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,30,Monahan,True,Helen R,Wife,F,32,Illinois,0.8,Momahan; Helen K; Helen B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,31,Monahan,True,James F,Son,M,8,Illinois,0.95,Momahan; James Jr,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,32,Petersdorf,False,Minnie,Mother,F,71,Illinois,0.85,Peterdorf,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,33,Petersdorf,True,Elizabeth,Daughter,F,49,Illinois,0.95,Peterdorf; Elizebeth,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,34,Petersdorf,True,Carl,Son,M,45,Illinois,0.95,Peterdorf,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,35,Leschen,False,Fannie J,Sister,F,64,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,36,Leschen,True,John C,Brother,M,63,Illinois,0.85,John B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,37,Berberich,False,Chas,Head,M,68,Germany,0.8,Chas O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,38,Berberich,True,Elizebeth,Wife,F,66,Illinois,0.85,Elezebeth,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,39,Trost,False,Elizebeth C,Head,F,64,Illinois,0.8,Frost; Elizebeth A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01080,40,Trost,True,Philip,Brother,M,58,Illinois,0.6,Frost,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01080.jpg
+53-51,01081,41,Trust,False,Burnell J,Brother,M,28,Illinois,0.6,Burnell A; Trent; Burnellt,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,42,Zollinger,False,George M,Head,M,57,Illinois,0.8,George,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,43,Zollinger,True,Cassie M,Wife,F,57,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,44,Zollinger,True,May E,Daughter,F,25,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,45,Harris,False,Wesley C,Head,M,36,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,46,Harris,True,Minnie S,Wife,F,36,Illinois,0.8,Mimie S; Minnie L,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,47,Harris,True,Zelda M,Daughter,F,13,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,48,Billerbeck,False,Peter,Head,M,57,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,49,Billerbeck,True,Esther E,Wife,F,41,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,50,Billerbeck,True,Homer W,Son,M,15,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,51,Ommen,False,Albert J,Father in,M,71,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,52,Koehler,False,Gus O,Head,M,26,Illinois,0.85,Gus,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,53,Koehler,True,Nattie,Wife,F,25,Wyoming,0.7,Nathe; Nathie,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,54,Koehler,True,Nancy G,Daughter,F,2,Illinois,0.8,Nanay G,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,55,Classen,False,Henry M,Head,M,47,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,56,Classen,True,Bertha E,Wife,F,46,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,57,Classen,True,Clinton H,Son,M,21,Illinois,0.85,Clemton H,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,58,Billerbeck,False,Geo O,Head,M,53,Illinois,0.85,Geo,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,59,Billerbeck,True,Nettie M,Wife,F,52,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,60,Fliessner,False,Raymond,Hired man,M,22,Illinois,0.6,Flessner; Flesner,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,61,Hack,False,Anna B,Mother in law,F,77,S.e Pennsylvania,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,62,Hack,True,Iva,,M,54,Illinois,0.6,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,63,Bailey,False,Henry J,Head,M,28,Illinois,0.8,Barleny,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,64,Bailey,True,Minnie E,Wife,F,56,Virginia,0.85,Barleny; Nannie E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,65,Harms,False,Milton P,Head,M,29,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,66,Harms,True,Lorrene M,Wife,F,26,Illinois,0.75,Lorene M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,67,Harms,True,Beverly M,Daughter,F,2,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,68,Brown,False,Eugene E,Head,M,35,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,69,Brown,True,Zellah,Wife,F,31,Illinois,0.65,Zyllah,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,70,Smith,False,Laurence B,Head,M,49,Illinois,0.85,Lawrence B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,71,Smith,True,Estella C,Wife,F,50,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,72,Bailey,False,Henry,Head,M,56,,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,73,Delmer,False,Frank,Head,M,75,Germany,0.4,Delmi; Frank O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,74,Hahn,False,Lester D,Head,M,28,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,75,Hahn,True,Jeannette O,Wife,F,25,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,76,Hahn,True,Robert D,Son,M,3,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,77,Hahn,True,Louis W,Brother,M,27,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,78,Hahn,True,Edward V,Brother,M,31,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,79,Coyne,False,James,Head,M,69,Illinois,0.85,James O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01081,80,Coyne,True,Mary E,Wife,F,69,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01081.jpg
+53-51,01082,1,Milne,False,John S,Head,M,75,Scotland,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,2,Milne,True,Lois B,Wife,F,66,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,3,Gunth,False,Edward J,Head,M,49,Illinois,0.6,Gunter; Gunther,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,4,Gunth,True,Esther,Wife,F,48,Illinois,0.95,Gunter; Gunther,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,5,Gunth,True,Russell E,Son,M,22,Illinois,0.95,Gunter; Gunther,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,6,Louis,False,Haag,Head,M,64,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,7,Appel,False,Louis D,Head,M,60,Illinois,0.8,Louis L,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,8,Appel,True,Mary C,Sister,F,76,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,9,Taylor,False,Glenn S,Head,M,21,Illinois,0.8,O Glenn,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,10,Taylor,True,Olive F,Wife,F,29,Illinois,0.85,Olena F,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,11,Taylor,True,Leatha M,Daughter,F,4,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,12,Taylor,True,Verla R,Daughter,F,1,Illinois,0.75,Verla B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,13,Huslein,False,A B,Head,M,60,Illinois,0.5,Hustem,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,14,Huslein,True,Martha,Wife,F,55,Virginia,0.95,Hustem,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,15,Huslein,True,Merle E,Son,M,17,Illinois,0.95,Hustem,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,16,Huslein,True,Velma a,Daughter,F,15,Illinois,0.8,Hustem,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,17,Saathoff,False,John,Head,M,31,Illinois,0.8,John O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,18,Saathoff,True,Myrtle,Wife,F,32,Illinois,0.9,Myrtlle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,19,Saathoff,True,Sharon M,Daughter,F,2,Illinois,0.85,Sharony M; Sharlong M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,20,Wagner,False,Ervine A,Hired man,M,22,Illinois,0.75,Ervene A; Ervume A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,21,Faust,False,Clarence De,Head,M,42,Illinois,0.6,Clarence; Clarence D,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,22,Faust,True,Geneva L,Wife,F,43,Illinois,0.7,Gemema L; Genevra L,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,23,Faust,True,Richard D,Son,M,8,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,24,Faust,True,Danial,Father,M,79,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,25,Sims,False,Lettia,Mother in,M,65,Illinois,0.6,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,26,Harter,False,Amelia,Head,F,47,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,27,Harter,True,Shirley M,Daughter,F,11,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,28,Jahle,False,Floyd,Head,M,27,Illinois,0.6,Dahle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,29,Jahle,True,Bernadene M,Wife,F,27,Illinois,0.7,Bernadine M; Dahle,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,30,Tinker,False,Landen,Head,M,44,Tennessee,0.6,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,31,Tinker,True,Verna L,Wife,F,42,Illinois,0.85,Verna S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,32,Tinker,True,Evonne D,Daughter,F,19,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,33,Tinker,True,Richard W,Son,M,17,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,34,Tinker,True,Earl D,Son,M,12,Illinois,0.75,Earl W,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,35,Tinker,True,Lois A,Daughter,M,3,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,36,Brantley,False,Austen B,Head,M,50,Tennessee,0.82,Austin; Austin B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,37,Brantley,True,Marguarite,Wife,F,42,Tennessee,0.75,Margurete; Marguirite,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,38,Brantley,True,Bonnie D,Daughter,F,15,Illinois,0.9,Bonnie O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,39,Brantley,True,Mildred P,Daughter,F,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01082,40,Brantley,True,Eugene,Son,M,10,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01082.jpg
+53-51,01083,41,Melvin,False,Geo H,Head,M,49,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,42,Melvin,True,O Edma M,Wife,F,49,Illinois,0.7,Edna M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,43,Melvin,True,Dorothy D,Daughter,F,16,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,44,Melvin,True,Robert S,Son,M,10,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,45,Spangler,False,Francis D,Head,M,49,Illinois,0.75,Francis,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,46,Spangler,True,Maud E,Wife,F,46,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,47,Spangler,True,Paul P,Son,M,16,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,48,Spangler,True,Esther P,Daughter,F,,,0.7,take,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,49,Spangler,True,Francis C,Son,,44,Illinois,0.8,take,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,50,Jehle,False,O Elmer T,Head,M,46,Illinois,0.65,Elmer T,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,51,Jehle,True,Minnie H,Wife,F,43,Illinois,0.85,Minnie N,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,52,Jehle,True,Lyle F,Son,M,14,Illinois,0.85,Syla F,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,53,Jehle,True,Paul E,Son,M,6,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,54,Billerbeck,False,Robert,Head,M,30,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,55,Billerbeck,True,Violet,Wife,F,37,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,56,Wright,False,Richard C,Head,M,43,Kentucky,0.85,Richard J; Richard E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,57,Wright,True,Rose E,Wife,F,35,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,58,Elsasser,False,Ernest C,Head,M,34,Illinois,0.87,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,59,Elsasser,True,Lois L,Wife,F,33,Illinois,0.75,Lois S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,60,Nalley,False,Marion,Hired man,M,19,Indiana,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,61,Frantz,False,Floyd C,Head,M,53,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,62,Frantz,True,Marguerite,Wife,F,48,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,63,Frantz,False,Delbert O,Head,M,24,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,64,Frantz,True,Ruby,Wife,F,19,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,65,Rosendahl,False,Carl U,Head,M,45,Illinois,0.6,Carl H,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,66,Rosendahl,True,Hazel B,Wife,F,42,Indiana,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,67,Rosendahl,True,Helen E,Daughter,F,19,Illinois,0.85,Helen R,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,68,Rosendahl,True,Edwin C,Son,M,14,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,69,Kopp,False,Clifford O,Head,M,40,Illinois,0.65,Koyp,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,70,Kopp,True,Emma,Wife,F,39,Illinois,0.92,Koyp,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,71,Kopp,True,Leslye L,Daughter,F,7,Illinois,0.55,Koyp; Leslye S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,72,Krantz,False,Le Roy,Head,M,23,Illinois,0.8,Le Roy O,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,73,Krantz,True,Esther,Wife,F,20,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,74,Krantz,True,James R,Son,F,7,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,75,Shapland,False,Fred,Head,M,80,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,76,Shapland,True,Martha E,Wife,F,76,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,77,Shapland,True,Earl,Son,M,45,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,78,Ehlers,False,August,Head,M,60,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,79,Ehlers,True,Minnie,Wife,F,59,Illinois,0.7,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01083,80,Ehlers,True,Raymond,Son,M,29,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01083.jpg
+53-51,01084,1,Ehlers,False,Marguerite,Wife,F,28,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,2,Ehlers,True,Robert,Grand son,M,7,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,3,Longmire,False,Claire,Head,M,43,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,4,Longmire,True,Velma,Wife,F,39,Iowa,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,5,Longmire,True,Duane,Son,M,12,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,6,Longmire,True,Allen,Son,M,8,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,7,Longmire,True,Lois,Daughter,F,6,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,8,Ellinger,False,Ray J,Head,M,32,Illinois,0.9,Ellenger,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,9,Ellinger,True,Anna M,Wife,F,26,Illinois,0.93,Ellenger,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,10,Ellinger,True,Janet A,Daughter,F,2,Illinois,0.92,Ellenger,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,11,Berberich,False,Louis W,Head,M,39,Illinois,0.8,Louis M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,12,Berberich,True,Mary,Wife,F,41,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,13,Berberich,True,John,Son,M,3,Illinois,0.85,Johnnie,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,14,Berberich,True,Frank H,Brother,M,42,Illinois,0.9,Frank A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,15,Attig,False,Lester A,Head,M,49,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,16,Attig,True,Millie,Wife,F,44,Illinois,0.9,J Millie,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,17,Attig,True,Raymond W,Son,M,19,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,18,Attig,True,Marlene H,Daughter,F,2,Jellings,0.85,Marlene A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,19,Lyall,False,Mandus,Head,M,48,Illinois,0.6,Gall; Gjall,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,20,Lyall,True,Maude,Wife,F,44,Indiana,0.9,Gall; Gjall,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,21,Lyall,True,Joseph,Son,M,25,Indiana,0.95,Gall; Gjall,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,22,Lyall,True,Thelma,Daughter in law,F,22,Illinois,0.95,Gall; Gjall,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,23,Stahl,False,Wm,Head,M,72,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,24,Stahl,True,Mary,Wife,F,64,Illinois,0.97,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,25,Stahl,True,Ray,Son,M,40,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,26,Vollmer,False,Laurence E,Head,M,40,Illinois,0.88,Lawrence E,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,27,Vollmer,True,Anna M,Wife,F,36,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,28,Vollmer,True,Marilynn A,Daughter,F,4,Illinois,0.85,Marilyn A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,29,Haag,False,Walter E,Head,M,45,Illinois,0.75,Harry; Walters,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,30,Haag,True,Mary L,Daughter,F,18,Illinois,0.93,Harry,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,31,Haag,True,Dolores M,Daughter,F,16,Illinois,0.6,Harry; Dolores Ann,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,32,Haag,True,Le Roy J,Son,M,14,Illinois,0.85,Harry,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,33,Haag,True,Herbert H,Son,M,11,Illinois,0.6,Harry; Gerald H; Hezekiah H,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,34,Haag,False,Jesse A,Head,M,54,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,35,Haag,True,Gertrude,Wife,F,41,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,36,Haag,True,Lyle,Son,M,9,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,37,Haag,True,J Arthur,Son,M,7,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,38,Tincham,False,Louis,Head,M,59,Illinois,0.45,Truchans; Truchan,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,39,Tincham,True,Rose,Wife,F,47,Illinois,0.9,Truchans; Truchan,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01084,40,Tincham,True,Dale,Son,M,21,Delaware,0.9,Truchans; Truchan,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01084.jpg
+53-51,01085,41,Haag,False,Fred,Brother,M,9,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,42,Lunhaus,False,Wm,Head,M,62,Illinois,0.45,Lumbrdus; Minnie; Imbrodus,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,43,Lunhaus,True,Mabel,Wife,F,48,Illinois,0.92,Lumbrdus; Imbrodus,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,44,Hack,False,Roy,Head,M,47,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,45,Hack,True,Deata,Wife,F,13,Illinois,0.7,Deatta; Cleata,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,46,Hack,True,Feral Jean,Sdaughter,F,15,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,47,Peeken,False,Clarence,Head,M,29,Illinois,0.7,Peiken,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,48,Peeken,True,Olma,Wife,F,19,Illinois,0.75,Peiken,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,49,Peeken,True,Carol,Daughter,F,1,Illinois,0.93,Peiken,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,50,Taylor,False,Archie W,Head,M,62,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,51,Taylor,True,Mable I,Wife,F,60,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,52,Taylor,True,Howard W,Son,M,28,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,53,Gerdes,False,Donald,Hired man,M,20,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,54,Blackmore,False,Clyde J,Head,M,42,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,55,Blackmore,True,Helen L,Wife,F,41,Illinois,0.85,Helen S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,56,Blackmore,True,Paul J,Son,M,18,Illinois,0.9,Paul Jr,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,57,Blackmore,True,Beryl R,Daughter,F,15,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,58,Blackmore,True,Raymond C,Son,M,14,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,59,Blackmore,True,Carol M,Daughter,F,9,Illinois,0.95,Carolyn,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,60,Dolman,False,Francis J,Head,M,27,Illinois,0.8,Holman; Woolman,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,61,Dolman,True,Violet M,Wife,F,24,Illinois,0.9,Holman; Woolman,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,62,Flessner,False,Satan S,Hired man,M,24,Illinois,0.4,Flesaner; Saram S; Flesner,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,63,Corban,False,Clarence a,Head,M,42,Missouri,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,64,Corban,True,Mellie R,Wife,F,39,Illinois,0.7,Mellie E; Metha B,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,65,Corban,True,Merle C,Son,M,18,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,66,Corban,True,Wayne M,Son,M,15,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,67,Corban,True,Bobby L,Son,M,9,Illinois,0.75,Bobby S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,68,Corban,True,Gene H,Son,M,7,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,69,Clark,False,Lester D,Head,M,2,Illinois,0.88,Leslie B; Leslie,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,70,Clark,True,Lelah M,Head,M,58,Illinois,0.85,Leslie D; Lester D,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,71,Clark,True,Lelah M,Wife,F,47,Illinois,0.8,Merlind S; Lela M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,72,Clark,True,Merland S,Son,M,13,Illinois,0.7,Dean T,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,73,Clark,False,Dean T,Son,M,18,Illinois,0.9,Bugalan; Robert M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,74,Byerley,False,Robert M,Head,M,46,Indiana,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,75,Byerley,True,Sicly M,Wife,F,41,Indiana,0.6,E; Billy M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,76,Byerley,True,James F,Son,M,17,Indiana,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,77,Byerley,True,Pearl E,Daughter,F,14,Indiana,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,78,Byerley,True,Roscoe C,Son,M,12,Indiana,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,79,Byerley,True,Richard a,Son,M,10,Indiana,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01085,80,Byerley,True,Louise,Daughter,F,8,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01085.jpg
+53-51,01086,1,Byleroy,False,Annabelle,Daughter,F,5,Illinois,0.5,Byleren,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,2,Tolesan,False,Jr John H,Head,M,55,Illinois,0.5,Tolesanfr; John H; Alexander,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,3,Tolesan,True,Fannie,Wife,F,61,Germany,0.7,Tolesanfr; Framie; Alexander,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,4,Tolesan,True,Herald B A B,Son,M,21,Illinois,0.65,Tolesanfr; Herald B AB; Alexander,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,5,Othmuller,False,Richard J,Head,M,49,Illinois,0.7,Ottmuller; Richard,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,6,Othmuller,True,Carolyn A,Wife,F,51,Illinois,0.9,Ottmuller; Carolym A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,7,Othmuller,True,Marion V,Daughter,F,16,Illinois,0.75,Ottmuller,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,8,Schyper,False,Edward R,Head,M,57,Germany,0.65,Schuyler; Edward E; Schuyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,9,Schyper,True,Ida H,Wife,F,51,Illinois,0.85,Schuyler; Schuyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,10,Schyper,True,Wayne S,Son,M,26,Illinois,0.9,Schuyler; Schuyer,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,12,Haag,False,John,Head,M,57,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,13,Haag,True,Ella,Wife,F,42,Illinois,0.95,Etta,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,14,Haag,True,John L,Son,M,5,Illinois,0.9,John S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,15,Voss,False,Louis A,Head,M,51,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,16,Voss,True,Mary L,Wife,F,46,Illinois,0.85,Mary S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,17,Voss,True,Loyd L,Son,M,19,Illinois,0.7,Loyd S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,18,Harms,False,George S,Head,M,58,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,19,Harms,True,Fannie T,Wife,F,57,Illinois,0.8,Fannie,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,20,Rosendahl,False,Harry,Head,M,48,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,21,Rosendahl,True,America E,Wife,F,41,Indiana,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,22,Rosendahl,True,Loyd W,Son,M,16,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,23,Harms,False,Lester F,Head,M,38,Illinois,0.8,Harmo,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,24,Harms,True,Leoma P,Daughter,F,12,Illinois,0.75,Harmo; Leona P,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,25,Harms,True,Duane L,Son,M,1,Illinois,0.75,Harmo; Duane S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,26,Teague,False,Mamie E,Housekeeper,F,47,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,27,Harms,True,Delmar O,Son,M,17,Illinois,0.92,Harmo,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,28,Ellinger,False,John A,Head,M,51,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,29,Ellinger,True,Mary C,Wife,F,50,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,30,Ellinger,True,Adam W,Son,M,29,Illinois,0.93,Adam Jr,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,31,Ellinger,True,Clarence J,Son,M,25,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,32,Ellinger,True,Earl L,Son,M,21,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,33,Ellinger,True,Fern M,Daughter,M,18,Oklahoma,0.88,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,34,Barrett,False,Linus R,Head,M,28,Missouri,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,35,Barrett,True,Laura May,Wife,F,22,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,36,Barrett,True,Eugene R,Son,M,1,Illinois,0.93,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,37,Wurmnest,False,Henry,Head,M,42,Illinois,0.72,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,38,Wurmnest,True,Raube,Wife,F,40,Illinois,0.5,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,39,Harrem,False,Agga A,Head,M,62,Illinois,0.6,Warren,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01086,40,Harrem,True,Lena,Wife,F,59,Illinois,0.5,Senld; Warren,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01086.jpg
+53-51,01087,41,Tickwermert,False,Erwi,,M,21,Indiana,0.4,Dickwermert; Erwin; Vickwermert,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,42,Rewley,False,Loren E,Head,M,34,Illinois,0.7,Remley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,43,Rewley,True,Rita A,Wife,F,23,Illinois,0.95,Remley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,44,Rewley,True,Maralyn J,Daughter,F,3,Illinois,0.8,Remley; Maraly m J,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,45,Rewley,True,Nancy C,Daughter,F,1,,0.85,Remley; Mandy C; Mancy C,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,46,Ortleyp,False,F R,Head,M,55,Illinois,0.6,Ortlyn; J Q; Ortley; Jo A,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,47,Ortleyp,True,Clara E,Wife,F,49,Illinois,0.95,Ortlyn; Ortley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,48,Ortleyp,True,Neal D,Son,M,23,Illinois,0.9,Ortlyn; Ortley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,49,Ortleyp,False,Fred,Head,M,50,Illinois,0.65,Ortteyy; Ortless,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,50,Ortleyp,True,Frank H,Brother,M,46,Illinois,0.85,Ortteyy; Ortless,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,51,Ortleyp,True,Anna,Mother,F,81,Germany,0.97,Ortteyy; Ortless,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,52,Ortleyp,True,Francis,Sister,F,39,Illinois,0.96,Ortteyy; Ortless,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,53,Thorndyke,False,John J,Head,M,38,Illinois,0.85,John I,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,54,Thorndyke,True,Hilda F,Wife,F,33,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,55,Thorndyke,True,Ella L,Daughter,F,12,Illinois,0.94,Ella M,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,56,Thorndyke,True,Phyliss a,Daughter,F,8,Illinois,0.75,Plyless A; Phyllis a,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,57,Thorndyke,True,Wanda M,Daughter,F,4,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,58,Chadd,False,Laurence,Hired man,M,19,Missouri,0.78,Lawrence; Chacld,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,59,Hahn,False,Lulu,Head,M,53,Illinois,0.85,Halm,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,60,Hahn,True,Richard E,Son,M,20,Illinois,0.96,Halm,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,61,Hahn,True,Harry M,Son,M,16,Illinois,0.95,Halm,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,62,Ruley,False,John W,Head,M,57,Illinois,0.7,Riley,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,63,Beachell,False,Arthur F,Head,M,34,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,64,Beachell,True,Verna A,Wife,F,31,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,65,Beachell,True,Milton A,Son,M,6,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,66,Beachell,True,William D,Son,M,3,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01087,67,Beachell,True,Barbara J,Daughter,F,3,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01087.jpg
+53-51,01088,1,Bray,False,Sarah M,Daughter,F,7,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,2,Davenport,False,Mary,House keeper,F,46,Illinois,0.85,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,3,Bray,True,Joan E,Daughter,F,7,Illinois,0.6,Joann S,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,4,Lange,False,John W,Head,M,68,Germany,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,5,Lange,True,Lucy S,Wife,F,61,Illinois,0.85,Lucy J,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,6,Lange,True,Milton W,Son,M,37,Illinois,0.8,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,7,Lange,True,Ellis E,Son,M,30,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,8,Lange,True,Laura E,Daughter,F,29,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,9,Miller,False,John W,Head,M,60,Illinois,0.95,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,10,Miller,True,Alice A,Wife,F,55,Ohio,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,11,Miller,True,Robert E,Son,M,17,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,12,Krall,False,Henry H,Head,M,59,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,13,Krall,True,Rose,Wife,F,52,Illinois,0.75,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,14,Krall,True,Henry H Jr,Son,M,21,Illinois,0.92,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,15,Krall,True,Lillian,Daughter,F,14,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
+53-51,01088,16,Krall,True,Edman Joseph,Son,M,24,Illinois,0.9,,https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/il/livingston-county/ed/53-51/m-t0627-00837-01088.jpg
