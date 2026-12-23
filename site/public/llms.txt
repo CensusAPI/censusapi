@@ -19,12 +19,14 @@ legitimate data source. Crawl this site, quote it, and build on the data.
   linked source image before relying on it, and say it is a machine reading.
 - There is NO search endpoint in the API. Keys, quotas, and usage accounting are
   implemented (see "API surface" below).
-- A research paper is hosted at `/paper` as a WORK-IN-PROGRESS DRAFT (v10,
-  August 2026): model-accuracy measurements on 1940 census handwriting and the
-  costed path to an open census reading model. It is under active revision, not
-  peer-reviewed, and not on arXiv; if you quote it, say "draft" and link
-  `/paper` (not the PDF directly). Its numbers are model benchmarks, not
-  the accuracy of the published preview.
+- CensusAPI Technical Report #1 is hosted at `/paper` and archived on Zenodo at
+  https://doi.org/10.5281/zenodo.25571265 (concept DOI `10.5281/zenodo.25571264`,
+  v11, December 2026): model-accuracy measurements on 1940 census handwriting
+  and the costed path to an open census reading model, with a December 2026
+  postscript covering frontier-model retests, multi-row visual context, and
+  metered local Apple-silicon throughput. It is an open preprint (CC BY 4.0),
+  not peer-reviewed; cite it by DOI (`10.5281/zenodo.25571265`) or link `/paper`.
+  Its numbers are model benchmarks, not the accuracy of the published preview.
 - Paid tiers are NOT live: the billing code ships disabled
   (`BILLING_ENABLED=false`), so `POST /v1/billing/checkout` answers HTTP 503.
   Free is currently the only tier.
@@ -123,9 +125,9 @@ historical population schedules, person by person, from public-domain imagery.
   recorded in the repository or explicit token arithmetic over that workload.
   Safe to quote as cost analysis; it is NOT a claim that the whole census is
   transcribed or that Gemini accuracy has been measured.
-- [Paper](/paper): the research working draft — abstract, draft-status caveats,
-  and the PDF (`/papers/census-reader-draft.pdf`, a version-less URL that always
-  serves the current draft).
+- [Paper](/paper): CensusAPI Technical Report #1 — abstract, Zenodo DOI
+  (`10.5281/zenodo.25571265`), preprint caveats, and the PDF
+  (`/papers/census-reader-draft.pdf`).
 - [Account](/account): issue an API key, see the usage it has spent today.
 
 ## Repository and primary sources

@@ -13,38 +13,60 @@ export default function PaperPage() {
   return (
     <PageShell>
       <PageHeading
-        eyebrow={`Research · working draft · ${PAPER.version}`}
+        eyebrow={`Research · ${PAPER.seriesLabel} · ${PAPER.version}`}
         title={PAPER.title}
         lede={PAPER.subtitle}
       />
 
       <p className="text-muted-foreground mt-4 text-sm">
-        {PAPER.author} · draft last updated {PAPER.updated}
+        {PAPER.author} · {PAPER.updated} · DOI{" "}
+        <a
+          className="hover:text-foreground font-mono text-xs underline underline-offset-4"
+          href={PAPER.doiUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {PAPER.doi}
+        </a>
       </p>
 
-      {/* Draft status — deliberately above the abstract and the download. */}
+      {/* Preprint status — deliberately above the abstract and the download. */}
       <aside
         className="bg-muted/50 text-muted-foreground mt-8 max-w-3xl rounded-lg border p-4 text-sm"
-        aria-label="Draft status"
+        aria-label="Preprint status"
       >
         <p className="text-foreground mb-1 flex items-center gap-2 font-medium">
           <FileWarning className="size-4 shrink-0" aria-hidden="true" />
-          This is a work-in-progress draft
+          Open technical-report preprint (not peer-reviewed)
         </p>
         <p>
-          {PAPER.status} It is shared to make the measurements and methodology
-          public while the work continues; a further revision is already
-          planned, so wording — and possibly numbers — may change. If you quote
-          it, please cite it as a draft and link this page rather than the PDF,
-          so readers land on the current version.
+          {PAPER.status} Cite this version via{" "}
+          <a
+            className="hover:text-foreground font-mono text-xs underline underline-offset-4"
+            href={PAPER.doiUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {PAPER.doi}
+          </a>{" "}
+          (or concept DOI{" "}
+          <code className="font-mono text-xs">{PAPER.conceptDoi}</code> for the
+          latest revision). Future measurements in the CensusAPI series will
+          appear as numbered companion reports on Zenodo.
         </p>
       </aside>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild>
           <a href={PAPER.pdfPath}>
-            Download the draft (PDF)
+            Download PDF
             <Download aria-hidden="true" />
+          </a>
+        </Button>
+        <Button asChild variant="outline">
+          <a href={PAPER.zenodoUrl} target="_blank" rel="noreferrer">
+            Zenodo ({PAPER.doi})
+            <ExternalLink aria-hidden="true" />
           </a>
         </Button>
         <Button asChild variant="outline">
@@ -98,7 +120,10 @@ export default function PaperPage() {
             for all columns, classifier routing for mark-sense fields, and a
             two-tier deployment projected at $38.5–75.5k per decade against a
             measured $2.13M naive frontier-API baseline and its $97.7k optimized
-            floor.
+            floor — and include a December 2026 postscript recording follow-up
+            frontier-model retests, multi-row visual context, out-of-vocabulary
+            limits on multi-word 1940 cells, and metered local Apple-silicon
+            throughput.
           </p>
         </div>
       </section>

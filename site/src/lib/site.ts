@@ -37,12 +37,17 @@ export const PAPER = {
   subtitle:
     "Why Scale Loses to Domain Data on 1940s Handwriting, and How to Close the Gap",
   author: "Robb Walters, CensusAPI Project",
-  version: "v10",
-  updated: "August 2026",
+  seriesLabel: "Technical Report #1",
+  version: "v11",
+  updated: "December 2026",
+  doi: "10.5281/zenodo.25571265",
+  conceptDoi: "10.5281/zenodo.25571264",
+  doiUrl: "https://doi.org/10.5281/zenodo.25571265",
+  zenodoUrl: "https://zenodo.org/records/25571265",
   status:
-    "Working draft — under active revision, not peer-reviewed, not yet on arXiv.",
+    "Published on Zenodo as CensusAPI Technical Report #1 (preprint, CC BY 4.0) — not peer-reviewed.",
   pdfPath: "/papers/census-reader-draft.pdf",
-  repoDir: "papers/census-reader.10",
+  repoDir: "papers/census-reader.11",
 } as const;
 
 /**
