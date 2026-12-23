@@ -132,11 +132,11 @@ export const ECONOMICS = {
     ladder: [
       { name: "Full form, as measured", checked: "95–100", perPage: 0.9318, illinois: 204_609, national: 3_447_576 },
       { name: "+ batch pricing (half price)", checked: "not run", perPage: 0.4659, illinois: 102_304, national: 1_723_788 },
-      { name: "+ terser reply format", checked: "95", perPage: 0.3165, illinois: 69_504, national: 1_171_117 },
+      { name: "+ terser reply format", checked: "95–97", perPage: 0.3165, illinois: 69_504, national: 1_171_117 },
       { name: "+ read only indexed columns", checked: "—", perPage: 0.0929, illinois: 20_397, national: 343_673 },
     ],
     /** Haiku 5.5, batch + terse, full form. Far cheaper, clearly less accurate. */
-    small: { name: "Smallest model, full form", checked: "75–82", perPage: 0.0231, illinois: 5_072, national: 85_460 },
+    small: { name: "Smallest model, full form", checked: "72–82", perPage: 0.0231, illinois: 5_072, national: 85_460 },
     /** The last rung of the ladder. */
     leveredNational: 343_673,
     leveredIllinois: 20_397,

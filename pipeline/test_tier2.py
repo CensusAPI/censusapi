@@ -384,6 +384,12 @@ class ReplyFormatTests(unittest.TestCase):
         lines_reply = tier2.build_reply(cells, reply_format=tier2.REPLY_FORMAT_LINES)
         self.assertLess(len(lines_reply), len(json_reply))
 
+    def test_echoed_empty_cell_notation_is_read_as_blank(self) -> None:
+        out = tier2._parse_reply('a|""|0.95\nb|"|0.80', self._requests(["a", "b"]),
+                                 reply_format=tier2.REPLY_FORMAT_LINES)
+        self.assertEqual("", out["a"]["text"])
+        self.assertEqual('"', out["b"]["text"])  # a lone quote is a real ditto mark
+
     def test_truncated_lines_reply_salvages_every_complete_line(self) -> None:
         """A model reply cut off mid-cell (token limit) must not kill the batch.
 

@@ -284,6 +284,8 @@ def _parse_reply_lines(text: str, requests: Sequence[Tier2Request]) -> Dict[str,
             continue
         cell_id = line[:first_pipe].strip()
         cell_text = line[first_pipe + 1 : last_pipe].strip()
+        if cell_text == '""':  # the prompt's own notation for an empty cell, echoed
+            cell_text = ""
         confidence_str = line[last_pipe + 1 :].strip()
         if cell_id not in valid:
             continue
