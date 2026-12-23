@@ -1,0 +1,54 @@
+% Cost-per-decade comparison (1940 national corpus, ~3.7M pages / ~3.7B written
+% cell reads), inline PGFPlots, log-scale y.
+% Data sources: refs/phase0.md section 7.4 ($0.5752/page -> $2,128,113 measured
+% naive baseline; $97,722 all-three-levers), refs/architecture-v2.md section 5
+% ($75,500 @ 10% flag rate, $38,500 @ 5%; $1-2k CRNN bulk provisional) and the
+% $10-20k 7B-VLM bulk estimate derived in main.tex section 5.3's footnote from
+% architecture-v2.md section 2's GPU arithmetic (midpoints plotted: $1,500 /
+% $15,000).
+% Revision (census-reader.1.review comment 8): measured values render as solid
+% bars; projected/provisional values render hatched with a lighter fill, so the
+% caption's measured-vs-provisional distinction is visible in the graphic.
+% Revision (census-reader.2.review findings 1-2):
+%   (1) xtick=data takes tick positions from the first \addplot only, so the
+%       two-series split left the four projected bars unlabeled; replaced with
+%       the explicit symbolic xtick list so all six categories get axis labels.
+%   (2) inside semilogyaxis, \pgfplotspointmeta defaults to the log-transformed
+%       y value (labels rendered 15/11/11/11/10/7); point meta=rawy restores
+%       the dollar values (2,128,113 / 97,722 / 75,500 / 38,500 / 15,000 / 1,500).
+% Companion source script: figures/src/cost_comparison.py (same data + styling).
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+    ybar,
+    bar width=17pt,
+    width=0.95\linewidth,
+    height=6.6cm,
+    ymin=500, ymax=8000000,
+    ylabel={USD per 1940 decade (log scale)},
+    symbolic x coords={{Naive frontier API}, {API + levers}, {Two-tier @10\%}, {Two-tier @5\%}, {7B VLM bulk}, {CRNN bulk}},
+    xtick={{Naive frontier API}, {API + levers}, {Two-tier @10\%}, {Two-tier @5\%}, {7B VLM bulk}, {CRNN bulk}},
+    x tick label style={font=\scriptsize, rotate=28, anchor=north east},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    point meta=rawy,
+    nodes near coords={\pgfmathprintnumber[fixed,precision=0,set thousands separator={,}]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\scriptsize, rotate=0, text=black},
+    enlarge x limits=0.12,
+    legend style={font=\scriptsize, at={(0.97,0.95)}, anchor=north east},
+]
+% measured (solid): phase0.md section 7.4
+\addplot+[bar shift=0pt, style={fill=blue!55,draw=blue!80!black}] coordinates {
+    ({Naive frontier API}, 2128113)
+    ({API + levers}, 97722)
+};
+% projected / provisional (hatched, lighter): architecture-v2.md sections 2, 5
+% + the section 5.3 footnote derivation for the 7B-VLM bulk estimate
+\addplot+[bar shift=0pt, style={fill=blue!15,draw=blue!60!black,postaction={pattern=north east lines, pattern color=blue!50}}] coordinates {
+    ({Two-tier @10\%}, 75500)
+    ({Two-tier @5\%}, 38500)
+    ({7B VLM bulk}, 15000)
+    ({CRNN bulk}, 1500)
+};
+\legend{measured, projected/provisional}
+\end{semilogyaxis}
+\end{tikzpicture}

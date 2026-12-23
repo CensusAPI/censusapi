@@ -1,0 +1,33 @@
+% Experiment 1 loss curves, inline PGFPlots (log-scale y).
+% Data source: refs/exp1-run-record/trainer_state.json (train loss sampled every
+% 4th logged point of 154; eval loss = all 6 checkpoints).
+% Companion source script: figures/src/loss_curves.py (same data).
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+    width=0.85\linewidth,
+    height=5.8cm,
+    xlabel={training step (1 epoch $=$ 3{,}094 steps)},
+    ylabel={loss (log scale)},
+    xmin=0, xmax=3150,
+    ymin=0.02, ymax=1.5,
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={font=\small, at={(0.97,0.95)}, anchor=north east},
+    x tick label style={font=\small},
+]
+\addplot+[mark=none, blue!70!black, thick] coordinates {
+(20,1.1169) (100,0.2398) (180,0.1519) (260,0.1428) (340,0.1161) (420,0.1206)
+(500,0.1030) (580,0.0967) (660,0.0950) (740,0.0784) (820,0.0779) (900,0.0754)
+(980,0.0746) (1060,0.0685) (1140,0.0603) (1220,0.0589) (1300,0.0679)
+(1380,0.0533) (1460,0.0525) (1540,0.0587) (1620,0.0622) (1700,0.0418)
+(1780,0.0340) (1860,0.0377) (1940,0.0475) (2020,0.0340) (2100,0.0418)
+(2180,0.0463) (2260,0.0342) (2340,0.0472) (2420,0.0343) (2500,0.0334)
+(2580,0.0419) (2660,0.0247) (2740,0.0295) (2820,0.0436) (2900,0.0267)
+(2980,0.0374) (3060,0.0283) (3080,0.0353)
+};
+\addplot+[mark=*, mark size=1.8pt, red!70!black, thick] coordinates {
+(500,0.0972) (1000,0.0648) (1500,0.0491) (2000,0.0393) (2500,0.0345) (3000,0.0321)
+};
+\legend{train loss, eval loss (2k held-out)}
+\end{semilogyaxis}
+\end{tikzpicture}

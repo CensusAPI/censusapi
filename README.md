@@ -61,7 +61,7 @@ template actually fits NARA microfilm T627, frame by frame;
 config sweep and the olmOCR-2 LoRA fine-tunes);
 [`docs/lessons-learned.md`](docs/lessons-learned.md) is the cross-cutting
 index of operational lessons and the guards that enforce them;
-[`papers/census-reader.10/`](papers/census-reader.10/) is the source of the
+[`papers/census-reader.11/`](papers/census-reader.11/) is the source of the
 current paper draft; and [`packages/`](packages/) is npm/PyPI name-reservation
 placeholders.
 

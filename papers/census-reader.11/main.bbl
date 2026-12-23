@@ -1,0 +1,274 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bai et~al.(2025{\natexlab{a}})Bai, Cai, Chen, Chen, Chen, Cheng, Deng,
+  Ding, Gao, Ge, Ge, Guo, Huang, Huang, Huang, Hui, Jiang, Li, Li, Li, Li, Lin,
+  Lin, Liu, Liu, Liu, Liu, Liu, Liu, Lu, Luo, Lv, Men, Meng, Ren, Ren, Song,
+  Sun, Tang, Tu, Wan, Wang, Wang, Wang, Wang, Xie, Xu, Xu, Xu, Yang, Yang,
+  Yang, Yang, Yu, Zhang, Zhang, Zhang, Zheng, Zhong, Zhou, Zhou, Zhou, Zhu, and
+  Zhu]{bai2025qwen3}
+Shuai Bai, Yuxuan Cai, Ruizhe Chen, Keqin Chen, Xionghui Chen, Zesen Cheng,
+  Lianghao Deng, Wei Ding, Chang Gao, Chunjiang Ge, Wenbin Ge, Zhifang Guo,
+  Qidong Huang, Jie Huang, Fei Huang, Binyuan Hui, Shutong Jiang, Zhaohai Li,
+  Mingsheng Li, Mei Li, Kaixin Li, Zicheng Lin, Junyang Lin, Xuejing Liu,
+  Jiawei Liu, Chenglong Liu, Yang Liu, Dayiheng Liu, Shixuan Liu, Dunjie Lu,
+  Ruilin Luo, Chenxu Lv, Rui Men, Lingchen Meng, Xuancheng Ren, Xingzhang Ren,
+  Sibo Song, Yuchong Sun, Jun Tang, Jianhong Tu, Jianqiang Wan, Peng Wang,
+  Pengfei Wang, Qiuyue Wang, Yuxuan Wang, Tianbao Xie, Yiheng Xu, Haiyang Xu,
+  Jin Xu, Zhibo Yang, Mingkun Yang, Jianxin Yang, An~Yang, Bowen Yu, Fei Zhang,
+  Hang Zhang, Xi~Zhang, Bo~Zheng, Humen Zhong, Jingren Zhou, Fan Zhou, Jing
+  Zhou, Yuanzhi Zhu, and Ke~Zhu.
+\newblock Qwen3-vl technical report, 2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2511.21631}.
+
+\bibitem[Bai et~al.(2025{\natexlab{b}})Bai, Chen, Liu, Wang, Ge, Song, Dang,
+  Wang, Wang, Tang, Zhong, Zhu, Yang, Li, Wan, Wang, Ding, Fu, Xu, Ye, Zhang,
+  Xie, Cheng, Zhang, Yang, Xu, and Lin]{bai2025qwen2}
+Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai
+  Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun
+  Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng
+  Xu, Jiabo Ye, Xi~Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang,
+  Haiyang Xu, and Junyang Lin.
+\newblock Qwen2.5-vl technical report, 2025{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2502.13923}.
+
+\bibitem[Boillet et~al.(2024)Boillet, Tarride, Schneider, Abadie, Kesztenbaum,
+  and Kermorvant]{boillet2024socface}
+M{\'e}lodie Boillet, Sol{\`e}ne Tarride, Yoann Schneider, Bastien Abadie,
+  Lionel Kesztenbaum, and Christopher Kermorvant.
+\newblock The socface project: Large-scale collection, processing, and analysis
+  of a century of french censuses.
+\newblock In \emph{Document Analysis and Recognition -- ICDAR 2024}, Lecture
+  Notes in Computer Science, pages 57--73, 2024.
+\newblock \doi{10.1007/978-3-031-70543-4_4}.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-70543-4_4}.
+
+\bibitem[Buckles et~al.(2025)Buckles, Haws, Price, and
+  Wilbert]{buckles2025breakthroughs}
+Kasey Buckles, Adrian Haws, Joseph Price, and Haley~E.B. Wilbert.
+\newblock Breakthroughs in historical record linking using genealogy data: The
+  census tree project.
+\newblock \emph{Explorations in Economic History}, 98:\penalty0 101717, 2025.
+\newblock \doi{10.1016/j.eeh.2025.101717}.
+\newblock URL \url{https://doi.org/10.1016/j.eeh.2025.101717}.
+
+\bibitem[Constum et~al.(2022)Constum, Kempf, Paquet, Tranouez, Chatelain,
+  Br{\'e}e, and Merveille]{constum2022recognition}
+Thomas Constum, Nicolas Kempf, Thierry Paquet, Pierrick Tranouez, Cl{\'e}ment
+  Chatelain, Sandra Br{\'e}e, and Fran{\c{c}}ois Merveille.
+\newblock Recognition and information extraction in historical handwritten
+  tables: Toward understanding early 20th century paris census.
+\newblock In \emph{Document Analysis Systems (DAS 2022)}, Lecture Notes in
+  Computer Science, pages 143--157, 2022.
+\newblock \doi{10.1007/978-3-031-06555-2_10}.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-06555-2_10}.
+
+\bibitem[Crosilla et~al.(2025)Crosilla, Klic, and
+  Colavizza]{crosilla2025benchmarking}
+Giorgia Crosilla, Lukas Klic, and Giovanni Colavizza.
+\newblock Benchmarking large language models for handwritten text recognition,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2503.15195}.
+
+\bibitem[Cui et~al.(2025)Cui, Sun, Liang, Gao, Zhang, Liu, Wang, Zhou, Liu,
+  Lin, Zhang, Zhang, Zheng, Zhang, Zhang, Liu, Yu, and Ma]{cui2025paddleocr}
+Cheng Cui, Ting Sun, Suyin Liang, Tingquan Gao, Zelun Zhang, Jiaxuan Liu,
+  Xueqing Wang, Changda Zhou, Hongen Liu, Manhui Lin, Yue Zhang, Yubo Zhang,
+  Handong Zheng, Jing Zhang, Jun Zhang, Yi~Liu, Dianhai Yu, and Yanjun Ma.
+\newblock Paddleocr-vl: Boosting multilingual document parsing via a 0.9b
+  ultra-compact vision-language model, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.14528}.
+
+\bibitem[de~Sousa~Neto et~al.(2020)de~Sousa~Neto, Bezerra, Toselli, and
+  Lima]{desousaneto2020htr}
+Arthur~Flor de~Sousa~Neto, Byron Leite~Dantas Bezerra, Alejandro~Hector
+  Toselli, and Estanislau~Baptista Lima.
+\newblock Htr-flor: A deep learning system for offline handwritten text
+  recognition.
+\newblock In \emph{2020 33rd SIBGRAPI Conference on Graphics, Patterns and
+  Images (SIBGRAPI)}, pages 54--61, 2020.
+\newblock \doi{10.1109/sibgrapi51738.2020.00016}.
+\newblock URL \url{https://doi.org/10.1109/sibgrapi51738.2020.00016}.
+
+\bibitem[Fogel et~al.(2020)Fogel, Averbuch-Elor, Cohen, Mazor, and
+  Litman]{fogel2020scrabblegan}
+Sharon Fogel, Hadar Averbuch-Elor, Sarel Cohen, Shai Mazor, and Roee Litman.
+\newblock Scrabblegan: Semi-supervised varying length handwritten text
+  generation, 2020.
+\newblock URL \url{https://arxiv.org/abs/2003.10557}.
+
+\bibitem[Graves et~al.(2006)Graves, Fern{\'a}ndez, Gomez, and
+  Schmidhuber]{graves2006connectionist}
+Alex Graves, Santiago Fern{\'a}ndez, Faustino Gomez, and J{\"u}rgen
+  Schmidhuber.
+\newblock Connectionist temporal classification: labelling unsegmented sequence
+  data with recurrent neural networks.
+\newblock In \emph{Proceedings of the 23rd International Conference on Machine
+  Learning (ICML '06)}, pages 369--376, 2006.
+\newblock \doi{10.1145/1143844.1143891}.
+\newblock URL \url{https://doi.org/10.1145/1143844.1143891}.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock Lora: Low-rank adaptation of large language models, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Humphries et~al.(2024)Humphries, Leddy, Downton, Legace, McConnell,
+  Murray, and Spence]{humphries2024unlocking}
+Mark Humphries, Lianne~C. Leddy, Quinn Downton, Meredith Legace, John
+  McConnell, Isabella Murray, and Elizabeth Spence.
+\newblock Unlocking the archives: Using large language models to transcribe
+  handwritten historical documents, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.03340}.
+
+\bibitem[{Hunyuan Vision Team}(2025)]{team2025hunyuanocr}
+{Hunyuan Vision Team}.
+\newblock Hunyuanocr technical report, 2025.
+\newblock URL \url{https://arxiv.org/abs/2511.19575}.
+
+\bibitem[Joshi et~al.(2023)Joshi, Sorenson, Wolfert, Clement, Price, and
+  Buckles]{joshi2023census}
+Chetan Joshi, Lawry Sorenson, Ammon Wolfert, Mark Clement, Joseph Price, and
+  Kasey Buckles.
+\newblock Census-hwr: a large training dataset for offline handwriting
+  recognition, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.16275}.
+
+\bibitem[Kiessling(2026)]{kiessling2026version}
+Benjamin Kiessling.
+\newblock Version 5 of the kraken atr engine for the humanities.
+\newblock In \emph{Document Analysis and Recognition -- ICDAR 2025}, Lecture
+  Notes in Computer Science, pages 443--458, 2026.
+\newblock \doi{10.1007/978-3-032-04624-6_26}.
+\newblock URL \url{https://doi.org/10.1007/978-3-032-04624-6_26}.
+
+\bibitem[Li et~al.(2021)Li, Lv, Chen, Cui, Lu, Florencio, Zhang, Li, and
+  Wei]{li2021trocr}
+Minghao Li, Tengchao Lv, Jingye Chen, Lei Cui, Yijuan Lu, Dinei Florencio, Cha
+  Zhang, Zhoujun Li, and Furu Wei.
+\newblock Trocr: Transformer-based optical character recognition with
+  pre-trained models, 2021.
+\newblock URL \url{https://arxiv.org/abs/2109.10282}.
+
+\bibitem[Marti and Bunke(2002)]{marti2002iam}
+U.-V. Marti and H.~Bunke.
+\newblock The iam-database: an english sentence database for offline
+  handwriting recognition.
+\newblock \emph{International Journal on Document Analysis and Recognition},
+  5\penalty0 (1):\penalty0 39--46, 2002.
+\newblock \doi{10.1007/s100320200071}.
+\newblock URL \url{https://doi.org/10.1007/s100320200071}.
+
+\bibitem[Pedersen et~al.(2021)Pedersen, Holsb{\o}, Andersen, Shvetsov, Ravn,
+  Sommerseth, and Bongo]{pedersen2021lessons}
+Bj{\o}rn-Richard Pedersen, Einar Holsb{\o}, Trygve Andersen, Nikita Shvetsov,
+  Johan Ravn, Hilde~Leikny Sommerseth, and Lars~Ailo Bongo.
+\newblock Lessons learned developing and using a machine learning model to
+  automatically transcribe 2.3 million handwritten occupation codes, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.03996}.
+
+\bibitem[Pedersen et~al.(2023)Pedersen, Johansen, Holsb{\o}, Sommerseth, and
+  Bongo]{pedersen2023more}
+Bj{\o}rn-Richard Pedersen, Rigmor~Katrine Johansen, Einar Holsb{\o}, Hilde
+  Sommerseth, and Lars~Ailo Bongo.
+\newblock More efficient manual review of automatically transcribed tabular
+  data, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.16126}.
+
+\bibitem[Petitpierre et~al.(2023)Petitpierre, Kramer, and
+  Rappo]{petitpierre2023end}
+R{\'e}mi Petitpierre, Marion Kramer, and Lucas Rappo.
+\newblock An end-to-end pipeline for historical censuses processing.
+\newblock \emph{International Journal on Document Analysis and Recognition
+  (IJDAR)}, 26\penalty0 (4):\penalty0 419--432, 2023.
+\newblock \doi{10.1007/s10032-023-00428-9}.
+\newblock URL \url{https://doi.org/10.1007/s10032-023-00428-9}.
+
+\bibitem[Poznanski et~al.(2025)Poznanski, Rangapur, Borchardt, Dunkelberger,
+  Huff, Lin, Wilhelm, Lo, and Soldaini]{poznanski2025olmocr}
+Jake Poznanski, Aman Rangapur, Jon Borchardt, Jason Dunkelberger, Regan Huff,
+  Daniel Lin, Christopher Wilhelm, Kyle Lo, and Luca Soldaini.
+\newblock olmocr: Unlocking trillions of tokens in pdfs with vision language
+  models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.18443}.
+
+\bibitem[Price et~al.(2021)Price, Buckles, Van~Leeuwen, and
+  Riley]{price2021combining}
+Joseph Price, Kasey Buckles, Jacob Van~Leeuwen, and Isaac Riley.
+\newblock Combining family history and machine learning to link historical
+  records: The census tree data set.
+\newblock \emph{Explorations in Economic History}, 80:\penalty0 101391, 2021.
+\newblock \doi{10.1016/j.eeh.2021.101391}.
+\newblock URL \url{https://doi.org/10.1016/j.eeh.2021.101391}.
+
+\bibitem[Sanchez et~al.(2016)Sanchez, Romero, Toselli, and
+  Vidal]{sanchez2016icfhr2016}
+Joan~Andreu Sanchez, Veronica Romero, Alejandro~H. Toselli, and Enrique Vidal.
+\newblock Icfhr2016 competition on handwritten text recognition on the read
+  dataset.
+\newblock In \emph{2016 15th International Conference on Frontiers in
+  Handwriting Recognition (ICFHR)}, pages 630--635, 2016.
+\newblock \doi{10.1109/icfhr.2016.0120}.
+\newblock URL \url{https://doi.org/10.1109/icfhr.2016.0120}.
+
+\bibitem[Shi et~al.(2015)Shi, Bai, and Yao]{shi2015end}
+Baoguang Shi, Xiang Bai, and Cong Yao.
+\newblock An end-to-end trainable neural network for image-based sequence
+  recognition and its application to scene text recognition, 2015.
+\newblock URL \url{https://arxiv.org/abs/1507.05717}.
+
+\bibitem[Smith(2007)]{smith2007overview}
+R.~Smith.
+\newblock An overview of the tesseract ocr engine.
+\newblock In \emph{Ninth International Conference on Document Analysis and
+  Recognition (ICDAR 2007)}, pages 629--633, 2007.
+\newblock \doi{10.1109/icdar.2007.4376991}.
+\newblock URL \url{https://doi.org/10.1109/icdar.2007.4376991}.
+
+\bibitem[Tarride et~al.(2023)Tarride, Boillet, and Kermorvant]{tarride2023key}
+Sol{\`e}ne Tarride, M{\'e}lodie Boillet, and Christopher Kermorvant.
+\newblock Key-value information extraction from full handwritten pages, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.13530}.
+
+\bibitem[Wei et~al.(2024)Wei, Liu, Chen, Wang, Kong, Xu, Ge, Zhao, Sun, Peng,
+  Han, and Zhang]{wei2024general}
+Haoran Wei, Chenglong Liu, Jinyue Chen, Jia Wang, Lingyu Kong, Yanming Xu,
+  Zheng Ge, Liang Zhao, Jianjian Sun, Yuang Peng, Chunrui Han, and Xiangyu
+  Zhang.
+\newblock General ocr theory: Towards ocr-2.0 via a unified end-to-end model,
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2409.01704}.
+
+\bibitem[Wei et~al.(2025)Wei, Sun, and Li]{wei2025deepseek}
+Haoran Wei, Yaofeng Sun, and Yukun Li.
+\newblock Deepseek-ocr: Contexts optical compression, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.18234}.
+
+\bibitem[Wigington et~al.(2017)Wigington, Stewart, Davis, Barrett, Price, and
+  Cohen]{wigington2017data}
+Curtis Wigington, Seth Stewart, Brian Davis, Bill Barrett, Brian Price, and
+  Scott Cohen.
+\newblock Data augmentation for recognition of handwritten words and lines
+  using a cnn-lstm network.
+\newblock In \emph{2017 14th IAPR International Conference on Document Analysis
+  and Recognition (ICDAR)}, pages 639--645, 2017.
+\newblock \doi{10.1109/icdar.2017.110}.
+\newblock URL \url{https://doi.org/10.1109/icdar.2017.110}.
+
+\bibitem[Wigington et~al.(2018)Wigington, Tensmeyer, Davis, Barrett, Price, and
+  Cohen]{wigington2018start}
+Curtis Wigington, Chris Tensmeyer, Brian Davis, William Barrett, Brian Price,
+  and Scott Cohen.
+\newblock Start, follow, read: End-to-end full-page handwriting recognition.
+\newblock In \emph{Computer Vision -- ECCV 2018}, Lecture Notes in Computer
+  Science, pages 372--388, 2018.
+\newblock \doi{10.1007/978-3-030-01231-1_23}.
+\newblock URL \url{https://doi.org/10.1007/978-3-030-01231-1_23}.
+
+\end{thebibliography}
