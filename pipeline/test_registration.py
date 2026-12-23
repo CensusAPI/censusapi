@@ -201,6 +201,61 @@ class SyntheticPageTests(unittest.TestCase):
         self.assertIn("vertical rules", message)
         self.assertIn("overlay_template.py", message)
 
+    def test_dark_blank_and_noisy_non_schedules_are_rejected(self) -> None:
+        """A uniform dark page (<150) or random grain must refuse even with --side."""
+        import numpy as np
+        from PIL import Image
+
+        rng = np.random.default_rng(0)
+        cases = (
+            ("dark.jpg", Image.new("L", (1800, 1400), 120)),
+            (
+                "grain.jpg",
+                Image.fromarray(
+                    rng.integers(0, 255, size=(1400, 1800), dtype=np.uint8), "L"
+                ),
+            ),
+        )
+        for label, image in cases:
+            with self.subTest(label=label):
+                with self.assertRaises(registration_mod.RegistrationError):
+                    registration_mod.register_page(
+                        image,
+                        self.layout,
+                        label=label,
+                        expected_side="A",
+                        engine=ocr_mod.NullEngine(),
+                    )
+
+    def test_faint_printed_hairlines_register_across_bright_and_dark_exposures(self) -> None:
+        """Faint 2-px horizontal hairlines (~20-26 levels below paper, well above
+        INK_LEVEL=150 on normal/bright scans) must register on blank sheets
+        without relying on handwriting ink (#6)."""
+        from PIL import Image, ImageDraw
+
+        width, height = 3600, 2700
+        for paper, col_drop, hairline_drop in ((232, 75, 26), (202, 65, 22), (125, 45, 15)):
+            with self.subTest(paper=paper):
+                image = Image.new("L", (width, height), paper)
+                draw = ImageDraw.Draw(image)
+                for xfrac in layout_mod.main_rule_fractions(self.layout):
+                    x = round(xfrac * width)
+                    draw.line((x, round(0.11 * height), x, round(0.91 * height)),
+                              fill=paper - col_drop, width=3)
+                for idx, yfrac in enumerate(layout_mod.row_rule_fractions(self.layout, "B")):
+                    y = round(yfrac * height)
+                    drop = col_drop if idx % 3 == 0 else hairline_drop
+                    draw.line((round(0.05 * width), y, round(0.95 * width), y),
+                              fill=paper - drop, width=2)
+                fit = registration_mod.register_page(
+                    image, self.layout, label=f"paper-{paper}",
+                    expected_side="B", engine=ocr_mod.NullEngine(),
+                )
+                self.assertGreaterEqual(fit.x_rule_hit, 0.90)
+                self.assertGreaterEqual(fit.y_rule_hit, 0.90)
+                self.assertAlmostEqual(1.0, fit.x_scale, delta=0.01)
+                self.assertAlmostEqual(1.0, fit.y_scale, delta=0.01)
+
     def test_ink_profiles_shape(self) -> None:
         from PIL import Image
 
@@ -324,6 +379,30 @@ class RealFrameTests(unittest.TestCase):
                     self.assertGreaterEqual(len(side), registration_mod.MIN_LINE_INLIERS)
                     self.assertEqual(
                         0, registration_mod.whole_row_error(fit, self.layout, side))
+
+    def test_faint_trailing_pages_clear_row_rule_gate_with_margin(self) -> None:
+        """Frames 01087-01089 are sparsely filled or blank; faint hairlines must
+        still be detected with wide headroom and two-margin phase agreement (#6)."""
+        from PIL import Image
+
+        for frame in ("01087", "01088", "01089"):
+            path = os.path.join(IMAGE_DIR, f"m-t0627-00837-{frame}.jpg")
+            if not os.path.exists(path):
+                self.skipTest(IMAGE_REASON)
+            with Image.open(path) as image:
+                image.load()
+                fit = registration_mod.register_page(image, self.layout, label=frame)
+                reads = registration_mod.read_line_numbers(
+                    image, self.layout, x_scale=fit.x_scale, x_shift=fit.x_shift
+                )
+            with self.subTest(frame=frame):
+                self.assertGreaterEqual(fit.y_rule_hit, 0.90)
+                for margin in ("left", "right"):
+                    side = [r for r in reads if r.margin == margin]
+                    self.assertGreaterEqual(len(side), registration_mod.MIN_LINE_INLIERS)
+                    self.assertEqual(
+                        0, registration_mod.whole_row_error(fit, self.layout, side)
+                    )
 
     def test_registration_moves_the_grid(self) -> None:
         """Registration must actually differ from applying raw template fractions.

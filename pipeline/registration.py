@@ -68,10 +68,27 @@ class RegistrationError(RuntimeError):
 
 # --- tuning ---------------------------------------------------------------- #
 
-#: 8-bit level below which a pixel counts as printed ink. Matches
-#: ``overlay_template._INK``; a percentile-adaptive threshold was measured to be
-#: *worse* on these frames (it discards the lighter printed rules).
+#: Legacy fixed 8-bit ink cutoff (retained for reference; ``ink_profiles`` now
+#: adapts to each page's 85th-percentile paper background and local thin-ridge
+#: contrast -- see ``docs/experiments/2026-12-23-faint-rule-registration/``).
+#: An earlier whole-image ink-quantile threshold failed because page occupancy
+#: varies from 0/40 to 40/40 handwritten lines; the 85th percentile sits in
+#: paper across that whole occupancy range (201-205 across ED 53-51).
 INK_LEVEL = 150
+INK_PAPER_PERCENTILE = 85
+INK_X_RELATIVE_LEVEL = 0.74
+INK_X_MIN_CONTRAST = 20.0
+INK_Y_REL_RIDGE_DROP = 0.045
+INK_Y_MIN_RIDGE_DROP = 5.0
+#: Working-resolution (~1800px wide) smoothing half-span along a rule's own
+#: axis before measuring perpendicular contrast (~24 full-res px on 7200px T627
+#: scans), suppressing film grain and crossing pen strokes.
+RULE_ALONG_SPAN_WORK_PX = 6
+#: Full-resolution margin inset inside the printed vertical border rules around
+#: each pre-printed line-number strip so border ink does not blind digit OCR.
+LINE_STRIP_INSET_PX = 4
+#: Reject axes where >78% of the profile is "inked" (uniform noise / halftones).
+MAX_PROFILE_MEDIAN = 0.78
 
 #: Target width of the downsampled working image. Registration runs on a ~1800px
 #: reduction of the 7100px scan: 40x less pixel work, and the reduction itself
@@ -98,7 +115,8 @@ LINE_INLIER_TOL = 0.35
 #: Version of the fraction -> pixel geometry. It is part of the cell-cache key:
 #: bump it whenever crops move, or reads of the old crops will be reused.
 #: 2 = page tilt is fitted (1 assumed every printed row was exactly horizontal).
-GEOMETRY_VERSION = 2
+#: 3 = paper/thin-ridge ink profiles and peak-centred comb fit (#6).
+GEOMETRY_VERSION = 3
 
 #: Vertical strips used to measure page tilt.
 TILT_STRIPS = 40
@@ -228,18 +246,43 @@ class _Profiles:
 
 
 def _dilate(mask, axis: int, k: int):
-    """Widen the ink mask along one axis.
+    """Widen an ink mask along one axis with a gentle tent taper.
 
     Every microfilm frame carries ~0.3 degrees of skew, which smears a straight
-    printed rule across several pixels of the opposite axis. Without this a
-    drifting rule averages out to a low, unfittable coverage.
+    printed rule across several pixels of the opposite axis. Without widening, a
+    drifting rule averages out to a low, unfittable coverage; a flat binary OR,
+    however, turns a clean rule into a wide 1.0 plateau on which ``_comb_fit``
+    cannot tell the ridge centre from its shoulders. Tapering from 1.0 at offset
+    0 down to 0.85 at ``+-k`` keeps tilted rules well above the 0.5 hit floor
+    while preserving a strict peak at the true rule centre.
     """
     np = _np()
-    out = mask.copy()
+    out = mask.astype(np.float32)
+    if k <= 0:
+        return out
     for shift in range(1, k + 1):
-        out |= np.roll(mask, shift, axis=axis)
-        out |= np.roll(mask, -shift, axis=axis)
+        weight = 1.0 - 0.15 * (shift / k)
+        out = np.maximum(out, weight * np.roll(mask, shift, axis=axis))
+        out = np.maximum(out, weight * np.roll(mask, -shift, axis=axis))
     return out
+
+
+def _box_mean_1d(arr, axis: int, radius: int):
+    """Exact 1-D moving average of window ``2 * radius + 1`` along ``axis``."""
+    np = _np()
+    if radius <= 0:
+        return arr
+    window = 2 * radius + 1
+    pad = [(0, 0), (0, 0)]
+    pad[axis] = (radius, radius)
+    padded = np.pad(arr, pad, mode="edge")
+    cs = np.cumsum(padded, axis=axis, dtype=np.float64)
+    zero_shape = list(padded.shape)
+    zero_shape[axis] = 1
+    cs = np.concatenate([np.zeros(zero_shape, dtype=np.float64), cs], axis=axis)
+    if axis == 0:
+        return ((cs[window:, :] - cs[:-window, :]) / window).astype(np.float32)
+    return ((cs[:, window:] - cs[:, :-window]) / window).astype(np.float32)
 
 
 def fit_tilt(
@@ -298,18 +341,54 @@ def fit_tilt(
 
 
 def ink_profiles(image) -> _Profiles:
-    """Per-axis ink coverage of one page, on a downsampled working copy."""
+    """Per-axis printed-rule coverage of one page, on a downsampled working copy.
+
+    Two properties matter on sparsely filled or uneven-exposure pages (#6):
+
+    1. **Paper-relative vertical rules.** Column dividers are dark enough to
+       survive 4x downsampling, so ``x`` thresholds against the page's own
+       85th-percentile interior paper level (plus a minimum contrast gap so a
+       uniform dark frame reads as 0% ink rather than 100%) after smoothing
+       vertically along the rules to cancel film grain.
+    2. **Thin-ridge horizontal rules.** Two of every three printed row lines on
+       the 1940 form are 1.5-px hairlines whose 4x-downsampled grey sits above a
+       fixed ``150`` cutoff; on full pages handwriting in ``x = 16%-54%`` masked
+       those misses, while on blank trailing pages 48% of rules vanished. So ``y``
+       smooths horizontally along the rule and requires the row to sit darker
+       than *both* its upper and lower flanks (``np.minimum``, the same thin-line
+       criterion :func:`fit_tilt` uses).
+    """
     np = _np()
     grey = image.convert("L")
     down = max(1, int(round(grey.size[0] / WORK_WIDTH)))
     small = grey.reduce(down) if down > 1 else grey
-    array = np.asarray(small, dtype=np.uint8)
-    ink = array < INK_LEVEL
-    h, w = ink.shape
-    x_k = max(1, int(round(8 / down)))
-    y_k = max(1, int(round(16 / down)))
-    x_prof = _dilate(ink, 1, x_k)[int(h * 0.30) : int(h * 0.70), :].mean(axis=0)
-    y_prof = _dilate(ink, 0, y_k)[:, int(w * 0.16) : int(w * 0.54)].mean(axis=1)
+    arr = np.asarray(small, dtype=np.float32)
+    h, w = arr.shape
+
+    interior = arr[int(h * 0.18) : int(h * 0.78), int(w * 0.10) : int(w * 0.90)]
+    paper = float(np.percentile(interior, INK_PAPER_PERCENTILE)) if interior.size else 200.0
+    ws = w / float(WORK_WIDTH)
+    span = max(1, int(round(RULE_ALONG_SPAN_WORK_PX * ws)))
+
+    v_line = _box_mean_1d(arr, axis=0, radius=span)
+    x_thresh = min(paper * INK_X_RELATIVE_LEVEL, paper - INK_X_MIN_CONTRAST)
+    ink_x = v_line < x_thresh
+
+    h_line = _box_mean_1d(arr, axis=1, radius=span)
+    ry = max(1, int(round(2 * ws)))
+    ry_outer = max(ry + 1, int(round(4 * ws)))
+    flank_y = np.maximum(
+        np.minimum(np.roll(h_line, ry, axis=0), np.roll(h_line, -ry, axis=0)),
+        np.minimum(np.roll(h_line, ry_outer, axis=0), np.roll(h_line, -ry_outer, axis=0)),
+    )
+    ink_y = (flank_y - h_line) >= np.maximum(
+        INK_Y_MIN_RIDGE_DROP, flank_y * INK_Y_REL_RIDGE_DROP
+    )
+
+    x_k = max(1, int(round(2 * ws)))
+    y_k = max(1, int(round(4 * ws)))
+    x_prof = _dilate(ink_x, 1, x_k)[int(h * 0.30) : int(h * 0.70), :].mean(axis=0)
+    y_prof = _dilate(ink_y, 0, y_k)[:, int(w * 0.16) : int(w * 0.54)].mean(axis=1)
     return _Profiles(x=x_prof, y=y_prof, small_w=w, small_h=h, down=down)
 
 
@@ -333,11 +412,14 @@ def _comb_fit(
 ) -> Optional[Tuple[float, float, float, float]]:
     """Best ``(score, scale, shift, hit)`` of a comb of rules against a profile.
 
-    ``score`` is the mean ink coverage under the teeth; ``hit`` is the fraction
-    of teeth that landed on a well-inked pixel, which is the number worth
-    reporting because it degrades gracefully when one rule is lost to damage.
+    ``score`` blends the ``+-tol`` windowed coverage with the unwindowed value at
+    each tooth so a clean rule peak never ties across a ``2*tol + 1`` flat top;
+    ``hit`` is the fraction of teeth that landed on a well-inked pixel. Profiles
+    saturated across most of the axis (random noise, halftones) return ``None``.
     """
     np = _np()
+    if len(profile) == 0 or float(np.median(profile)) > MAX_PROFILE_MEDIAN:
+        return None
     win = _windowed_max(profile, tol)
     base = np.asarray(rule_fracs, dtype=float) * n
     best: Optional[Tuple[float, float, float, float]] = None
@@ -348,7 +430,7 @@ def _comb_fit(
             if pos.min() < 0 or pos.max() >= n:
                 continue
             values = win[pos]
-            score = float(values.mean())
+            score = float(0.75 * values.mean() + 0.25 * profile[pos].mean())
             if best is None or score > best[0]:
                 best = (score, float(scale), float(shift), float((values > 0.5).mean()))
     return best
@@ -410,10 +492,11 @@ def read_line_numbers(
     reads: List[LineNumberRead] = []
     y0 = int(height * 0.16)
     y1 = int(height * 0.82)
+    inset = max(0, int(round(LINE_STRIP_INSET_PX * width / 7160.0)))
     for column in layout_mod.line_number_columns(layout):
         margin = "left" if column["x0"] < 0.5 else "right"
-        cx0 = int(round(column["x0"] * width * x_scale + x_shift)) - 12
-        cx1 = int(round(column["x1"] * width * x_scale + x_shift)) + 12
+        cx0 = int(round(column["x0"] * width * x_scale + x_shift)) + inset
+        cx1 = int(round(column["x1"] * width * x_scale + x_shift)) - inset
         cx0, cx1 = max(0, cx0), min(width, cx1)
         if cx1 - cx0 < 8:
             continue
@@ -537,9 +620,11 @@ def register_page(
     profiles = ink_profiles(image)
     warnings: List[str] = []
 
+    ws = profiles.small_w / float(WORK_WIDTH)
+
     # --- x axis: rule comb over every vertical rule of the main grid --------
     x_rules = layout_mod.main_rule_fractions(layout)
-    tol_x = max(1, int(round(6 / profiles.down)))
+    tol_x = max(1, int(round(2 * ws)))
     scales, shifts = _search_grids(profiles.small_w)
     coarse = _comb_fit(profiles.x, x_rules, profiles.small_w, tol=tol_x, scales=scales, shifts=shifts)
     if coarse is None:
@@ -606,7 +691,7 @@ def register_page(
 
     # --- y axis: rule comb, constrained to the semantic phase --------------
     y_rules = layout_mod.row_rule_fractions(layout, side)
-    tol_y = max(1, int(round(8 / profiles.down)))
+    tol_y = max(1, int(round(2 * ws)))
     pitch_small = layout_mod.row_pitch(layout, side) * profiles.small_h
     seed_scale_small = y_seed_scale * height / (profiles.small_h * profiles.down)
     seed_shift_small = y_seed_shift / profiles.down
