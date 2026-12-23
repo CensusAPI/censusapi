@@ -153,6 +153,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if entry["kind"] != "schedule":
             continue
         frame = entry["filename"].rsplit("-", 1)[1].split(".")[0]
+        if not any(p["frame"] == frame for p in people):
+            continue
         lines = sorted({n for f, n, c in boxes if f == frame and c == FIRST})
         strip, middle, row = strip_for(Image.open(a.images / entry["filename"]), boxes, frame, lines)
         strip.save(a.out / f"{frame}.webp", quality=55, method=6)
