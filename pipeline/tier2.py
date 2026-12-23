@@ -68,6 +68,9 @@ def prompt_version_for(reply_format: str) -> str:
         return PROMPT_VERSION_JSON
     raise ValueError(f"unknown Tier-2 reply format {reply_format!r}; expected one of {REPLY_FORMATS}")
 
+#: Recorded for names read from a shared image of several rows (:mod:`pipeline.namerows`).
+PROMPT_VERSION_NAME_ROWS = "1940-name-rows/v1"
+
 API_KEY_ENV = "ANTHROPIC_API_KEY"
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
@@ -96,6 +99,8 @@ class Tier2Request:
     crop: object  # PIL.Image.Image
     tier1: CellRead
     page_label: str
+    #: Set when the whole batch is read from one image of several rows.
+    rows_image: Optional[object] = None
 
     def context(self) -> str:
         return (
@@ -172,6 +177,23 @@ def build_prompt(requests: Sequence[Tier2Request], reply_format: str = REPLY_FOR
     return "\n".join(lines)
 
 
+def build_name_rows_prompt(
+    requests: Sequence[Tier2Request], reply_format: str = REPLY_FORMAT_JSON
+) -> str:
+    lines = [
+        "The image shows consecutive rows of the name column, then relationship to head of "
+        "household and sex. The printed number at the left of each row is its line number. "
+        "A head of household is written surname first; family members below usually have "
+        "only given names. Transcribe only the names, one per line number.",
+        "",
+        _instructions_for(reply_format),
+        "",
+        "Cells, in order:",
+    ]
+    lines += [f"- id {r.cell.cell_id}: the name on line {r.cell.line}" for r in requests]
+    return "\n".join(lines)
+
+
 def build_reply(
     cells: Sequence[Tuple[str, str, float]], reply_format: str = REPLY_FORMAT_JSON
 ) -> str:
@@ -200,6 +222,17 @@ def _png_bytes(image) -> bytes:
     buffer = io.BytesIO()
     image.convert("L").save(buffer, format="PNG")
     return buffer.getvalue()
+
+
+def _image_block(image) -> dict:
+    return {
+        "type": "image",
+        "source": {
+            "type": "base64",
+            "media_type": "image/png",
+            "data": base64.b64encode(_png_bytes(image)).decode("ascii"),
+        },
+    }
 
 
 def _parse_reply(
@@ -451,6 +484,11 @@ class AnthropicVisionBackend(Tier2Backend):
 
     def _content(self, requests: Sequence[Tier2Request]) -> List[dict]:
         """Message content: each crop preceded by its label, then the prompt."""
+        if requests and requests[0].rows_image is not None:
+            return [
+                _image_block(requests[0].rows_image),
+                {"type": "text", "text": build_name_rows_prompt(requests, self.reply_format)},
+            ]
         content: List[dict] = []
         for request in requests:
             # Anchor attribution: a text label BEFORE each image ties the cell id
@@ -464,16 +502,7 @@ class AnthropicVisionBackend(Tier2Backend):
                     "text": f'Next image = cell id "{request.cell.cell_id}" ({request.context()}):',
                 }
             )
-            content.append(
-                {
-                    "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": "image/png",
-                        "data": base64.b64encode(_png_bytes(request.crop)).decode("ascii"),
-                    },
-                }
-            )
+            content.append(_image_block(request.crop))
         content.append({"type": "text", "text": build_prompt(requests, reply_format=self.reply_format)})
         return content
 
@@ -489,6 +518,8 @@ class AnthropicVisionBackend(Tier2Backend):
         share = usd / len(requests) if requests else 0.0
         tokens_in = input_tokens // max(1, len(requests))
         tokens_out = output_tokens // max(1, len(requests))
+        rows = bool(requests) and requests[0].rows_image is not None
+        prompt_version = PROMPT_VERSION_NAME_ROWS if rows else self.prompt_version
         results: List[Tier2Result] = []
         for request in requests:
             entry = parsed.get(request.cell.cell_id)
@@ -500,7 +531,7 @@ class AnthropicVisionBackend(Tier2Backend):
                         confidence=request.tier1.confidence,
                         alternates=request.tier1.alternates,
                         model_id=self.model_id,
-                        prompt_version=self.prompt_version,
+                        prompt_version=prompt_version,
                         input_tokens=tokens_in,
                         output_tokens=tokens_out,
                         usd=share,
@@ -518,7 +549,7 @@ class AnthropicVisionBackend(Tier2Backend):
                     confidence=max(0.0, min(1.0, float(entry.get("confidence") or 0.0))),
                     alternates=tuple(str(a) for a in alternates if a),
                     model_id=self.model_id,
-                    prompt_version=self.prompt_version,
+                    prompt_version=prompt_version,
                     input_tokens=tokens_in,
                     output_tokens=tokens_out,
                     usd=share,
