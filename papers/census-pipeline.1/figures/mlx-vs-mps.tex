@@ -1,0 +1,45 @@
+% Apple M3 Ultra (96 GB) batch-scaling throughput comparison: PyTorch MPS vs mlx-vlm.
+% Data sources:
+%   eval/local/bench-x3-last.json (uncontended PyTorch MPS + X3, n=128 per batch)
+%   eval/local/mlx/bench-torch-x3-pass{A,B}.json (contended back-to-back PyTorch MPS + X3, best-of-2)
+%   eval/local/mlx/bench-mlx-x3-pass{A,B}.json (contended back-to-back mlx-vlm + converted X3, best-of-2)
+%   eval/local/mlx/bench-mlx-4bit-pass{A,B}.json (contended back-to-back mlx-vlm 4-bit base, best-of-2)
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=6.2cm,
+    xmin=0, xmax=6.4,
+    ymin=0, ymax=8.4,
+    xtick={1,2,3,4,5,6},
+    xticklabels={1, 8, 16, 32, 64, 128},
+    xlabel={Batch size (bordered cell crops per call)},
+    ylabel={Throughput (crops / second)},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1},
+]
+% Uncontended PyTorch MPS + X3 (eval/local/bench-x3-last.json, n=128 rows; 7.28 at n=512 noted in caption)
+\addplot+[mark=*, thick, color=blue!80!black, mark options={fill=blue!80!black}] coordinates {
+    (1, 3.36) (2, 4.62) (3, 6.04) (4, 6.67) (5, 7.18)
+};
+% Back-to-back PyTorch MPS + X3 (best-of-2, same contended window as MLX)
+\addplot+[mark=square*, thick, color=blue!55, mark options={fill=blue!55}] coordinates {
+    (1, 0.86) (2, 3.30) (3, 4.36) (4, 4.79) (5, 5.30) (6, 5.71)
+};
+% Back-to-back mlx-vlm bf16 + converted X3 (best-of-2)
+\addplot+[mark=triangle*, thick, dashed, color=red!75!black, mark options={fill=red!75!black}] coordinates {
+    (1, 2.36) (2, 2.88) (3, 3.29) (4, 3.58) (5, 4.21)
+};
+% Back-to-back mlx-vlm 4-bit base, no adapter (best-of-2, batches 1 and 64)
+\addplot+[mark=diamond*, thick, dotted, color=orange!80!black, mark options={fill=orange!80!black}] coordinates {
+    (1, 4.21) (5, 4.84)
+};
+\legend{
+    {PyTorch MPS + X3, idle machine (\texttt{bench-x3-last})},
+    {PyTorch MPS + X3, back-to-back session ($6.6\times$)},
+    {\texttt{mlx-vlm} bf16 + converted X3, back-to-back ($1.8\times$)},
+    {\texttt{mlx-vlm} 4-bit base (no adapter), back-to-back}
+}
+\end{axis}
+\end{tikzpicture}

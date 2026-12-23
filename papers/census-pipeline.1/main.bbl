@@ -1,0 +1,166 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bai et~al.(2025)Bai, Chen, Liu, Wang, Ge, Song, Dang, Wang, Wang,
+  Tang, Zhong, Zhu, Yang, Li, Wan, Wang, Ding, Fu, Xu, Ye, Zhang, Xie, Cheng,
+  Zhang, Yang, Xu, and Lin]{bai2025qwen2}
+Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai
+  Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun
+  Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng
+  Xu, Jiabo Ye, Xi~Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang,
+  Haiyang Xu, and Junyang Lin.
+\newblock {Qwen2.5-VL} technical report, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.13923}.
+
+\bibitem[Boillet et~al.(2024)Boillet, Tarride, Schneider, Abadie, Kesztenbaum,
+  and Kermorvant]{boillet2024socface}
+M{\'e}lodie Boillet, Sol{\`e}ne Tarride, Yoann Schneider, Bastien Abadie,
+  Lionel Kesztenbaum, and Christopher Kermorvant.
+\newblock The {Socface} project: Large-scale collection, processing, and
+  analysis of a century of {French} censuses.
+\newblock In \emph{Document Analysis and Recognition -- ICDAR 2024}, Lecture
+  Notes in Computer Science, pages 57--73, 2024.
+\newblock \doi{10.1007/978-3-031-70543-4_4}.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-70543-4_4}.
+
+\bibitem[Constum et~al.(2022)Constum, Kempf, Paquet, Tranouez, Chatelain,
+  Br{\'e}e, and Merveille]{constum2022recognition}
+Thomas Constum, Nicolas Kempf, Thierry Paquet, Pierrick Tranouez, Cl{\'e}ment
+  Chatelain, Sandra Br{\'e}e, and Fran{\c{c}}ois Merveille.
+\newblock Recognition and information extraction in historical handwritten
+  tables: Toward understanding early 20th century paris census.
+\newblock In \emph{Document Analysis Systems (DAS 2022)}, Lecture Notes in
+  Computer Science, pages 143--157, 2022.
+\newblock \doi{10.1007/978-3-031-06555-2_10}.
+\newblock URL \url{https://doi.org/10.1007/978-3-031-06555-2_10}.
+
+\bibitem[Crosilla et~al.(2025)Crosilla, Klic, and
+  Colavizza]{crosilla2025benchmarking}
+Giorgia Crosilla, Lukas Klic, and Giovanni Colavizza.
+\newblock Benchmarking large language models for handwritten text recognition,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2503.15195}.
+
+\bibitem[de~Sousa~Neto et~al.(2020)de~Sousa~Neto, Bezerra, Toselli, and
+  Lima]{desousaneto2020htr}
+Arthur~Flor de~Sousa~Neto, Byron Leite~Dantas Bezerra, Alejandro~Hector
+  Toselli, and Estanislau~Baptista Lima.
+\newblock {HTR-Flor}: A deep learning system for offline handwritten text
+  recognition.
+\newblock In \emph{2020 33rd SIBGRAPI Conference on Graphics, Patterns and
+  Images (SIBGRAPI)}, pages 54--61, 2020.
+\newblock \doi{10.1109/sibgrapi51738.2020.00016}.
+\newblock URL \url{https://doi.org/10.1109/sibgrapi51738.2020.00016}.
+
+\bibitem[Fischler and Bolles(1981)]{fischler1981random}
+Martin~A. Fischler and Robert~C. Bolles.
+\newblock Random sample consensus: A paradigm for model fitting with
+  applications to image analysis and automated cartography.
+\newblock \emph{Communications of the ACM}, 24\penalty0 (6):\penalty0 381--395,
+  1981.
+\newblock \doi{10.1145/358669.358692}.
+\newblock URL \url{https://doi.org/10.1145/358669.358692}.
+
+\bibitem[Hannun et~al.(2023)Hannun, Digani, Katharopoulos, and
+  Collobert]{hannun2023mlx}
+Awni Hannun, Jagrit Digani, Angelos Katharopoulos, and Ronan Collobert.
+\newblock {MLX}: Efficient and flexible machine learning on {Apple} silicon,
+  2023.
+\newblock URL \url{https://github.com/ml-explore}.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Humphries et~al.(2024)Humphries, Leddy, Downton, Legace, McConnell,
+  Murray, and Spence]{humphries2024unlocking}
+Mark Humphries, Lianne~C. Leddy, Quinn Downton, Meredith Legace, John
+  McConnell, Isabella Murray, and Elizabeth Spence.
+\newblock Unlocking the archives: Using large language models to transcribe
+  handwritten historical documents, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.03340}.
+
+\bibitem[Joshi et~al.(2023)Joshi, Sorenson, Wolfert, Clement, Price, and
+  Buckles]{joshi2023census}
+Chetan Joshi, Lawry Sorenson, Ammon Wolfert, Mark Clement, Joseph Price, and
+  Kasey Buckles.
+\newblock {CENSUS-HWR}: A large training dataset for offline handwriting
+  recognition, 2023.
+\newblock URL \url{https://arxiv.org/abs/2305.16275}.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, Gimelshein, Antiga, Desmaison, Kopf, Yang, DeVito, Raison,
+  Tejani, Chilamkurthy, Steiner, Fang, Bai, and Chintala]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban
+  Desmaison, Andreas Kopf, Edward Yang, Zachary DeVito, Martin Raison, Alykhan
+  Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu~Fang, Junjie Bai, and Soumith
+  Chintala.
+\newblock {PyTorch}: An imperative style, high-performance deep learning
+  library.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS
+  2019)}, volume~32, 2019.
+\newblock URL
+  \url{https://papers.nips.cc/paper/9015-pytorch-an-imperative-style-high-performance-deep-learning-library}.
+
+\bibitem[Pedersen et~al.(2021)Pedersen, Holsb{\o}, Andersen, Shvetsov, Ravn,
+  Sommerseth, and Bongo]{pedersen2021lessons}
+Bj{\o}rn-Richard Pedersen, Einar Holsb{\o}, Trygve Andersen, Nikita Shvetsov,
+  Johan Ravn, Hilde~Leikny Sommerseth, and Lars~Ailo Bongo.
+\newblock Lessons learned developing and using a machine learning model to
+  automatically transcribe 2.3 million handwritten occupation codes, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.03996}.
+
+\bibitem[Pedersen et~al.(2023)Pedersen, Johansen, Holsb{\o}, Sommerseth, and
+  Bongo]{pedersen2023more}
+Bj{\o}rn-Richard Pedersen, Rigmor~Katrine Johansen, Einar Holsb{\o}, Hilde
+  Sommerseth, and Lars~Ailo Bongo.
+\newblock More efficient manual review of automatically transcribed tabular
+  data, 2023.
+\newblock URL \url{https://arxiv.org/abs/2306.16126}.
+
+\bibitem[Petitpierre et~al.(2023)Petitpierre, Kramer, and
+  Rappo]{petitpierre2023end}
+R{\'e}mi Petitpierre, Marion Kramer, and Lucas Rappo.
+\newblock An end-to-end pipeline for historical censuses processing.
+\newblock \emph{International Journal on Document Analysis and Recognition
+  (IJDAR)}, 26\penalty0 (4):\penalty0 419--432, 2023.
+\newblock \doi{10.1007/s10032-023-00428-9}.
+\newblock URL \url{https://doi.org/10.1007/s10032-023-00428-9}.
+
+\bibitem[Poznanski et~al.(2025)Poznanski, Rangapur, Borchardt, Dunkelberger,
+  Huff, Lin, Wilhelm, Lo, and Soldaini]{poznanski2025olmocr}
+Jake Poznanski, Aman Rangapur, Jon Borchardt, Jason Dunkelberger, Regan Huff,
+  Daniel Lin, Christopher Wilhelm, Kyle Lo, and Luca Soldaini.
+\newblock {olmOCR}: Unlocking trillions of tokens in {PDFs} with vision
+  language models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.18443}.
+
+\bibitem[Smith(2007)]{smith2007overview}
+R.~Smith.
+\newblock An overview of the {Tesseract} {OCR} engine.
+\newblock In \emph{Ninth International Conference on Document Analysis and
+  Recognition (ICDAR 2007)}, pages 629--633, 2007.
+\newblock \doi{10.1109/icdar.2007.4376991}.
+\newblock URL \url{https://doi.org/10.1109/icdar.2007.4376991}.
+
+\bibitem[Tarride et~al.(2023)Tarride, Boillet, and Kermorvant]{tarride2023key}
+Sol{\`e}ne Tarride, M{\'e}lodie Boillet, and Christopher Kermorvant.
+\newblock Key-value information extraction from full handwritten pages, 2023.
+\newblock URL \url{https://arxiv.org/abs/2304.13530}.
+
+\bibitem[Walters(2026)]{walters2026path}
+Robb Walters.
+\newblock {The Path to an Open Census Reading Model: Why Scale Loses to Domain
+  Data on 1940s Handwriting, and How to Close the Gap}.
+\newblock CensusAPI Technical Report \#1 (v11), Zenodo, 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.25571265}.
+
+\end{thebibliography}

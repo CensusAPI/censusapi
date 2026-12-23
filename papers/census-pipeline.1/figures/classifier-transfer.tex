@@ -1,0 +1,50 @@
+% Within-ED vs new-county (McLean ED 57-66) Tier-1 CNN agreement by column type.
+% Data sources:
+%   docs/experiments/2026-12-22-two-reader-reread/classifier-cross-validation.txt (ED 53-51, 9,448 cells, 3-fold page CV)
+%   docs/experiments/2026-12-22-two-reader-reread/classifier-new-county.txt (ED 57-66, 1,664 cells, out-of-county)
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=8.5pt,
+    width=0.96\linewidth,
+    height=6.2cm,
+    ymin=0, ymax=119,
+    ylabel={Agreement with Opus~5.6 (\%)},
+    symbolic x coords={{Color/race}, {Seeking wk}, {Marital}, {Sex}, {All (25 cols)}, {On farm '35}, {Owned/rent}, {Relation}, {Grade}},
+    xtick=data,
+    x tick label style={font=\scriptsize, rotate=24, anchor=north east},
+    ymajorgrids=true,
+    grid style={dashed,gray!30},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\footnotesize,
+                  /tikz/every even column/.append style={column sep=0.5cm}},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=1]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    enlarge x limits=0.08,
+]
+% ED 53-51 held-out pages (same enumerator, 3-fold CV, n=9,448)
+\addplot+[style={fill=blue!65,draw=blue!85!black}] coordinates {
+    ({Color/race}, 100.0)
+    ({Seeking wk}, 99.8)
+    ({Marital}, 97.9)
+    ({Sex}, 97.2)
+    ({All (25 cols)}, 96.4)
+    ({On farm '35}, 94.9)
+    ({Owned/rent}, 91.9)
+    ({Relation}, 95.7)
+    ({Grade}, 87.5)
+};
+% McLean County ED 57-66 (new enumerator, 3 pages, n=1,664)
+\addplot+[style={fill=orange!70!red!45,draw=orange!60!red!80!black,postaction={pattern=north east lines, pattern color=orange!60!red!80!black}}] coordinates {
+    ({Color/race}, 100.0)
+    ({Seeking wk}, 100.0)
+    ({Marital}, 97.5)
+    ({Sex}, 93.3)
+    ({All (25 cols)}, 88.2)
+    ({On farm '35}, 81.4)
+    ({Owned/rent}, 79.3)
+    ({Relation}, 62.2)
+    ({Grade}, 61.4)
+};
+\legend{{Held-out pages, same ED ($n{=}9{,}448$)}, {New county / enumerator, ED~57-66 ($n{=}1{,}664$)}}
+\end{axis}
+\end{tikzpicture}

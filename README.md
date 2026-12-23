@@ -61,9 +61,10 @@ template actually fits NARA microfilm T627, frame by frame;
 config sweep and the olmOCR-2 LoRA fine-tunes);
 [`docs/lessons-learned.md`](docs/lessons-learned.md) is the cross-cutting
 index of operational lessons and the guards that enforce them;
-[`papers/census-reader.11/`](papers/census-reader.11/) is the source of the
-current paper draft; and [`packages/`](packages/) is npm/PyPI name-reservation
-placeholders.
+[`papers/census-reader.11/`](papers/census-reader.11/) and
+[`papers/census-pipeline.1/`](papers/census-pipeline.1/) hold the standalone
+LaTeX sources of CensusAPI Technical Reports #1 and #2; and
+[`packages/`](packages/) is npm/PyPI name-reservation placeholders.
 
 Two things are left out of this repository. The CENSUS-HWR image snippets and
 labels used in some experiments are not ours to redistribute, so those result

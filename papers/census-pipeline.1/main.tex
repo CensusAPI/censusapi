@@ -1,0 +1,446 @@
+%% census-pipeline.1/main.tex — CensusAPI Technical Report #2 (v1, 2026-12-23).
+%% Companion systems report to CensusAPI Technical Report #1 (walters2026path,
+%% doi:10.5281/zenodo.25571265). Self-compiling with vendored anvil-paper.cls,
+%% inline PGFPlots figures, and public-domain NARA T627 1940 microfilm crops.
+
+\PassOptionsToPackage{hyphens}{url}
+\documentclass{anvil-paper}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{patterns}
+\usepackage{multirow}
+\setlength{\emergencystretch}{1.5em}
+
+\title{Geometry, Context, and Local Silicon: Systems Lessons from End-to-End 1940 Census Microfilm Transcription}
+\author{Robb Walters \\ CensusAPI Project}
+\date{December 2026 \quad$\cdot$\quad CensusAPI Technical Report \#2}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Isolated-crop handwriting benchmarks identify which model architectures can read 1940s cursive, but deploying an end-to-end transcription pipeline across complete NARA T627 microfilm schedules exposes systems bottlenecks that outweigh raw model scale. Across an 18-page 1940 enumeration district (ED~53-51, Livingston County, Illinois; 31{,}608 addressable cells, 17{,}287 written Tier-2 cells), out-of-county transfer sheets (ED~57-66, McLean County), and owned Apple-silicon hardware, we measure four effects. \textbf{First, page geometry dominates downstream reading}: rectilinear registration without page tilt left up to 88\,px of vertical drift across a $\sim$76\,px row pitch, silently cropping right-hand columns from the neighboring person's row on 3 of 18 frames; fitting grid-free shear-variance tilt reconciled with RANSAC margin-numeral row phase raised blind single-model accuracy from 41/57 to 51/57 ($p{=}0.006$), while replacing fixed grey thresholding with 85th-percentile paper-relative vertical rules and directional thin-ridge horizontal flank contrast (\texttt{geom3}) lifted row-rule detection on sparsely filled and blank trailing pages from 52\%--76\% to 96\%--100\%, cut median column-rule residual from 5.15\,px to 1.56\,px, and survived exposure shifts while rejecting 8/8 non-schedule controls. \textbf{Second, visual context beats model generation on cursive names}: across a five-month frontier VLM generation jump, closed-vocabulary accuracy rose from 72/103 to 95--97/103 (92.8\% full-district two-reader agreement; 96/97 on check cells where both agree), yet isolated-word surname accuracy made zero generational progress (23--25/30 edit$\le$1 vs.\ 28/30 for a 24\,MB domain CRNN); supplying 10-row \texttt{(name, relationship, sex)} strips unclipped cross-row descenders and raised 100-name exact inter-model agreement from 66--68\% to 79\% at unchanged cost. \textbf{Third, narrow domain specialization creates two transfer traps}: a 25-column closed-vocabulary CNN reached 96.4\% held-out agreement (98.8\% at confidence $\ge 0.95$) within one enumerator's hand, and single-character mark columns transferred cleanly to a new county (93.3\%--100\%), but handwritten word-code columns dropped by 26--34 points; similarly, a CENSUS-HWR single-word LoRA achieving 91.1\% on its home test scored 0/14 on multi-word 1940 name cells due to middle-initial stripping and closed-vocabulary snapping (\texttt{English} $\rightarrow$ \texttt{cook}, \texttt{49} $\rightarrow$ \texttt{h-2}). \textbf{Fourth, owned Apple silicon makes iterative re-reading free, but PyTorch MPS beats native MLX on variable-shape crops}: an M3~Ultra (96\,GB) sustains 7.28 crops/s at 101.8\,W (\$0.014 and 42\,min per district; \$43 and 88\,days for an Illinois indexed pilot) with 99/100 exact prediction parity against A100 CUDA, whereas \texttt{mlx-vlm} loses every batch size $\ge 8$ due to shape-grouped batch fragmentation and diverges to 56/100 exact match under converted LoRA weights.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the first report of this series \citep{walters2026path}, we benchmarked thirteen recognition engines --- from conventional OCR and a 24\,MB census-trained CRNN \citep{joshi2023census,desousaneto2020htr} to open vision--language models (VLMs) and frontier commercial APIs --- on 1940 United States census microfilm, and showed that \$18--\$61 LoRA adaptations of \texttt{olmOCR-2-7B} \citep{poznanski2025olmocr} close most of the isolated-word accuracy gap to the domain specialist while remaining functional on raw bordered cells. That study deliberately held page segmentation and crop geometry fixed so models could be compared under one protocol.
+
+Moving from single-household and snippet benchmarks to complete multi-page enumeration districts inverted our engineering priorities. When we ran two independent frontier VLMs across all 18 population-schedule pages of Enumeration District (ED) 53-51 in Livingston County, Illinois (31{,}608 addressable cells, 25{,}056 readable cells after excluding printed margins and Census-Bureau office-use code columns, and 17{,}287 non-blank cells escalated past the ink gate), audited every frame's physical registration against NARA microfilm publication T627, tested transfer to a second county (ED~57-66, McLean County, Illinois), and metered local 7B VLM inference on owned Apple-silicon hardware, the largest error sources and cost levers lay \emph{outside} the choice of foundation model.
+
+Specifically, four empirical findings govern how an open national-scale census reader must be built:
+
+\begin{enumerate}
+  \item \textbf{Microfilm geometry is a first-order accuracy gate, not preprocessing boilerplate (Section~\ref{sec:geometry}).} Sibling frames on the same T627 microfilm roll vary by $64\text{\,px} \times 112\text{\,px}$ in frame dimensions and shift by up to $175\text{\,px}$ horizontally inside the film gate. Fitting per-page scale and shift without page rotation left up to $88\text{\,px}$ of left-to-right vertical row drift across a $\sim$76\,px row pitch --- silently attributing right-hand occupation and income cells to the neighboring person on 3 of 18 frames. Fixing tilt via grid-free shear-variance maximization reconciled with RANSAC printed margin numerals raised blind single-model accuracy by $+17.6$ percentage points ($41/57 \rightarrow 51/57$, $p = 0.006$). A second defect then surfaced on sparsely filled and blank trailing sheets (\texttt{01087}--\texttt{01089}), where two-thirds of horizontal row dividers are $\sim$1.5\,px solid or dotted hairlines diluted above a fixed 8-bit ink cutoff by $4\times$ downsampling --- previously masked on full sheets by cursive handwriting bleeding across row boundaries. Switching to 85th-percentile paper-relative vertical rules, directional thin-ridge horizontal flank contrast, tent-tapered peak-centered comb scoring, and a $4\text{\,px}$ margin-strip inset (\texttt{GEOMETRY\_VERSION = 3}) lifted row-rule hit rates from 52\%--100\% to 96\%--100\%, cut median column-rule residual from $5.15\text{\,px}$ to $1.56\text{\,px}$, raised two-margin digit recovery from 12/18 to 18/18 frames, survived synthetic exposure shifts, and rejected 8/8 non-schedule negative controls.
+  \item \textbf{Frontier model upgrades solve constrained fields, whereas cursive names require multi-row visual context (Section~\ref{sec:context}).} Retesting a newer commercial VLM generation five months after Report~\#1 showed dramatic gains on fixed-answer columns (Claude Sonnet~5.6 reaching 95--97/103 vs.\ Sonnet~5's 72/103 on identical tilt-corrected crops, matching Opus~5.6 at half the price, and agreeing with Opus~5.6 on 92.8\% of all 17{,}287 district cells and 96/97 agreed check cells). Yet on the 30 isolated CENSUS-HWR cursive surname snippets, \emph{zero generational gain occurred} (Sonnet~5.6: 23/30 edit$\le$1 vs.\ Sonnet~5: 24/30; Opus~5.6: 24--25/30 vs.\ Opus~5: 25/30). What broke the name plateau was changing the visual unit from a single bordered cell to a 10-row \texttt{(name, relationship, sex)} strip (\texttt{--tier2-name-rows~10}), which unclips cross-row cursive descenders, exposes household grouping, and supplies ten lines of the same enumerator's letterforms --- resolving previously refractory names (\texttt{Zollinger}) on both models and raising 100-name exact inter-model agreement from 66--68\% to 79\% at unchanged cost.
+  \item \textbf{Domain specialization exhibits sharp boundary failures across enumerators and token schemas (Section~\ref{sec:traps}).} Training a fast 25-column closed-vocabulary CNN on Opus+Sonnet consensus cells from ED~53-51 yielded 96.4\% held-out page agreement (98.8\% at confidence $\ge 0.95$, covering 92.6\% of cells, and 70/70 on high-confidence check cells). On a new enumerator in McLean County (ED~57-66), single-character mark columns transferred intact (93.3\%--100\%), whereas handwritten word and alphanumeric code columns (\texttt{relationship\_to\_head}, \texttt{highest\_grade\_completed}) dropped by 26--34 percentage points. Conversely, the \texttt{X3} LoRA adapter ($r{=}16$, 91.1\% edit$\le$1 on CENSUS-HWR's 2{,}000-crop test) scored 0/14 within edit$\le$1 of frontier consensus on multi-word 1940 name crops from \texttt{parity-crops}, stripping given names and snapping out-of-distribution cells onto CENSUS-HWR single-word labels (\texttt{English} $\rightarrow$ \texttt{cook}, \texttt{49} $\rightarrow$ \texttt{h-2}).
+  \item \textbf{Owned Apple silicon flips pilot economics from dollars to wall-clock, and PyTorch MPS outperforms native MLX on heterogeneous crops (Section~\ref{sec:silicon}).} On a Mac Studio (M3~Ultra, 96\,GB), \texttt{olmOCR-2-7B + X3} runs at a metered 7.28 crops/s and 101.8\,W mean package power (\$0.014 and 42\,minutes per 18-page district; \$43 and 88\,days for Illinois's indexed columns) with 99/100 exact prediction parity against A100 CUDA. Evaluating Apple-native \texttt{mlx-vlm~0.6.9} on the identical crops revealed two counter-intuitive systems traps: although \texttt{mlx-vlm} is $2.7\times$ faster at batch~1, its shape-grouped batching fragments across variable-width census crops ($\sim$90\,px to $\sim$680\,px) and loses every batch size $\ge 8$ ($1.8\times$ batch scaling vs.\ PyTorch's $6.6\times$), while greedy decoding under bit-exact converted LoRA weights diverges from PyTorch MPS on 44 of 100 crops (56/100 exact match, down from 77/100 on the unadapted base).
+\end{enumerate}
+
+Every measurement reported below is backed by committed, machine-readable artifacts in the public repository (mapped table-by-table in Appendix~\ref{app:artifacts}). Where ground truth is AI-labeled or inter-reader agreement is reported in place of human verification, we state that boundary explicitly.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Tabular historical document registration and multi-row segmentation.} End-to-end census transcription systems divide between full-page neural table parsers and explicit geometric registration. The French Socface pipeline \citep{boillet2024socface}, the Paris 1926--1936 pipeline \citep{constum2022recognition}, the Lausanne 1805--1898 pipeline \citep{petitpierre2023end}, and joint page-level key--value extractors \citep{tarride2023key} train supervised layout and line-detection networks on annotated archival sheets. For United States decennial schedules after 1900, however, every regular population sheet on a microfilm roll prints a standardized Government Printing Office table with known fractional geometry, pre-printed line numbers (1--40 on Side~A, 41--80 on Side~B), and typed columns. Explicit model-based registration against that printed grid avoids layout-detector training altogether and attaches deterministic \texttt{(sheet\_side, line\_number, column\_id)} coordinates to every crop --- provided the registration estimator handles film-gate translation, camera skew, non-uniform exposure, and faint inter-row hairlines without suffering periodic row-pitch aliasing. Our semantic row-phase fit adapts classic RANSAC outlier rejection \citep{fischler1981random} over digits-only margin OCR \citep{smith2007overview} to disambiguate the uniform 40-row comb.
+
+\paragraph{Contextual VLM reading and confidence-routed tabular classifiers.} Recent evaluations of general-purpose LLMs and VLMs on historical manuscripts \citep{humphries2024unlocking,crosilla2025benchmarking} emphasize zero-shot prose transcription, where sentence context disambiguates letterforms automatically. Structured census cells strip away that linguistic redundancy when cropped individually; our ten-row strip protocol restores visual and paleographic context (neighboring letterforms in the same enumerator's hand plus household role alignment) without abandoning per-cell schema attribution. For closed-vocabulary tabular columns, Norway's 1950 census Occode system \citep{pedersen2021lessons,pedersen2023more} established both that constrained fields are better treated as classification with calibrated confidence thresholds than free-text HTR, and that human or higher-tier review should concentrate on the low-confidence tail. Our two-county classifier study tests how far that pattern transfers when single-enumerator training meets unseen cursive hands.
+
+\paragraph{Local VLM serving on unified-memory silicon.} Document-OCR fine-tunes of 7B VLMs such as \texttt{olmOCR-2-7B} \citep{poznanski2025olmocr,bai2025qwen2} adapted with LoRA \citep{hu2021lora} fit comfortably in 16--24\,GB of memory in \texttt{bf16}, placing single-node inference within reach of desktop unified-memory workstations via PyTorch's Metal Performance Shaders (MPS) backend \citep{paszke2019pytorch} or Apple's native MLX array framework \citep{hannun2023mlx}. Published local-inference benchmarks almost universally time continuous text generation or uniform-resolution image batches without verifying cross-backend prediction equivalence against CUDA training hardware. Our measurements show that short-output ($\le 32$ tokens), heterogeneous-aspect-ratio document crops behave very differently from standard LLM decode benchmarks on both throughput scaling and numerical decode stability.
+
+\section{Page Geometry Before Models: Registration, Tilt, and Faint Hairlines}
+\label{sec:geometry}
+
+\subsection{Why static template fractions fail on NARA T627 microfilm}
+\label{sec:t627-drift}
+
+The 1940 population schedule template (\texttt{templates/1940/layout.json}, v1.0.0) calibrates fractional cell coordinates on a single reference frame (\texttt{m-t0627-00837-01077.jpg}, $7160 \times 5372\text{\,px}$, Side~B). Across all 18 T627 population-schedule frames of ED~53-51 (\texttt{01072}--\texttt{01089}; the manifest's 19th frame is a T1224 ED-description map sheet and is automatically excluded), frame width ranges from $7144$ to $7208\text{\,px}$ ($64\text{\,px}$ spread), frame height from $5356$ to $5468\text{\,px}$ ($112\text{\,px}$ spread), fitted horizontal scale from $0.9928$ to $1.0020$, vertical scale from $0.9652$ to $1.0008$, and horizontal placement inside the film gate from $-14.6\text{\,px}$ to $+160.4\text{\,px}$ ($175\text{\,px}$ spread). Because narrow single-mark columns are only $35$--$55\text{\,px}$ wide and a main-grid row pitch is $\sim$76\,px at full resolution, applying un-registered template fractions mis-crops most sheets by one to four columns. Diagnostic four-corner border finders (\path{scripts/overlay_template.py} with \texttt{--register}) fail or reject on 5 of the 18 frames because film edges and bled-through backing rules masquerade as outer table borders.
+
+\subsection{Three-stage registration and grid-free page-tilt estimation}
+\label{sec:tilt}
+
+Production registration (\texttt{pipeline/registration.py}) instead fits the entire printed grid on an $\sim$1800\,px-wide working reduction ($40\times$ fewer pixels) and verifies semantic row identity at full resolution:
+
+\begin{enumerate}
+  \item \textbf{Horizontal column-comb fit.} All 43 unique fractional vertical rule positions of the main grid form teeth of a comb searched over plausible scale ($[0.94, 1.06]$) and shift ($\pm 6\%$ of width), rejecting pages below \texttt{MIN\_X\_RULE\_HIT = 0.60}.
+  \item \textbf{RANSAC semantic row phase.} Because the 40 main-grid rows share a uniform vertical pitch ($0.014222$ of frame height, $\sim$76\,px), a horizontal rule comb alone is phase-ambiguous by integer multiples of one row: shifting the grid by one pitch scores nearly identically while silently renumbering every person on the sheet. Registration therefore crops both pre-printed line-number margin strips, runs digits-only Tesseract OCR (\texttt{psm=6}), and fits a two-point RANSAC linear model \citep{fischler1981random} mapping printed line number to pixel $y$ (\texttt{MIN\_LINE\_INLIERS = 4}, inlier tolerance $0.35$ row pitches). Which range wins (1--40 vs.\ 41--80) recovers sheet Side~A or~B directly from the paper rather than trusting film frame parity. A constrained rule-comb refinement over all 46 horizontal rules (including the non-uniform outer borders and supplementary-question boxes on sampled lines 14/29 or 55/68) then sharpens vertical scale and shift within $\pm 0.45$ row pitches of the semantic seed (\texttt{MIN\_Y\_RULE\_HIT = 0.50}).
+  \item \textbf{Grid-free shear-variance tilt and two-margin reconciliation (\texttt{geom2}).} Microfilm sheets rotate inside the camera gate by up to $\pm 0.8^\circ$. In our initial rectilinear pipeline (\texttt{GEOMETRY\_VERSION = 1}), horizontal rules were assumed level: across ED~53-51, rows actually drift by up to $88\text{\,px}$ vertically from left to right. On frames \texttt{01073} ($-54\text{\,px}$ tilt), \texttt{01075} ($-79\text{\,px}$), and \texttt{01085} ($-57\text{\,px}$), printed line numbers in the right margin sat $1.0$--$1.2$ rows off the mid-page grid, meaning right-hand occupation, industry, and income crops were cut from the \emph{adjacent person's line} (Figure~\ref{fig:registration}a). Scoring trial tilts against the template comb is an aliasing trap --- a tilt of one whole row pitch aligns with printed rules at both page margins and can outscore the true angle. Instead, \texttt{fit\_tilt()} divides the table into $40$ vertical strips, extracts a local thin-line response ($\min(I_{y-7}, I_{y+7}) - I_y$, clipped to $[0,60]$ and high-pass filtered), shears the strips by trial drops over $\pm 1.6\%$ of grid width, and selects the tilt whose summed profile has maximum variance (requiring a peak-to-rival sharpness ratio $\ge 1.3$ outside $\pm 14\text{\,px}$). Once tilted, \texttt{whole\_row\_error()} verifies that all margin numeral reads across \emph{both} margins agree to zero integer rows.
+\end{enumerate}
+
+\paragraph{Blind reading impact of page tilt.} To isolate geometry from model variance, 60 random cells across six closed-vocabulary columns were drawn from ED~53-51 and independently labeled from wide visual context before any cell reading was seen (3 ambiguous cells were excluded as uncallable before scoring, leaving $n{=}57$; \path{docs/experiments/2026-12-22-page-tilt/blind-sample.json}). Re-reading the old untilted crops and new tilt-corrected crops with the identical Claude reader moved accuracy from \textbf{41/57 (71.9\%) to 51/57 (89.5\%)}: 11 cells were fixed and 1 broken (exact two-sided binomial sign test $p = 0.006$, total re-read cost \$2.05). Even excluding the three whole-row-shifted frames (\texttt{01073}, \texttt{01075}, \texttt{01085}), accuracy rose from 35/47 (74.5\%) to 43/47 (91.5\%) because moderate $15$--$54\text{\,px}$ tilts on the remaining sheets had been clipping ascenders and pulling neighboring-row strokes into narrow cells. When the entire 17{,}287-cell district was subsequently re-read (Section~\ref{sec:context}), 45\%, 45\%, and 49\% of all cells on frames \texttt{01073}, \texttt{01075}, and \texttt{01085} changed value, compared with 11\%--27\% on the other occupied sheets.
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.485\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{figures/reg-tilt-01085.jpg}\\[3pt]
+    {\footnotesize \textbf{(a) Page tilt at the right margin (\texttt{01085}, lines 55--60).} Solid blue: tilt-fitted \texttt{geom3} row bounds ($y_{\text{tilt}} = -56.8\text{\,px}$). Dashed red: mid-page horizontal row bounds without the tilt term, slicing through printed numerals and written codes; pre-tilt phase ambiguity shifted right-hand columns onto the neighboring row.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \vspace{0pt}
+    \centering
+    \includegraphics[width=\linewidth]{figures/reg-faint-01089.jpg}\\[3pt]
+    {\footnotesize \textbf{(b) Faint inter-row hairlines on a blank sheet (\texttt{01089}, lines 47--52).} Left half left unmarked to show the raw film: only every-3rd-row guide rules print dark, while two-thirds of dividers are $\sim$1.5\,px solid or dotted hairlines diluted above \texttt{INK\_LEVEL=150} at $4\times$ reduction. Right half: \texttt{geom3} thin-ridge detections (blue, 45/46 found).}
+  \end{minipage}
+  \caption{Two physical geometry failure modes on public-domain NARA T627 microfilm (roll \texttt{m-t0627-00837}, ED~53-51) resolved in \texttt{pipeline/\allowbreak registration.py} (\texttt{GEOMETRY\_VERSION = 3}). Both overlays are generated directly from the committed manifest frames by \texttt{figures/\allowbreak src/\allowbreak make\_nara\_panels.py}.}
+  \label{fig:registration}
+\end{figure}
+
+\subsection{Faint and dotted hairlines on sparsely filled pages (\texttt{GEOMETRY\_VERSION = 3})}
+\label{sec:faint-rules}
+
+Running our independent calibration harness (\path{scripts/registration_calibration.py}) across all 18 frames after the tilt fix exposed a near-miss failure on the trailing pages of the district. While frames \texttt{01072}--\texttt{01086} located 93\%--100\% of their 46 horizontal rules against the \texttt{MIN\_Y\_RULE\_HIT = 0.50} rejection gate, frame \texttt{01087} dropped to 76\% (35/46), \texttt{01088} to 65\% (30/46), and \texttt{01089} to \textbf{52\% (24/46)} --- two rules away from losing an entire census page.
+
+Frame-by-frame inspection ruled out mis-registration or over-exposure: paper background brightness in the $x = 16\%$--$54\%$ profile band is virtually invariant across all 18 frames (85th-percentile grey $201$--$203$ on \texttt{01072}--\texttt{01086} vs.\ $204$--$205$ on \texttt{01087}--\texttt{01089}), and the 24 rules that \emph{were} found on \texttt{01089} sat closer to the fitted grid than the district median. Instead, two physical properties interacted (Figure~\ref{fig:registration}b):
+\begin{enumerate}
+  \item \textbf{Form printing hierarchy under $4\times$ box-averaging.} On the 1940 schedule, only outer table borders, supplementary sampled-line boxes, and every-third-row guide lines are printed heavy (full-resolution minimum grey $55$--$135$). The remaining two-thirds of row dividers are $\sim$1.5\,px solid or dotted hairlines ($151$--$185$ full-resolution grey, $20$--$50$ levels darker than $\sim$202 paper). Downsampling $4\times$ to \texttt{WORK\_WIDTH = 1800} averages each hairline with three rows of surrounding paper, raising its working grey to $153$--$178$ --- above the fixed \texttt{INK\_LEVEL = 150} cutoff.
+  \item \textbf{Handwriting bleed masked the defect on occupied rows.} Because \texttt{y\_prof} averages $x = 16\%$--$54\%$ (names, relationships, personal descriptions, birthplaces) after $\pm 4$ working-pixel ($\pm 16\text{\,px}$ full-res) anti-skew vertical dilation plus $\pm 2$ working-pixel comb windowing, dark cursive pen strokes ($< 150$) crossing row boundaries pushed \texttt{y\_prof} above $0.50$ on written lines even when the printed hairline vanished. Every missed main-grid rule on the trailing sheets sat in their \emph{unwritten} tail: \texttt{01087} (written lines 41--69, blank 70--80) lost 10 rules, all in lines 70--80; \texttt{01088} (written 1--17, blank 18--40) found 19/19 rules through line~18 and lost 15 in blank lines 18--40; and \texttt{01089} (0/40 lines written) found only the 24 heavy borders and guide lines.
+\end{enumerate}
+
+This occupancy dependence also explains why an earlier whole-image ink-quantile threshold failed: low percentiles (e.g., 20th percentile) swing from $\sim$105 on a 40/40 written sheet to $\sim$185 on a 0/40 blank sheet, whereas the \emph{85th percentile} remains anchored on paper ($201$--$205$) across the entire $0$--$40$ occupancy range. Lowering \texttt{MIN\_Y\_RULE\_HIT} instead of fixing rule detection would leave the pipeline brittle to slightly brighter or lower-contrast rolls and vulnerable to false-accepting dark non-schedules.
+
+\begin{table}[t]
+\centering
+\caption{T627 microfilm registration calibration across all 18 population-schedule frames of ED~53-51, 3 out-of-county frames of McLean County ED~57-66, synthetic exposure perturbations of blank frame \texttt{01089}, and 8 non-schedule negative controls (\texttt{eval/\allowbreak registration/\allowbreak t627-registration.md} and \texttt{docs/\allowbreak experiments/\allowbreak 2026-12-23-faint-rule-registration/}). Residuals are measured independently against profile ink-ridge centroids in full-resolution pixels ($\sim$76\,px row pitch).}
+\label{tab:registration}
+\resizebox{\linewidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Fixed \texttt{INK\_LEVEL=150} (\texttt{geom2}) & Thin-ridge + paper-rel.\ (\texttt{geom3}) \\
+\midrule
+ED 53-51 frames registered / correct sheet side & 18/18, 18/18 & \textbf{18/18, 18/18} \\
+ED 53-51 column-rule hit range (gate $60\%$) & 86\%--91\% & \textbf{84\%--91\%} \\
+ED 53-51 row-rule hit range (gate $50\%$) & 52\%--100\% (\texttt{01089}: 24/46) & \textbf{96\%--100\%} (\texttt{01089}: \textbf{45/46}) \\
+Trailing sheets \texttt{01087} / \texttt{01088} / \texttt{01089} row hits & 76\% / 65\% / 52\% & \textbf{100\% / 100\% / 96\%} \\
+Pooled column-rule residual (median / max) & 5.15 / 17.93\,px & \textbf{1.56 / 14.60\,px} \\
+Pooled row-rule residual (median / max, located rules) & 7.91 / 25.14\,px ($n{=}762$) & \textbf{6.94 / 24.96\,px} ($n{=}823$) \\
+Unique printed line numbers matched / used & 472 / 447 & \textbf{599 / 568} \\
+Frames with $\ge 4$ OCR line reads in \emph{both} margins & 12 / 18 & \textbf{18 / 18} \\
+Printed line-number spread (median / p95 / max) & 3.75 / 16.00 / 36.75\,px & \textbf{3.31 / 12.75 / 35.75\,px} ($0.48$ pitch) \\
+OCR-free margin-ink centroid offset (median / max, $n{=}1{,}418$) & 0.13 / 0.23 row pitch & \textbf{0.13 / 0.22 row pitch} \\
+Residual post-tilt left$\leftrightarrow$right skew (16 two-margin frames) & --- & \textbf{$-0.03^\circ$ to $+0.06^\circ$} \\
+\midrule
+McLean ED 57-66 (3 frames) row-rule hit rates & 100\%, 100\%, 100\% & \textbf{100\%, 100\%, 100\%} \\
+\texttt{01089} brightened ($\times 1.15 + 18$) & \texttt{RegistrationError} & \textbf{registered} ($x$ 86\%, $y$ 96\%) \\
+\texttt{01089} darkened ($\times 0.65$, paper $\approx 131 < 150$) & $527\text{\,px}$ horizontal mis-fit & \textbf{registered} ($x$ 88\%, $y$ 96\%) \\
+\texttt{01089} contrast reduced $40\%$ around paper & \texttt{RegistrationError} & \textbf{registered} ($x$ 72\%, $y$ 93\%) \\
+Negative controls rejected (2$\times$ T1224, blanks, grain, halftone, prose) & 6/8 (dark blank \& grain accepted) & \textbf{8/8 rejected} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{The \texttt{geom3} profile and comb design.} \texttt{GEOMETRY\_VERSION = 3} keeps \texttt{MIN\_Y\_RULE\_HIT = 0.50} and updates four mechanisms, scaling all spatial kernels by working-image width ($w / \texttt{WORK\_WIDTH}$) for resolution independence:
+\begin{itemize}
+  \item \emph{Paper-relative vertical rules:} smooth vertically along column rules ($\pm 6$ working pixels, $\sim$$\pm 24$ full-res pixels, suppressing uncorrelated film grain) and threshold at $\min(0.74 P_{85},\, P_{85} - 20)$, where $P_{85}$ is the interior 85th-percentile grey level (requiring at least 20 grey levels of contrast so uniform dark frames read as 0\% ink).
+  \item \emph{Directional thin-ridge horizontal rules:} smooth horizontally along row rules ($\pm 6$ working pixels) and require each row to sit darker than \emph{both} its upper and lower paper flanks ($\max_{r \in \{2,4\}} \min(L_{y-r}, L_{y+r}) - L_y \ge \max(5.0,\, 0.045 F_y)$), matching \texttt{fit\_tilt()}'s thin-line criterion so wide dark blocks do not self-trigger while 1.5\,px hairlines survive $4\times$ reduction.
+  \item \emph{Peak-centered comb scoring and saturation guard:} when nearly 100\% of rules are detected, flat binary dilation plus $\pm 2$-pixel windowed maxima create wide $1.0$ plateaus on which \texttt{\_comb\_fit()} ties across adjacent shifts (previously shifting \texttt{01078}'s vertical comb $\sim$18\,px right of the printed rules). Tapering dilation weights linearly from $1.0$ at offset~$0$ to $0.85$ at $\pm k$, scoring $0.75\,\text{windowed} + 0.25\,\text{center}$, and rejecting profiles whose median exceeds \texttt{MAX\_PROFILE\_MEDIAN = 0.78} eliminates plateau drift while rejecting uniform grain and halftones.
+  \item \emph{Margin-strip border inset:} once vertical column residuals tightened from $5.15\text{\,px}$ to $1.56\text{\,px}$ median, outsetting line-number OCR crops by $\pm 12\text{\,px}$ swept the heavy vertical border bars into Tesseract's field of view, blinding right-margin digit OCR on 6 of 18 Side~A frames. Insetting by \texttt{LINE\_STRIP\_INSET\_PX = 4} inside the fitted border rules raised two-margin digit recovery ($\ge 4$ valid reads per margin) from 12/18 to \textbf{18/18 frames} and total matched unique printed lines from 472 to \textbf{599}.
+\end{itemize}
+
+Table~\ref{tab:registration} reports the full before/after calibration. Every frame of ED~53-51 now clears \texttt{MIN\_Y\_RULE\_HIT} by at least 46 percentage points (96\%--100\%), median column-rule residual drops by $3.3\times$ ($5.15 \rightarrow 1.56\text{\,px}$), no sheet exhibits a whole-row phase error (maximum whole-margin offset $0.64$ row pitches vs.\ $1.00$ for a one-row slip; OCR-free numeral-ink centroid offset $0.13$ pitches median across $1{,}418$ rows), and all three synthetic exposure stress cases register cleanly while 8/8 non-schedule controls are rejected.
+
+\section{Visual Context vs.\ Model Generation: Frontier Retest and Multi-Row Strips}
+\label{sec:context}
+
+\subsection{Five months of frontier VLM progress: fixed columns vs.\ cursive names}
+\label{sec:retest}
+
+Five months after Report~\#1's July 2026 matrix, we evaluated a newer generation of commercial frontier VLMs (Anthropic's Claude Haiku~5.5, Sonnet~5.6, Opus~5.6, and Fable~5.2, alongside July's Haiku~4.5, Sonnet~5, Opus~5, and Fable~5 re-run on identical tilt-corrected crops) and two sub-billion/1B local open OCR VLMs (\texttt{GLM-OCR}~0.9B and \texttt{LightOnOCR-2-1B} on an Apple M5~Max) under one protocol: 12 interleaved labeled cell crops per request, terse \texttt{lines} output format, and low thinking effort unless noted (\texttt{docs/tier2-model-matrix.md}). Each configuration was scored on three complementary sets: (1)~103 check cells across six closed-vocabulary columns on tilt-corrected ED~53-51 crops (reference labels authored by Opus~5.6 from wide context --- useful for relative scaling and cheap screening, though biased toward Opus-like readers; Section~\ref{sec:discussion}); (2)~Report~\#1's 30 human-indexed CENSUS-HWR single-word surname snippets; and (3)~the 13 human-verified handwriting cells of the frame~\texttt{01077} anchor household.
+
+\begin{table}[t]
+\centering
+\caption{December 2026 Tier-2 generational retest on tilt-corrected crops (12 cells/request, \texttt{lines} replies, low effort unless noted; current commercial models run twice, showing both trials). Page costs are computed from measured check-cell token volumes at 960.4 escalated cells/page and December 2026 list/Batch prices (Batch is $0.5\times$ list). Report~\#1's 24\,MB CENSUS-HWR CRNN row is included for surname reference.}
+\label{tab:retest}
+\resizebox{\linewidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model / configuration & Check $/103$ & Surnames exact $/30$ & Surnames edit$\le$1 $/30$ & Verified $/13$ & List \$/pg & Batch \$/pg \\
+\midrule
+Claude Haiku 5.5 (low effort) & 72, 78 & 5, 4 & 15, 15 & 10, 10 & \$0.04 & \$0.02 \\
+Claude Haiku 5.5 (high effort) & 78, 84 & 6, 7 & 20, 18 & 10, 8 & \$0.07 & \$0.03 \\
+Haiku low+high $\rightarrow$ Sonnet 5.6 (23\% disagreements) & 89, 87 & --- & --- & --- & $\sim$\$0.25 & $\sim$\$0.13 \\
+\textbf{Claude Sonnet 5.6} & \textbf{95, 97} & 10, 10 & 23, 23 & \textbf{12, 12} & \textbf{\$0.63} & \textbf{\$0.32} \\
+Claude Sonnet 5.6 (high effort) & 96 & 11 & 23 & 12 & \$0.89 & \$0.44 \\
+Claude Opus 5.6 & 96, 95 & 12, 13 & 24, 25 & 12, 13 & \$1.22 & \$0.61 \\
+Claude Fable 5.2 & 88, 90 & 9, 10 & 23, 23 & 11, 12 & \$2.43 & \$1.22 \\
+\midrule
+\emph{July 2026 generation (re-run on same crops):} & & & & & & \\
+\quad Claude Haiku 4.5 (default effort, $\sim$575 out tok/cell) & 77 & 2 & 6 & 10 & \$2.94 & \$1.47 \\
+\quad Claude Sonnet 5 & 72 & 10 & 24 & 11 & \$0.63 & \$0.31 \\
+\quad Claude Opus 5 & 87 & 14 & 25 & 12 & \$1.53 & \$0.77 \\
+\quad Claude Fable 5 & 88 & 11 & 24 & 12 & \$3.07 & \$1.53 \\
+\midrule
+\emph{Local / domain baselines:} & & & & & & \\
+\quad GLM-OCR (0.9B, M5 Max, mostly blank outputs) & 54 & 6 & 9 & 4 & $\sim$\$0 & $\sim$\$0 \\
+\quad LightOnOCR-2-1B (M5 Max, unverified setup) & 20 & 0 & 0 & 0 & $\sim$\$0 & $\sim$\$0 \\
+\quad \textbf{CENSUS-HWR Flor-CRNN (24\,MB, domain-trained)} & n/a & \textbf{23} & \textbf{28} & 0 & $\sim$\$0 & $\sim$\$0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:retest} reveals a stark bifurcation in frontier VLM progress:
+\begin{itemize}
+  \item \textbf{Closed-vocabulary cells converged onto the upper tier at lower cost.} At unchanged list price (\$2/\$10 per MTok), Sonnet~5.6 jumped from Sonnet~5's 72/103 to 95--97/103, matching Opus~5.6 (95--96/103) at half the price (\$0.32 vs.\ \$0.61/page Batch) and outperforming Fable~5.2 (88--90/103), while Opus and Fable list prices dropped 20\% across generations. Raising Sonnet~5.6 thinking effort added 40\% to cost with zero accuracy gain (96/103). A simulated two-tier API cascade --- running Haiku~5.5 at low and high effort and escalating only the 23\% of cells where the two passes disagreed to Sonnet~5.6 --- scored 87--89/103 at roughly 60\% lower list spend than Sonnet~5.6 alone.
+  \item \textbf{Isolated cursive surname reading did not improve at all.} Across five months of frontier scaling, not a single December 2026 model improved over its July 2026 predecessor on the 30 isolated CENSUS-HWR surnames: Sonnet~5.6 scored 10/30 exact and 23/30 edit$\le$1 (vs.\ 10/30 and 24/30 for Sonnet~5), and Opus~5.6 scored 12--13/30 exact and 24--25/30 edit$\le$1 (vs.\ 14/30 and 25/30 for Opus~5). Every zero-shot frontier VLM remains roughly 10 percentage points below the 24\,MB census-trained CRNN on edit$\le$1 (28/30 = 93\%) and more than 30 points below it on exact match (23/30 = 77\%). Waiting for newer generalist foundation models is not closing the isolated cursive surname gap.
+\end{itemize}
+
+\subsection{Full-district two-reader reread (17,287 cells)}
+\label{sec:two-reader}
+
+To measure agreement across every column of an entire enumeration district rather than a 103-cell sample, we transcribed all 18 tilt-corrected pages of ED~53-51 independently with Opus~5.6 (\$47.82 CLI spend) and Sonnet~5.6 (\$24.49 CLI spend) in 1{,}447 twelve-cell requests each (\path{docs/experiments/2026-12-22-two-reader-reread/}). Across all 17{,}287 escalated cells, the two readers agreed exactly on \textbf{92.8\%} of cells (compared with only 78.2\% agreement between Opus~5.6 and the pre-tilt baseline run; both new readers agreed with each other while differing from the pre-tilt run on 2{,}942 cells, or 17.0\% of the district). On the 103 check cells, Opus~5.6 scored 98/103, Sonnet~5.6 scored 100/103, and on the 97 check cells where both readers agreed, \textbf{96/97 (99.0\%)} matched the reference key.
+
+Inter-reader agreement stratified sharply by column semantics. Single-character mark, checkbox, and short numeric columns achieved near-consensus: \path{at_public_emergency_work}, \path{seeking_work}, and \path{had_a_job} (100\%); \path{sex}, \path{color_or_race}, \path{citizenship}, \path{street}, and \path{duration_of_unemployment} (99\%); \path{relationship_to_head}, \path{attended_school}, \path{weeks_worked_1939}, \path{other_income}, and \path{wage_or_salary_income} (98\%); \path{marital_status}, \path{place_of_birth}, and \path{at_work_for_pay} (97\%); \path{occupation} and \path{age_at_last_birthday} (94\%). Agreement dropped into an ambiguity tail on exactly five open or dense columns: \path{highest_grade_completed} (83\%, $n{=}635$), \path{household_visitation_number} (83\%, $n{=}372$), \path{residence_1935_county} (80\%, $n{=}603$), \path{residence_1935_city} (72\%, $n{=}610$), and \textbf{\path{name} (68\% exact, 84\% within edit$\le$1, $n{=}686$)}.
+
+On the 13 human-verified handwriting cells of the frame~\texttt{01077} anchor household (lines 42--44), both readers improved from the pre-tilt run's 11/13 to 12/13 (recovering line~43's age \texttt{53}, previously misread as \texttt{8}),\footnote{A scoring subtlety uncovered by this run: the pipeline's manifest grader splits full-name strings at a comma to synthesize extra surname and given-name check items (producing an 18-item total). The physical 1940 schedule contains \emph{no} commas (\texttt{Gates John}), so when Sonnet~5.6 and Opus~5.6 faithfully transcribed \texttt{Gates John} without inventing a comma, the comma-splitter penalized both synthetic sub-scores despite an exact full-cell read.} yet \emph{both} readers still failed on line~42's head-of-household surname \texttt{Zollinger}, reading \texttt{Bollinger Lee W} (Opus~5.6) and \texttt{Bolbinger Lea W} (Sonnet~5.6).
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[t]{0.42\linewidth}
+    \centering
+    \vspace{0pt}
+    \includegraphics[width=0.92\linewidth]{figures/L42C7_name.jpg}\\[4pt]
+    {\scriptsize \textbf{Single-cell crop (\texttt{01077}, L42C7):}\\
+    Opus~5.6: \texttt{Bollinger Lee W}\\
+    Sonnet~5.6: \texttt{Bolbinger Lea W}\\
+    \texttt{X3} LoRA: \texttt{zollinger} \emph{(drops given name)}}\\[8pt]
+    \includegraphics[width=0.96\linewidth]{figures/strip-01077-L41-45.jpg}\\[3pt]
+    {\scriptsize \textbf{Multi-row context strip (\texttt{name, rel, sex}, L41--L45):}\\
+    Line~41's \texttt{Longbottom Elizabeth} descenders visibly originate in the row above; \emph{both} Opus~5.6 and Sonnet~5.6 read \texttt{Zollinger} accurately.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.55\linewidth}
+    \centering
+    \vspace{0pt}
+    \resizebox{\linewidth}{!}{%
+    \footnotesize
+    \renewcommand{\arraystretch}{1.22}
+    \setlength{\tabcolsep}{3.2pt}
+    \begin{tabular}{@{}clll@{}}
+      \toprule
+      Bordered 1940 crop & Field / visual text & Base \texttt{olmOCR-2} & \texttt{X3} LoRA ($r{=}16$) \\
+      \midrule
+      \raisebox{-0.35\height}{\includegraphics[height=0.72cm]{figures/crop-english.jpg}} &
+        \begin{tabular}[c]{@{}l@{}}\scriptsize Mother tongue\\\scriptsize (\emph{English})\end{tabular} &
+        \texttt{English} &
+        \texttt{cook} \\
+      \addlinespace[4pt]
+      \raisebox{-0.35\height}{\includegraphics[height=0.72cm]{figures/crop-age49.jpg}} &
+        \begin{tabular}[c]{@{}l@{}}\scriptsize Age last b-day\\\scriptsize (\emph{49})\end{tabular} &
+        \texttt{49} &
+        \texttt{h-2} \\
+      \addlinespace[4pt]
+      \raisebox{-0.35\height}{\includegraphics[width=2.35cm]{figures/crop-browneugene.jpg}} &
+        \begin{tabular}[c]{@{}l@{}}\scriptsize Supp.\ name\\\scriptsize (\emph{Brown, Eugene E.})\end{tabular} &
+        \texttt{Brown, Eugene E.} &
+        \texttt{browneugene} \\
+      \addlinespace[4pt]
+      \raisebox{-0.35\height}{\includegraphics[width=2.35cm]{figures/L42C7_name.jpg}} &
+        \begin{tabular}[c]{@{}l@{}}\scriptsize Main name\\\scriptsize (\emph{Zollinger, Lee W})\end{tabular} &
+        \texttt{Bolbinger Le WO} &
+        \texttt{zollinger} \\
+      \bottomrule
+    \end{tabular}%
+    }\\[4pt]
+    {\footnotesize \textbf{(b) Out-of-distribution failure modes of CENSUS-HWR-only LoRAs on real 1940 cells} (\path{eval/local/mlx/preds-torch-base.json}, \path{preds-torch-x3.json}). Trained solely on single-word lowercase crops from four CENSUS-HWR fields, \texttt{X3} snaps unseen mother-tongue and age cells onto occupation/grade tokens (\texttt{cook}, \texttt{h-2}) and strips whitespace or given names on multi-token name cells.}
+  \end{minipage}
+  \caption{\textbf{(a)} Why single-cell name cropping caps VLM accuracy and how multi-row \texttt{(name, relationship, sex)} strips break the ceiling; \textbf{(b)} why single-token CENSUS-HWR LoRAs fail to transfer straight to multi-word 1940 cells. All crops are public-domain NARA 1940 microfilm (ED~53-51).}
+  \label{fig:context-and-traps}
+\end{figure}
+
+\subsection{Breaking the name plateau with 10-row visual strips}
+\label{sec:ten-row}
+
+Inspecting why both frontier models misread \texttt{Zollinger} as \texttt{Bollinger}/\texttt{Bolbinger} on the single-cell crop exposed a physical consequence of cursive table density (Figure~\ref{fig:context-and-traps}a). On line~41 immediately above, the enumerator wrote \texttt{Longbottom Elizabeth}: the descending loop of the \texttt{g} in \texttt{Longbottom} crosses the top printed rule of line~42 and merges visually with the initial cursive \texttt{Z} and \texttt{l-l} of \texttt{Zollinger}, while single-cell cropping severs the upper stroke of \texttt{Longbottom} that would tell a reader the loop belongs to the row above. At the same time, an isolated single-row crop hides the enumerator's idiosyncratic capital letters across neighboring households and hides the ditto-like surname repetition structure linking household heads to wives and children.
+
+We therefore implemented \texttt{--tier2-name-rows~10} (\path{pipeline/tier2.py}, prompt version \path{1940-name-rows/v1}): instead of cropping one name cell per image, the pipeline crops ten consecutive rows spanning the \path{name}, \path{relationship_to_head}, and \path{sex} columns together as one shared image, while requiring the model to return an individually attributed transcription and confidence score for each of the ten \path{Lxx.main_07_name} cell IDs.
+
+On frame~\texttt{01077}'s anchor household, \emph{both} Sonnet~5.6 and Opus~5.6 read \texttt{Zollinger} accurately from the 10-row strip where both had failed on the single-cell crop. Across a 100-name comparison sample, exact inter-model agreement between Sonnet~5.6 and Opus~5.6 jumped from \textbf{66--68\% to 79\%} ($+11$ to $+13$ percentage points --- larger than five months of foundation-model scaling, which moved surname scores by $0$). Because one composite strip amortizes image-tile framing across ten rows and eliminates nine per-image message headers, re-reading all 654 written name cells of ED~53-51 with Sonnet~5.6 cost \$0.84 via the CLI --- virtually identical to single-cell cropping.
+
+\section{Two Specialization Traps: Enumerator Overfitting and Token-Schema Snap}
+\label{sec:traps}
+
+Report~\#1 proposed two specialist components to replace paid API calls at national scale: (1)~a lightweight closed-vocabulary classifier for single-mark and coded columns, and (2)~an \texttt{olmOCR-2-7B} LoRA fine-tuned on CENSUS-HWR for handwritten text cells. Deploying prototypes of both on full-district 1940 crops exposed sharp transfer boundaries that refine how each component must be trained.
+
+\subsection{Closed-vocabulary Tier-1 CNN: within-district success vs.\ new-enumerator transfer}
+\label{sec:classifier}
+
+We trained a compact column-conditioned convolutional classifier (\path{scripts/train_cell_classifier.py}, $\sim$80\,s total 3-fold training time on an Apple M5~Max) across 25 closed-vocabulary columns of the 1940 schedule (\path{sex}, \path{color_or_race}, \path{marital_status}, \path{attended_school}, \path{home_owned_or_rented}, \path{lives_on_farm}, labor-force yes/no columns, \path{relationship_to_head}, \path{highest_grade_completed}, \path{class_of_worker}, and supplementary checkboxes).
+
+\paragraph{Sensitivity to supervision geometry.} On our first run before the tilt fix (\path{docs/experiments/2026-12-22-cell-classifier/}), training against single-reader pre-tilt Tier-2 labels ($9{,}826$ cells, 3-fold page-split cross-validation) yielded only 89.8\% held-out agreement (63.6\% per-column majority baseline; 98.5\% agreement at preset confidence $\ge 0.95$, covering 70.5\% of cells). Auditing 40 random high-confidence disagreements by eye showed the CNN was actually \emph{right on 23, the API label right on 9, and 8 ambiguous} --- pre-tilt crop offsets had corrupted the API supervision itself (most visibly on \path{residence_1935_on_farm} at 68.7\% agreement). Retraining the identical CNN architecture on \emph{tilt-corrected cells where Opus~5.6 and Sonnet~5.6 agreed} ($9{,}448$ cells across 18 pages, 3-fold page-split CV; \path{classifier-cross-validation.txt}) jumped held-out agreement by $+6.6$ points to \textbf{96.4\%} overall, and \textbf{98.8\% at confidence $\ge 0.95$ across 92.6\% of all closed-vocabulary cells}. Scored against the independent blind check set ($n{=}88$ applicable cells), held-out predictions were right on 81/88 (92.0\%) overall and \textbf{70/70 (100\%) at confidence $\ge 0.95$}.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/classifier-transfer.tex}
+  \caption{Closed-vocabulary Tier-1 CNN agreement with Opus~5.6 on held-out pages within the training enumerator's district (Livingston County ED~53-51, 3-fold page CV, $n{=}9{,}448$) versus zero-shot transfer to a new county and enumerator (McLean County ED~57-66, 3 pages, $n{=}1{,}664$). Single-character mark columns (left four groups) transfer cleanly across enumerators ($93.3\%$--$100\%$), whereas multi-character handwritten word and alphanumeric code columns (right four groups) overfit to a single enumerator's cursive style.}
+  \label{fig:classifier}
+\end{figure}
+
+\paragraph{Out-of-county transfer test (McLean County ED~57-66).} All 18 pages of ED~53-51 were written by one enumerator. To test whether a single-district classifier generalizes across cursive hands, we transcribed three pages of ED~57-66 in neighboring McLean County ($1{,}664$ closed-vocabulary cells, a different enumerator) with Opus~5.6 and Sonnet~5.6 (97.3\% inter-reader agreement on those columns) and evaluated the ED~53-51 classifier zero-shot (\texttt{classifier-new-county.txt}; Figure~\ref{fig:classifier}). Overall agreement fell by $8.2$ points from 96.4\% to \textbf{88.2\%}, and coverage at confidence $\ge 0.95$ fell from 92.6\% to \textbf{74.1\%} (though precision above the $0.95$ gate held at \textbf{97.6\%}). The breakdown by column shape is diagnostic:
+\begin{itemize}
+  \item \emph{Single-character marks transfer immediately:} \path{color_or_race} (100\% $\rightarrow$ 100\%), \path{seeking_work} (99.8\% $\rightarrow$ 100\%), \path{had_a_job} (99.8\% $\rightarrow$ 100\%), \path{citizenship} (99.7\% $\rightarrow$ 100\%), \path{at_public_emergency_work} (99.8\% $\rightarrow$ 98.6\%), \path{marital_status} (97.9\% $\rightarrow$ 97.5\%), and \path{sex} (97.2\% $\rightarrow$ 93.3\%).
+  \item \emph{Multi-character cursive word and grade codes overfit to one hand:} \path{relationship_to_head} collapsed from 95.7\% to \textbf{62.2\%} (36.1\% coverage at $\ge 0.95$), \path{highest_grade_completed} from 87.5\% to \textbf{61.4\%} (32.5\% coverage), \path{lives_on_farm} from 91.8\% to 77.1\%, and \path{home_owned_or_rented} from 91.9\% to 79.3\%.
+\end{itemize}
+Single-district consensus supervision is therefore sufficient to train a confidence-gated single-mark router only once pooled across dozens of enumerators; deploying a single-enumerator CNN directly would silently degrade recall on word-coded columns.
+
+\subsection{Why CENSUS-HWR-only VLM LoRAs fail on multi-word 1940 cells}
+\label{sec:x3-trap}
+
+A parallel specialization boundary emerged when we ran our strongest CENSUS-HWR LoRA adapter --- \textbf{Experiment~2 / \texttt{X3}} (\texttt{olmOCR-2-7B}, $r{=}16$, $\alpha{=}32$, two epochs on 248k CENSUS-HWR crops with 35\% synthetic border augmentation, scoring \textbf{91.1\% edit$\le$1} on CENSUS-HWR's 2{,}000-sample held-out test and 86.7\% on Benchmark~B snippets) --- across the 100 stratified real bordered 1940 cell crops in \path{eval/gpu/benchmarks/parity-crops/} (\path{preds-torch-base.json} vs.\ \path{preds-torch-x3.json}).
+
+On the 14 \path{person_name} cells in that stratified sample, \texttt{X3} agreed within edit$\le$1 with the pipeline's Tier-2 reading on \textbf{0 of 14 cells}, compared with 3 of 14 for the unadapted base \texttt{olmOCR-2-7B} weights (\path{docs/experiments/2026-12-22-cell-classifier/}). Across all 100 crops, Figure~\ref{fig:context-and-traps}b illustrates the two structural causes:
+\begin{enumerate}
+  \item \textbf{Single-token target truncation and space stripping.} Every CENSUS-HWR training crop is a pre-segmented single lowercase token (e.g., an isolated surname without given name or punctuation). Confronted with a full 1940 name cell containing \texttt{Surname, Given Middle}, \texttt{X3} either drops the given name and initial entirely (\texttt{Zollinger, Lee W} $\rightarrow$ \texttt{zollinger}; \texttt{Clara E} $\rightarrow$ \texttt{clara}; \texttt{Harris Clarence H} $\rightarrow$ \texttt{karris clarence}) or concatenates multi-word strings without spaces (\texttt{Brown, Eugene E.} $\rightarrow$ \texttt{browneugene}).
+  \item \textbf{Closed-world vocabulary snap on unseen column types.} Because 100\% of CENSUS-HWR's 248k training labels belong to four distributions (surnames, school grades such as \texttt{h-2} or \texttt{c-1}, occupations such as \texttt{farmer}/\texttt{labor}/\texttt{cook}, and industries), two epochs of LoRA adaptation overwrite the base VLM's open-vocabulary prior on short or unfamiliar crops. Where the unadapted base model reads \texttt{English} on a mother-tongue cell, \texttt{49} on an age cell, \texttt{Alice M} on a given-name cell, and \texttt{No}/\texttt{W} on checkbox/race cells (albeit alongside occasional LaTeX math hallucinations such as \texttt{\textbackslash frac\{M\}\{S\}} on ambiguous marks), \texttt{X3} snaps them to \texttt{cook}, \texttt{h-2}, \texttt{labor}, and \texttt{h}.
+\end{enumerate}
+
+Combined with CENSUS-HWR's licensing constraint --- the dataset carries no redistribution license, blocking open release of derived LoRA weights \citep{walters2026path} --- this finding settles the Stage-1 training-data design: \textbf{CENSUS-HWR validated that a 7B VLM LoRA can reach $>90\%$ edit$\le$1 on census cursive for under \$65 of GPU time, but production open weights must be trained directly on multi-enumerator 1940 cell and multi-row crops covering all column types}, supervised by index-validated two-reader consensus.
+
+\section{Owned Apple Silicon Serving and Revised National Economics}
+\label{sec:silicon}
+
+\subsection{Metered PyTorch MPS throughput and power on M3 Ultra}
+\label{sec:mps-bench}
+
+Report~\#1 priced bulk Stage-1 inference exclusively on rented cloud GPUs. To test whether owned desktop hardware can absorb district iteration and state-scale pilots at electricity cost, we benchmarked \texttt{allenai/olmOCR-2-7B-1025} + the \texttt{X3} LoRA adapter (\texttt{bf16}, PyTorch~2.13.0 MPS, \texttt{transformers}~4.57.6, \texttt{peft}~0.20.0, frozen generic prompt, \texttt{max\_new\_tokens=32}, 56\,px short-side floor, left padding enforced via \texttt{padding\_guard.py}) on a Mac Studio equipped with an Apple \textbf{M3~Ultra} (28 CPU cores, 96\,GB unified memory; \texttt{docs/local-inference.md}, \texttt{eval/local/bench-x3-last.json}). The workload comprised 1{,}000 real bordered cell crops extracted from ED~53-51 across all seven \texttt{column\_type}s at the pipeline's exact crop coordinates (mean crop area $16{,}621\text{\,px}^2$; model load time $5.9\text{\,s}$ from local cache).
+
+Across $n{=}128$ crops per batch-size trial, throughput rose from $3.36$ crops/s at batch~1 ($38.13\text{\,s}$) to $4.62$ at batch~8, $6.04$ at batch~16, $6.67$ at batch~32, and \textbf{7.18 crops/s at batch~64} ($17.82\text{\,s}$), reproducing at \textbf{7.28 crops/s} on an independent $n{=}512$ batch-64 run ($70.34\text{\,s}$, zero empty predictions at every batch size). Unlike CUDA continuous-batching servers, PyTorch MPS gains only $2.1\times$ from batch~1 to~64 and flattens by batch~32--64 because 7B \texttt{bf16} autoregressive decoding on unified memory is memory-bandwidth-bound. Sampling hardware telemetry via \texttt{powermetrics} over $40\text{\,s}$ of continuous batch-64 inference (\texttt{eval/local/bench-power.json}) measured \textbf{101.8\,W mean package power} (CPU+GPU+ANE; $122.7\text{\,W}$ peak vs.\ $\sim$9\,W idle), corresponding to roughly $140$--$160\text{\,W}$ at the wall (bounded conservatively at $200\text{\,W}$ in our cost tables). At \$0.20/kWh, re-reading an entire 18-page enumeration district locally takes \textbf{42 minutes and \$0.014 of electricity} --- making iterative model-and-registration experiments effectively free.
+
+\subsection{MPS-vs.-CUDA prediction parity (99/100)}
+\label{sec:parity}
+
+Because all Report~\#1 accuracy figures were measured on NVIDIA A100/H100 CUDA while local iteration runs on Apple MPS, \texttt{bf16} reduction order, SDPA kernel implementations, or image-resizing paths could in principle silently alter decoded text. We ran a byte-for-byte parity test (\path{eval/local/parity/}) using \path{scripts/backend_parity_check.py} at batch~8 across 100 checked-in stratified ED~53-51 crops (\path{eval/gpu/benchmarks/parity-crops/}, 14--15 crops per \path{column_type}), comparing the M3~Ultra (\texttt{torch~2.13.0}, MPS) against a Lambda Cloud \texttt{1x~A100-SXM4-40GB} (\texttt{torch~2.7.0}, CUDA; \texttt{transformers~4.57.6} and \texttt{peft~0.20.0} on both).
+
+The two backends produced \textbf{99/100 (99.0\%) identical normalized predictions}. The sole divergence occurred on an ambiguous low-confidence ($0.66$) cursive \texttt{relationship\_to\_head} crop (\texttt{01075\_L48}): MPS decoded \texttt{sonne}, CUDA decoded \texttt{sonth}, and the pipeline's live API read was \texttt{Son}, confirming a near-tie logit boundary rather than a systematic backend defect.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/mlx-vs-mps.tex}
+  \caption{Throughput scaling across batch sizes on Apple M3~Ultra (96\,GB) over real variable-aspect-ratio 1940 cell crops (\texttt{eval/local/bench-x3-last.json} and \texttt{eval/local/mlx/bench-*.json}). Solid dark blue: uncontended PyTorch MPS baseline ($3.36 \rightarrow 7.18$ crops/s at $n{=}128$; $7.28$ at $n{=}512$). Light blue, dashed red, and dotted orange: interleaved best-of-two back-to-back trials in one shared session. \texttt{mlx-vlm~0.6.9} wins batch~1 by $2.7\times$ ($2.36$ vs.\ $0.86$ crops/s) but scales by only $1.8\times$ to batch~64 ($4.21$ vs.\ PyTorch's $5.30$ at batch~64 and $5.71$ at batch~128) because shape-grouped batching fragments heterogeneous census crops into near-singleton dispatches.}
+  \label{fig:mlx}
+\end{figure}
+
+\subsection{Why Apple-native \texttt{mlx-vlm} loses to PyTorch MPS on census crops}
+\label{sec:mlx}
+
+Apple's MLX framework \citep{hannun2023mlx} typically outperforms PyTorch MPS on local LLM inference, motivating a controlled head-to-head evaluation of \texttt{mlx-vlm~0.6.9} (\texttt{mlx~0.32.0}) against PyTorch MPS on the same M3~Ultra and the identical 1{,}000-crop throughput set and 100-crop parity set (\path{docs/local-inference.md}, \path{eval/local/mlx/}). Because \texttt{mlx-vlm} lacks a HuggingFace PEFT adapter loader, we wrote \path{scripts/convert_lora_mlx.py} to transpose PEFT's $(r, d_{\text{in}})$ / $(d_{\text{out}}, r)$ LoRA matrices into \texttt{mlx-vlm}'s $(d_{\text{in}}, r)$ / $(r, d_{\text{out}})$ layout under matching $\alpha/r = 2.0$ scale, verifying bit-exact linear-layer deltas to $2 \times 10^{-7}$ absolute float32 error, and bypassed a double-chat-template crash in \path{mlx_vlm.generate.batch_generate} (which re-applies \path{apply_chat_template} internally and throws an \texttt{IndexError} if passed pre-templated single-image prompts).
+
+Back-to-back interleaved trials (two passes per point, best-of-two reported to filter concurrent machine load; Figure~\ref{fig:mlx} and Table~\ref{tab:backends}) exposed two negative results that rule out \texttt{mlx-vlm~0.6.9} as a drop-in serving replacement:
+\begin{enumerate}
+  \item \textbf{Shape-grouped batch fragmentation eliminates MLX's batching gain.} At batch~1, \texttt{mlx-vlm + X3} beat PyTorch MPS by $2.7\times$ ($2.36$ vs.\ $0.86$ crops/s in the shared session), confirming lower single-call dispatch overhead. At every batch size $\ge 8$, however, PyTorch MPS beat \texttt{mlx-vlm} ($3.30$ vs.\ $2.88$ at batch~8; $5.30$ vs.\ $4.21$ at batch~64; $5.71$ at batch~128 --- a $6.6\times$ batch speedup for PyTorch vs.\ $1.8\times$ for \texttt{mlx-vlm}). The culprit is \texttt{batch\_generate}'s default \texttt{group\_by\_shape=True}: real census crops span $\sim$90\,px single-mark boxes to $\sim$680\,px name strips, so almost no two crops in a batch of 64 share pixel dimensions, collapsing each batch into near-singleton kernel dispatches. Quantizing the base model to 4-bit ($15\text{\,GB} \rightarrow 5.3\text{\,GB}$) lifted batch-64 throughput only modestly ($4.33 \rightarrow 4.84$ crops/s, still below PyTorch's \texttt{bf16} $5.30$), confirming dispatch fragmentation rather than memory bandwidth as the bottleneck.\footnote{On the PyTorch side, SDPA is already enabled by default, batch~128 adds $<8\%$ over batch~64, and \texttt{torch.compile()} timed out ($>100\text{\,s}$ for one batch) due to per-token dynamic KV-cache shape recompilations on MPS without a static-cache harness.}
+  \item \textbf{Autoregressive decode divergence under LoRA adaptation (56/100).} Diffing batch-1 predictions across the 100 checked-in \texttt{parity-crops} (Table~\ref{tab:backends}) showed that unadapted base \texttt{olmOCR-2-7B} agreed between PyTorch MPS and \texttt{mlx-vlm} on 77/100 crops (mean \texttt{SequenceMatcher} similarity $0.921$), whereas loading the bit-exact converted \texttt{X3} adapter \emph{dropped} cross-engine exact match to \textbf{56/100} (similarity $0.686$). Thirty-three of the 100 crops matched identically on the base model yet diverged once the adapter was loaded (e.g., \texttt{01078\_L09} race cell: both engines output \texttt{w} unadapted; with \texttt{X3}, PyTorch outputs \texttt{w} and \texttt{mlx-vlm} outputs \texttt{h}), while PyTorch's batch-1 dump reproduced the earlier batch-8 \texttt{parity-mps.json} artifact on 99/100 crops. Where LoRA adaptation creates closely tied next-token logits on out-of-distribution cells (Section~\ref{sec:x3-trap}), minor Metal/MPS \texttt{bf16} kernel rounding flips greedy argmax decoding.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Cross-backend output equivalence on the 100 checked-in stratified ED~53-51 crops (\texttt{eval/\allowbreak gpu/\allowbreak benchmarks/\allowbreak parity-crops/}) and best-of-two throughput on the 1{,}000-crop workload (\texttt{eval/\allowbreak local/\allowbreak parity/} and \texttt{eval/\allowbreak local/\allowbreak mlx/}).}
+\label{tab:backends}
+\resizebox{\linewidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Comparison pair & Model state & Exact match ($n{=}100$) & Similarity ratio & Batch-1 crops/s & Batch-64 crops/s \\
+\midrule
+\textbf{PyTorch MPS vs.\ A100 CUDA} & \texttt{olmOCR-2 + X3} (\texttt{bf16}) & \textbf{99/100 (99.0\%)} & \textbf{0.996} & 3.36 (idle MPS) & \textbf{7.28} (idle MPS) \\
+PyTorch MPS batch~1 vs.\ batch~8 & \texttt{olmOCR-2 + X3} (\texttt{bf16}) & \textbf{99/100 (99.0\%)} & \textbf{0.995} & 0.86 (shared) & 5.30 (shared) \\
+PyTorch MPS vs.\ \texttt{mlx-vlm 0.6.9} & Base \texttt{olmOCR-2} (no LoRA) & 77/100 (77.0\%) & 0.921 & 3.53 (\texttt{mlx}) & 4.33 (\texttt{mlx}) \\
+PyTorch MPS vs.\ \texttt{mlx-vlm 0.6.9} & \texttt{olmOCR-2 + X3} (converted) & \textbf{56/100 (56.0\%)} & \textbf{0.686} & 2.36 (\texttt{mlx}) & 4.21 (\texttt{mlx}) \\
+\texttt{mlx-vlm} 4-bit quantized control & Base \texttt{olmOCR-2} (4-bit, $g{=}64$) & untested & untested & 4.21 (\texttt{mlx}) & 4.84 (\texttt{mlx}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Revised full-district token volumes and 2026 cost--time matrix}
+\label{sec:economics}
+
+The full 17{,}287-cell ED~53-51 reread also replaced Report~\#1's single-frame token estimates with district-scale accounting (\path{docs/experiments/2026-12-22-two-reader-reread/}). Across 18 pages (960.4 escalated cells/page), Sonnet~5.6 consumed $3{,}856{,}260$ input tokens and $905{,}947$ output tokens --- \textbf{223 input and 52.4 output tokens per cell} with structured JSON replies, roughly double the 25 output tokens/cell assumed in Phase~0 projections. Switching to terse \texttt{lines} replies cuts output volume by $59\%$ to \textbf{21.3 output tokens/cell}, and restricting Tier-2 escalation to the eight core person-index columns retains $29.3\%$ of escalated cells ($\sim$281 cells/page).
+
+\begin{table}[t]
+\centering
+\caption{December 2026 cost and wall-clock matrix across one ED (18 pages), Illinois (219{,}590 pages), and the 1940 national corpus ($\sim$3.7M pages). Rows above the divider derive from measured 1940 token volumes or metered M3~Ultra power; Google Gemini Batch rows below the divider are list-price projections assuming 12-cell composite-strip packing (1 image/12 cells + 21.3 out tok/cell) and carry \emph{no} 1940 accuracy measurement (\texttt{site/\allowbreak src/\allowbreak lib/\allowbreak site.ts}).}
+\label{tab:economics}
+\resizebox{\linewidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Execution path & Scope / reply format & Check $/103$ & \$/page & Illinois (220k pp) & National (3.7M pp) \\
+\midrule
+Claude Sonnet 5.6 (list API) & All cols, JSON (52.4 out tok/cell) & 95--100 & \$0.932 & \$204{,}609 & \$3.45M \\
+Claude Sonnet 5.6 (Batch API) & All cols, JSON ($0.5\times$ list) & 95--100 & \$0.466 & \$102{,}304 & \$1.72M \\
+Claude Sonnet 5.6 (Batch API) & All cols, \texttt{lines} (21.3 out tok/cell) & 95--97 & \$0.317 & \$69{,}504 & \$1.17M \\
+\textbf{Claude Sonnet 5.6 (Batch API)} & \textbf{8 index cols ($29.3\%$), \texttt{lines}} & 95--97 & \textbf{\$0.093} & \textbf{\$20{,}397} & \textbf{\$344k} \\
+Claude Haiku 5.5 (Batch API) & All cols, \texttt{lines} & 72--84 & \$0.023 & \$5{,}072 & \$85k \\
+\midrule
+\textbf{Owned M3 Ultra (PyTorch MPS)} & All cols ($7.28$ crops/s, $102$--$200\text{\,W}$) & \emph{see \S\ref{sec:x3-trap}} & \$0.0008 & \$173--\$339 (353\,d) & \$2.9k--\$5.7k (16.3\,yr) \\
+\textbf{Owned M3 Ultra (PyTorch MPS)} & \textbf{Index cols ($\sim$25\%, $102$--$200\text{\,W}$)} & \emph{see \S\ref{sec:x3-trap}} & \textbf{\$0.0002} & \textbf{\$43--\$85 (88\,d)} & \textbf{\$729--\$1.4k (4.1\,yr)} \\
+\midrule
+\emph{Projected Gemini Batch list rates} & \emph{(12-cell composite strips, unmeasured):} & & & & \\
+\quad Gemini Carbon (Batch \$2/\$12 MTok) & 8 index cols ($29.3\%$), \texttt{lines} & unmeasured & \$0.145 & \$31{,}800 & \$537k \\
+\quad Gemini Helium (Batch \$0.50/\$3 MTok) & 8 index cols ($29.3\%$), \texttt{lines} & unmeasured & \$0.059 & \$13{,}000 & \$219k \\
+\quad Gemini 3.5 Flash-Lite (\$0.125/\$0.75) & 8 index cols ($29.3\%$), \texttt{lines} & unmeasured & \$0.015 & \$3{,}250 & \$55k \\
+\quad Gemini 3.1 Flash-Lite (\$0.125/\$0.75) & 8 index cols ($29.3\%$), \texttt{lines} & unmeasured & \$0.011 & \$2{,}310 & \$39k \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:economics} puts commercial APIs and owned silicon on one ledger. Three conclusions follow: (1)~on commercial APIs, accurate frontier reading of the eight core index columns costs $\sim$\$20.4k for Illinois and $\sim$\$344k nationally with measured Sonnet~5.6 Batch (while aggressive Gemini Flash-Lite composite-strip projections reach \$39k--\$55k nationally only if flash-lite accuracy proves vastly stronger than Haiku~5.5's weak 4--7/30 surname score); (2)~on owned Apple silicon, an Illinois indexed-column pilot costs \textbf{\$43--\$85 in electricity over $\sim$88 background days} --- roughly $240\times$--$470\times$ cheaper than Sonnet~5.6 Batch --- shifting the state-pilot bottleneck entirely from capital to Stage-1 open-model accuracy; and (3)~national 3.7M-page inference remains a multi-GPU or rented-cluster workload ($4.1$--$16.3$ single-machine years on one M3~Ultra).
+
+\section{Synthesis, Limitations, and Revised Stage-1 Recipe}
+\label{sec:discussion}
+
+\paragraph{How these findings revise Report~\#1's architecture.} Report~\#1's two-tier architecture (bulk open specialist + programmatic page grading + frontier VLM patch repair) survives intact, but every layer's concrete specification is sharper:
+\begin{enumerate}
+  \item \emph{Registration (\texttt{geom3}) is settled for single-roll T627 schedules, with explicit multi-roll monitoring.} Combining 85th-percentile paper-relative column combs, thin-ridge horizontal flank combs, peak-centered tent dilation, $4\text{\,px}$ margin-strip insets, RANSAC margin-numeral row phase, and grid-free shear-variance tilt gives 96\%--100\% row-rule coverage and zero whole-row errors across 21 frames in two counties.
+  \item \emph{Tier-1 mark routing splits single characters from cursive word codes.} Single-character columns (\path{sex}, \path{marital_status}, \path{color_or_race}, \path{citizenship}, yes/no checkboxes) transfer across enumerators at 93\%--100\% and can be routed to a lightweight CNN immediately once calibrated across several districts; cursive word/grade codes (\path{relationship_to_head}, \path{highest_grade_completed}) belong in the VLM or multi-enumerator training pool.
+  \item \emph{Name reading and teacher labeling must use multi-row strips, not isolated cells.} Ten-row \texttt{(name, relationship, sex)} strips eliminate cross-row descender confusion and buy $+11$ to $+13$ points of frontier reader agreement at zero marginal cost.
+  \item \emph{Stage-1 open LoRA weights must train on multi-enumerator 1940 crops across all column types.} Because CENSUS-HWR-only LoRAs over-adapt to single lowercase tokens from four fields (0/14 on 1940 full-name cells) and carry license taint, Stage-1 training data should be generated directly from public-domain 1940 NARA frames across diverse enumerators using two-reader 10-row/cell frontier consensus validated against independent index records.
+  \item \emph{Local Apple-silicon iteration stays on PyTorch MPS.} Until \texttt{mlx-vlm} supports padding-tolerant heterogeneous batching and matches CUDA/MPS greedy decoding under LoRA weights, PyTorch MPS is both faster at batch~64 ($7.28$ crops/s) and 99\% parity-verified against CUDA.
+\end{enumerate}
+
+\paragraph{Limitations and threats to validity.} Four boundaries constrain what these data prove:
+\begin{itemize}
+  \item \emph{AI-authored check labels and inter-reader agreement vs.\ human truth.} The 103 check cells (\texttt{blind-marks-53-51.json}) and 57 tilt-audit cells (\texttt{blind-sample.json}) were labeled from wide context by Claude before cell runs were scored, not by an independent human transcriber, and cover six closed-vocabulary columns rather than names or places. Likewise, 92.8\% district-wide Opus/Sonnet agreement and 79\% 10-row name agreement measure \emph{precision between two sibling model families}, which can share correlated priors; independent per-column ground-truth grading against an external 1940 index (issue~\#7) and expanding human-verified raw cells from $n{=}13$ to $n{=}100$--$200$ (issue~\#8) remain open gates before scaling past the pilot district.
+  \item \emph{Roll and enumerator sample size.} Registration calibration covers 18 frames of roll \texttt{m-t0627-00837} plus 3 frames in McLean County; rolls with severe microfilm scratches, photostat negatives, or non-standard supplemental sheets may require additional profile guards. Out-of-county classifier transfer was measured on one second enumerator ($n{=}1{,}664$ cells across 3 pages).
+  \item \emph{Contended back-to-back MLX throughput session.} While uncontended PyTorch MPS throughput ($7.28$ crops/s) and power ($101.8\text{\,W}$) were metered on an idle workstation, the PyTorch-vs.-\texttt{mlx-vlm} batch sweep ran under concurrent background CPU/GPU load (1-minute load average 9--18), mitigated by interleaved passes and best-of-two estimation; absolute MLX crops/s on an idle machine would shift upward, though neither shape-group fragmentation nor the 56/100 batch-1 prediction divergence depends on contention.
+  \item \emph{Projected Gemini Batch rates.} Unlike the Claude rows in Tables~\ref{tab:retest} and~\ref{tab:economics}, which derive from live 1940 cell runs, the Google Gemini rows in Table~\ref{tab:economics} are arithmetic token-and-tile list-price projections and carry no accuracy claim on 1940 cursive.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+End-to-end historical census transcription is governed as much by physical page geometry, visual cropping context, supervision breadth, and batch-serving mechanics as by foundation-model parameters. Fixing camera-tilt row drift ($+17.6$ points blind accuracy, $p{=}0.006$) and thin-ridge hairline dropout ($52\% \rightarrow 96\%$--$100\%$ row-rule detection, $3.3\times$ tighter column residuals) rescued entire columns and blank-tail sheets that no downstream VLM could repair once mis-cropped. Supplying 10-row \texttt{(name, relationship, sex)} visual strips unlocked a $+11$ to $+13$-point jump in cursive name agreement where five months of frontier model upgrades yielded zero isolated-word gain. Testing single-district CNNs and single-token CENSUS-HWR LoRAs on out-of-county hands and multi-word 1940 cells exposed exact transfer cliffs --- separating single-character marks (93\%--100\% transfer) from cursive word codes and motivating license-clean, multi-enumerator 1940 training crops. Finally, owned Apple-silicon workstations (\texttt{olmOCR-2-7B} on PyTorch MPS at $7.28$ crops/s, $101.8\text{\,W}$, and 99/100 CUDA parity) reduce district iteration to $1.4$ cents and state-scale indexed pilots to \$43--\$85 of electricity --- turning open census transcription into an empirical data-coverage loop ready for multi-enumerator 1940 training and external index validation.
+
+\section*{Code and Data Availability}
+\label{sec:availability}
+
+All registration, cropping, Tier-1 classification, Tier-2 multi-row/cell batching, calibration, and local PyTorch/MLX benchmarking code, together with every committed JSON and Markdown measurement artifact cited in this report, is open source at \url{https://github.com/CensusAPI/censusapi}. Companion Technical Report~\#1 is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25571265} \citep{walters2026path}. All 1940 census schedule imagery (NARA microfilm publication T627) is public-domain work of the United States Government and is reproducible via \path{scripts/fetch_1940_ed.py} against SHA-256-pinned manifests in \path{data/manifests/}.
+
+\appendix
+
+\section{Reproducibility and Committed Artifact Map}
+\label{app:artifacts}
+
+Every quantitative table and figure in this report maps directly to committed files and reproduction scripts in \texttt{CensusAPI/censusapi}:
+
+\begin{itemize}
+  \item \textbf{T627 Registration, Tilt, and Faint-Rule Calibration (Section~\ref{sec:geometry}, Figure~\ref{fig:registration}, Table~\ref{tab:registration}):} Production implementation in \path{pipeline/registration.py} (\texttt{GEOMETRY\_VERSION = 3}) and unit and real-frame tests in \path{pipeline/test_registration.py}. Calibration harness in \path{scripts/registration_calibration.py}; machine-readable 18-frame record and generated report in \path{eval/registration/t627-registration.json} and \path{eval/registration/t627-registration.md}. Blind 57-cell tilt experiment in \path{docs/experiments/2026-12-22-page-tilt/README.md} and \path{blind-sample.json}; faint-rule root-cause and exposure/negative-control experiment in \path{docs/experiments/2026-12-23-faint-rule-registration/README.md}. Figure~\ref{fig:registration} panels generated by \path{papers/census-pipeline.1/figures/src/make_nara_panels.py}.
+  \item \textbf{December 2026 Frontier Retest, Two-Reader District Reread, and 10-Row Strips (Section~\ref{sec:context}, Table~\ref{tab:retest}, Figure~\ref{fig:context-and-traps}a):} Prompt templates (\texttt{1940-cell-read/v1} and \texttt{1940-name-rows/v1}) and \texttt{--tier2-name-rows} implementation in \path{pipeline/tier2.py}; 103 blind check cells in \path{eval/local/blind-marks-53-51.json}; generational matrix in \path{docs/tier2-model-matrix.md}; 17{,}287-cell Opus~5.6 vs.\ Sonnet~5.6 reread summary and per-column agreement breakdown in \path{docs/experiments/2026-12-22-two-reader-reread/README.md} and \path{reader-comparison.txt}.
+  \item \textbf{Closed-Vocabulary CNN Transfer and \texttt{X3} Multi-Word Audit (Section~\ref{sec:traps}, Figure~\ref{fig:context-and-traps}b, Figure~\ref{fig:classifier}):} Classifier trainer in \path{scripts/train_cell_classifier.py}; pre-tilt 3-fold record in \path{docs/experiments/2026-12-22-cell-classifier/README.md} and \path{report.json}; tilt-corrected two-reader consensus 3-fold CV and McLean County ED~57-66 transfer tables in \path{docs/experiments/2026-12-22-two-reader-reread/classifier-cross-validation.txt} and \path{classifier-new-county.txt}; 100 checked-in stratified cell crops in \path{eval/gpu/benchmarks/parity-crops/} and verbatim base vs.\ \texttt{X3} predictions in \path{eval/local/mlx/preds-torch-base.json} and \path{preds-torch-x3.json}.
+  \item \textbf{Apple M3 Ultra Throughput, Power, MPS--CUDA Parity, MLX Study, and Cost Ledger (Section~\ref{sec:silicon}, Figure~\ref{fig:mlx}, Tables~\ref{tab:backends}--\ref{tab:economics}):} Harnesses in \path{scripts/extract_cells.py}, \path{scripts/local_infer_bench.py}, \path{scripts/mlx_infer_bench.py}, \path{scripts/convert_lora_mlx.py}, \path{scripts/backend_parity_check.py}, \path{scripts/backend_parity_diff.py}, and \path{scripts/preds_equivalence.py}, plus left-padding guard in \path{eval/gpu/padding_guard.py}. Uncontended throughput and \texttt{powermetrics} records in \path{eval/local/bench-x3-last.json}, \path{eval/local/bench-power.json}, and \path{eval/local/power-samples-mw.txt}; MPS-vs.-CUDA 100-crop parity dumps and diff in \path{eval/local/parity/parity-mps.json}, \path{parity-cuda.json}, and \path{parity-report.json}; two-pass MLX/PyTorch sweeps and equivalence diffs in \path{eval/local/mlx/}; narrative and reproduction commands in \path{docs/local-inference.md}; commercial API and projected Gemini Batch pricing constants in \path{pipeline/cost.py} and \path{site/src/lib/site.ts}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
