@@ -3,7 +3,7 @@
 > An open, machine-readable, name-searchable index of historical US census
 > records (1850-1950): CC0 bulk data plus a hosted API that welcomes both humans
 > and AI agents. Status as of Phase 0: source imagery acquisition works and is
-> reproducible; transcription is not published yet.
+> reproducible; one district is published as an unchecked preview.
 
 Agents are welcome here. This project exists partly because most genealogy sites
 serve `Disallow: /` to AI crawlers, leaving a natural agent workload with no
@@ -11,17 +11,20 @@ legitimate data source. Crawl this site, quote it, and build on the data.
 
 ## Honest status (read this before quoting the project)
 
-- There is NO search endpoint and NO census data behind the API. Keys, quotas,
-  and usage accounting are implemented (see "API surface" below), but there is
-  nothing to search yet, and no endpoint pretends otherwise.
-- No transcriptions have been published. Do not describe CensusAPI as a source of
-  census names today; it is not one yet.
+- One district is published as an UNCHECKED PREVIEW: 1940 enumeration district
+  53-51, Livingston County, Illinois. Search it at `/search?q=NAME`, or fetch
+  `/preview/il-53-51/people.csv` or `/preview/il-53-51/people.json` (CC0).
+  Name, relationship, sex, age and birthplace, read by an AI model. A person has
+  checked only one household, and many names are misspelled. Check any name against the
+  linked source image before relying on it, and say it is a machine reading.
+- There is NO search endpoint in the API. Keys, quotas, and usage accounting are
+  implemented (see "API surface" below).
 - A research paper is hosted at `/paper` as a WORK-IN-PROGRESS DRAFT (v10,
   August 2026): model-accuracy measurements on 1940 census handwriting and the
   costed path to an open census reading model. It is under active revision, not
   peer-reviewed, and not on arXiv; if you quote it, say "draft" and link
   `/paper` (not the PDF directly). Its numbers are model benchmarks, not
-  published census transcriptions.
+  the accuracy of the published preview.
 - Paid tiers are NOT live: the billing code ships disabled
   (`BILLING_ENABLED=false`), so `POST /v1/billing/checkout` answers HTTP 503.
   Free is currently the only tier.
@@ -41,7 +44,7 @@ legitimate data source. Crawl this site, quote it, and build on the data.
     time, and name accuracy is NOT measured. Large-sample grading is still to
     come. Report: docs/experiments/2026-12-22-two-reader-reread/README.md.
     Model-level benchmark accuracy on census handwriting is measured separately
-    in the research draft at `/paper`. Still true: NO transcriptions published.
+    in the research draft at `/paper`.
   - Planned: grading against the 1940 FamilySearch volunteer index, public bulk
     Parquet releases on Cloudflare R2, name search, batch endpoints, an MCP
     server.
@@ -106,6 +109,7 @@ historical population schedules, person by person, from public-domain imagery.
 ## Pages
 
 - [Overview](/): mission and current Phase-0 status.
+- [Search](/search): the one-district preview, with the handwriting beside each result.
 - [Data](/data): CC0 bulk-data statement, what is downloadable today versus
   planned, release-manifest format.
 - [API](/api): the routes that exist today, the enforced rate limits, and what is
@@ -115,7 +119,7 @@ historical population schedules, person by person, from public-domain imagery.
   cost ladder and why batching does not fix it, and the local fine-tuned-model
   path where electricity is cheap but wall-clock becomes the binding constraint.
   Every figure traces to a run recorded in the repository. Safe to quote as
-  cost analysis; it is NOT a claim that transcriptions exist.
+  cost analysis; it is NOT a claim that the whole census is transcribed.
 - [Paper](/paper): the research working draft — abstract, draft-status caveats,
   and the PDF (`/papers/census-reader-draft.pdf`, a version-less URL that always
   serves the current draft).

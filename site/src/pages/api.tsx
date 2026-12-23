@@ -17,13 +17,16 @@ export default function ApiPage() {
     <PageShell>
       <PageHeading
         eyebrow="API"
-        title="Keys and metering work. There is nothing to search yet."
+        title="Keys and metering work. There is no search endpoint yet."
         lede={
           <>
             You can get an API key today and watch it meter, because the keys,
             quotas, and usage accounting are built. What does not exist is a
-            search endpoint — there are no published transcriptions to search, and
-            inventing an endpoint that returns nothing would waste your time.
+            search endpoint. You can{" "}
+            <a className="underline underline-offset-4" href="/search">
+              search one district on this site
+            </a>{" "}
+            and download it, but not through the API.
           </>
         }
       />
@@ -247,7 +250,7 @@ export default function ApiPage() {
                 <StatusBadge state="planned" />
               </div>
               <CardDescription>
-                Blocked on having transcriptions worth searching.
+                One district is searchable on this site, not yet through the API.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-muted-foreground text-sm leading-relaxed">

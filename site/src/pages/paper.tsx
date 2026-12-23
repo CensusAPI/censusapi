@@ -113,8 +113,8 @@ export default function PaperPage() {
           <p>
             The paper measures <em>models</em> on census handwriting benchmarks;
             it is the groundwork for choosing what will power the transcription
-            pipeline. It does not mean transcriptions exist: the pipeline has
-            published no census data yet, and the{" "}
+            pipeline. So far the pipeline has published one district, as an unchecked
+            preview, and the{" "}
             <a
               className="hover:text-foreground underline underline-offset-4"
               href="/"

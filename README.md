@@ -94,8 +94,8 @@ a Stripe upgrade path that ships **disabled** until a Stripe account exists.
 Keys are stored only as SHA-256 hashes; the free tier is 100 requests per key per
 UTC day, enforced with `429` + `Retry-After` and `X-RateLimit-*` headers.
 
-There is deliberately **no search endpoint** — there are no published
-transcriptions to search yet. Design, storage schema, quota algorithm, and abuse
+There is **no search endpoint** yet. One district is searchable on the site as an
+unchecked preview, built by `scripts/export_preview.py`. Design, storage schema, quota algorithm, and abuse
 analysis: [docs/api-billing.md](docs/api-billing.md).
 
 ```bash

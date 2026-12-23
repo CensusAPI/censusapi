@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import {
   Card,
   CardContent,
@@ -50,6 +51,39 @@ export default function DataPage() {
           What you can download today
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <div className="flex items-start justify-between gap-3">
+                <CardTitle className="text-base">First district, preview</CardTitle>
+                <StatusBadge state="in-progress" />
+              </div>
+              <CardDescription>
+                Machine-read and unchecked. Many names are misspelled.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-muted-foreground text-sm leading-relaxed">
+              <p>
+                Name, relationship, sex, age and birthplace for the people of ED{" "}
+                {PHASE_0.ed}, with other readings of each name and a link to the
+                source page.
+              </p>
+              <p className="mt-3">
+                <Link className="hover:text-foreground underline underline-offset-4" to="/search">
+                  Search it
+                </Link>
+                , or download{" "}
+                <a className="hover:text-foreground underline underline-offset-4" href="/preview/il-53-51/people.csv" download>
+                  CSV
+                </a>{" "}
+                or{" "}
+                <a className="hover:text-foreground underline underline-offset-4" href="/preview/il-53-51/people.json" download>
+                  JSON
+                </a>
+                .
+              </p>
+            </CardContent>
+          </Card>
+
           <Card>
             <CardHeader>
               <div className="flex items-start justify-between gap-3">
@@ -117,7 +151,7 @@ export default function DataPage() {
                 <StatusBadge state="planned" />
               </div>
               <CardDescription>
-                Not published yet. The first district has been read twice, but only one household has been checked by a person.
+                The full release, with every column, is not published yet. Only one household has been checked by a person.
               </CardDescription>
             </CardHeader>
             <CardContent className="text-muted-foreground text-sm leading-relaxed">
