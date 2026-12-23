@@ -13,3 +13,5 @@ bibtex main
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 ```
+
+The built PDF is archived on Zenodo at <https://doi.org/10.5281/zenodo.25574451> (concept DOI `10.5281/zenodo.25574450`) and served on the site at `/papers/census-pipeline-v1.pdf` (`site/public/papers/census-pipeline-v1.pdf`).

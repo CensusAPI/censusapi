@@ -32,12 +32,31 @@ export function repoIssue(n: number): string {
  * replace the file behind `pdfPath` (the URL is deliberately version-less so
  * links do not rot).
  */
-export const PAPER = {
+export interface TechnicalReport {
+  id: string;
+  seriesLabel: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  version: string;
+  updated: string;
+  doi?: string;
+  conceptDoi?: string;
+  doiUrl?: string;
+  zenodoUrl?: string;
+  status: string;
+  pdfPath: string;
+  repoDir: string;
+  abstractParagraphs: readonly string[];
+}
+
+export const PAPER: TechnicalReport = {
+  id: "report-1",
+  seriesLabel: "Technical Report #1",
   title: "The Path to an Open Census Reading Model",
   subtitle:
     "Why Scale Loses to Domain Data on 1940s Handwriting, and How to Close the Gap",
   author: "Robb Walters, CensusAPI Project",
-  seriesLabel: "Technical Report #1",
   version: "v11",
   updated: "December 2026",
   doi: "10.5281/zenodo.25571265",
@@ -48,7 +67,39 @@ export const PAPER = {
     "Published on Zenodo as CensusAPI Technical Report #1 (preprint, CC BY 4.0) — not peer-reviewed.",
   pdfPath: "/papers/census-reader-draft.pdf",
   repoDir: "papers/census-reader.11",
-} as const;
+  abstractParagraphs: [
+    "Full-count historical censuses are locked behind a transcription problem: roughly 3.7 billion handwritten cells per decade, priced at frontier-API rates from a ~$100k optimized floor to $2.13M naive. We measure what the modern model spectrum actually delivers on 1940 United States census microfilm, from a 24 MB census-trained CRNN to frontier vision–language models, under a common protocol. The domain-trained specialist wins on its own distribution — 93% edit-distance ≤ 1 on in-domain word snippets, against 70% for the best zero-shot open VLM (a figure that holds under two independent prompts) and ~83% for frontier APIs — yet it is structurally incapable on bordered cell crops and covers only four field types.",
+    "Two LoRA fine-tunes of olmOCR-2-7B on confidence-filtered census crops close most of that gap: an $18 single-epoch run reaches 73.3% edit ≤ 1 on snippets, and a $48 scaled run (r=32, two epochs, 248k crops) reaches 86.7% on snippets — above the frontier APIs' cross-protocol ~83% — and 90.9% on a 2,000-sample held-out census test, while reading the raw bordered cells the CRNN scores 0% on (61.5% edit ≤ 1). The remaining 6.3-point snippet gap to the specialist is near-miss letterform confusion on hard cursive, two items on the 30-snippet benchmark.",
+    "We also report a cautionary methodological result: a right-padding defect in an earlier evaluation harness silently zeroed short sequences, and the contaminated numbers reproduced exactly on rerun — reproducibility confirmed determinism, not validity; all numbers here are the corrected left-padded re-measurement. We chart a concrete path to close the remaining gap — index-aligned weak labels for all columns, classifier routing for mark-sense fields, and a two-tier deployment projected at $38.5–75.5k per decade against a measured $2.13M naive frontier-API baseline and its $97.7k optimized floor — and include a December 2026 postscript recording follow-up frontier-model retests, multi-row visual context, out-of-vocabulary limits on multi-word 1940 cells, and metered local Apple-silicon throughput.",
+  ],
+};
+
+export const PAPER_2: TechnicalReport = {
+  id: "report-2",
+  seriesLabel: "Technical Report #2",
+  title: "Geometry, Context, and Local Silicon",
+  subtitle:
+    "Systems Lessons from End-to-End 1940 Census Microfilm Transcription",
+  author: "Robb Walters, CensusAPI Project",
+  version: "v1",
+  updated: "December 2026",
+  doi: "10.5281/zenodo.25574451",
+  conceptDoi: "10.5281/zenodo.25574450",
+  doiUrl: "https://doi.org/10.5281/zenodo.25574451",
+  zenodoUrl: "https://zenodo.org/records/25574451",
+  status:
+    "Published on Zenodo as CensusAPI Technical Report #2 (preprint, CC BY 4.0) — not peer-reviewed.",
+  pdfPath: "/papers/census-pipeline-v1.pdf",
+  repoDir: "papers/census-pipeline.1",
+  abstractParagraphs: [
+    "Isolated-crop handwriting benchmarks identify which model architectures can read 1940s cursive, but deploying an end-to-end transcription pipeline across complete NARA T627 microfilm schedules exposes systems bottlenecks that outweigh raw model scale. Across an 18-page 1940 enumeration district (ED 53-51, Livingston County, Illinois; 31,608 addressable cells, 17,287 written Tier-2 cells), out-of-county transfer sheets (ED 57-66, McLean County), and owned Apple-silicon hardware, we measure four effects.",
+    "First, page geometry dominates downstream reading: rectilinear registration without page tilt left up to 88 px of vertical drift across a ~76 px row pitch, silently cropping right-hand columns from the neighboring person's row on 3 of 18 frames; fitting grid-free shear-variance tilt reconciled with RANSAC margin-numeral row phase raised blind single-model accuracy from 41/57 to 51/57 (p = 0.006), while replacing fixed grey thresholding with 85th-percentile paper-relative vertical rules and directional thin-ridge horizontal flank contrast (geom3) lifted row-rule detection on sparsely filled and blank trailing pages from 52%–76% to 96%–100%, cut median column-rule residual from 5.15 px to 1.56 px, and survived exposure shifts while rejecting 8/8 non-schedule controls. Second, visual context beats model generation on cursive names: across a five-month frontier VLM generation jump, closed-vocabulary accuracy rose from 72/103 to 95–97/103 (92.8% full-district two-reader agreement; 96/97 on check cells where both agree), yet isolated-word surname accuracy made zero generational progress (23–25/30 edit ≤ 1 vs. 28/30 for a 24 MB domain CRNN); supplying 10-row (name, relationship, sex) strips unclipped cross-row descenders and raised 100-name exact inter-model agreement from 66–68% to 79% at unchanged cost.",
+    "Third, narrow domain specialization creates two transfer traps: a 25-column closed-vocabulary CNN reached 96.4% held-out agreement (98.8% at confidence ≥ 0.95) within one enumerator's hand, and single-character mark columns transferred cleanly to a new county (93.3%–100%), but handwritten word-code columns dropped by 26–34 points; similarly, a CENSUS-HWR single-word LoRA achieving 91.1% on its home test scored 0/14 on multi-word 1940 name cells due to middle-initial stripping and closed-vocabulary snapping (English → cook, 49 → h-2). Fourth, owned Apple silicon makes iterative re-reading free, but PyTorch MPS beats native MLX on variable-shape crops: an M3 Ultra (96 GB) sustains 7.28 crops/s at 101.8 W ($0.014 and 42 min per district; $43 and 88 days for an Illinois indexed pilot) with 99/100 exact prediction parity against A100 CUDA, whereas mlx-vlm loses every batch size ≥ 8 due to shape-grouped batch fragmentation and diverges to 56/100 exact match under converted LoRA weights.",
+  ],
+};
+
+/** Newest first on /paper so readers land on the latest measurements, with Report #1 directly beneath. */
+export const TECHNICAL_REPORTS: readonly TechnicalReport[] = [PAPER_2, PAPER];
 
 /**
  * Daily per-key request quotas, mirroring `TIER_DAILY_QUOTA` in

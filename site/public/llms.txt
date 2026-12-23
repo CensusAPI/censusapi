@@ -19,14 +19,24 @@ legitimate data source. Crawl this site, quote it, and build on the data.
   linked source image before relying on it, and say it is a machine reading.
 - There is NO search endpoint in the API. Keys, quotas, and usage accounting are
   implemented (see "API surface" below).
-- CensusAPI Technical Report #1 is hosted at `/paper` and archived on Zenodo at
-  https://doi.org/10.5281/zenodo.25571265 (concept DOI `10.5281/zenodo.25571264`,
-  v11, December 2026): model-accuracy measurements on 1940 census handwriting
-  and the costed path to an open census reading model, with a December 2026
-  postscript covering frontier-model retests, multi-row visual context, and
-  metered local Apple-silicon throughput. It is an open preprint (CC BY 4.0),
-  not peer-reviewed; cite it by DOI (`10.5281/zenodo.25571265`) or link `/paper`.
-  Its numbers are model benchmarks, not the accuracy of the published preview.
+- Two open preprints in the CensusAPI Technical Report Series (CC BY 4.0, not
+  peer-reviewed) are hosted at `/paper`:
+  - Technical Report #1 ("The Path to an Open Census Reading Model", v11,
+    December 2026, PDF `/papers/census-reader-draft.pdf`) is archived on Zenodo
+    at https://doi.org/10.5281/zenodo.25571265 (concept DOI
+    `10.5281/zenodo.25571264`): 13-engine model matrix on 1940 census
+    handwriting, $18/$48/$61 olmOCR-2-7B LoRA fine-tunes, and the right-padding
+    evaluation-harness audit.
+  - Technical Report #2 ("Geometry, Context, and Local Silicon: Systems Lessons
+    from End-to-End 1940 Census Microfilm Transcription", v1, December 2026,
+    PDF `/papers/census-pipeline-v1.pdf`) is archived on Zenodo at
+    https://doi.org/10.5281/zenodo.25574451 (concept DOI
+    `10.5281/zenodo.25574450`): T627 page-tilt and faint-rule thin-ridge
+    registration (`geom3`), December 2026 two-reader district reread and 10-row
+    name strips, out-of-county Tier-1 CNN and CENSUS-HWR LoRA transfer cliffs,
+    and metered M3 Ultra PyTorch-MPS vs. CUDA vs. MLX serving.
+  Their numbers are model and pipeline benchmarks, not the accuracy of the
+  published preview.
 - Paid tiers are NOT live: the billing code ships disabled
   (`BILLING_ENABLED=false`), so `POST /v1/billing/checkout` answers HTTP 503.
   Free is currently the only tier.
@@ -125,9 +135,10 @@ historical population schedules, person by person, from public-domain imagery.
   recorded in the repository or explicit token arithmetic over that workload.
   Safe to quote as cost analysis; it is NOT a claim that the whole census is
   transcribed or that Gemini accuracy has been measured.
-- [Paper](/paper): CensusAPI Technical Report #1 — abstract, Zenodo DOI
-  (`10.5281/zenodo.25571265`), preprint caveats, and the PDF
-  (`/papers/census-reader-draft.pdf`).
+- [Paper](/paper): CensusAPI Technical Report Series — abstracts, Zenodo DOIs
+  (Report #1: `10.5281/zenodo.25571265`; Report #2: `10.5281/zenodo.25574451`),
+  preprint caveats, and PDFs (`/papers/census-reader-draft.pdf` and
+  `/papers/census-pipeline-v1.pdf`).
 - [Account](/account): issue an API key, see the usage it has spent today.
 
 ## Repository and primary sources
