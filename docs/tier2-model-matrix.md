@@ -1,5 +1,62 @@
 # Tier-2 live model matrix — ED 53-51, frame 01077 (2026-07-30)
 
+> **Retested 2026-12-22.** The tables further down are the July 2026 runs.
+
+## December 2026 retest
+
+Same three check sets for every model, 12 cells per request, `lines` replies, low effort
+unless noted. Current models ran twice and show both scores; older ones ran once.
+
+- **Check cells:** 103 cells in six fixed-answer columns, corrected crops, answers written by
+  Claude Opus 5.6, not a person. That may favour Opus 5.6 and models that read like it.
+- **Surnames:** 30 single-word snippets with human index labels, exact and within one letter.
+- **Verified:** the 13 person-verified cells of the anchor household, exact.
+
+| Model | Check /103 | Surnames exact /30 | Within 1 letter | Verified /13 | List $/page | Batch $/page |
+|---|---:|---:|---:|---:|---:|---:|
+| Haiku 5.5 | 72, 78 | 5, 4 | 15, 15 | 10, 10 | $0.04 | $0.02 |
+| Haiku 5.5, high effort | 78, 84 | 6, 7 | 20, 18 | 10, 8 | $0.07 | $0.03 |
+| **Sonnet 5.6** | 95, 97 | 10, 10 | 23, 23 | 12, 12 | $0.63 | $0.32 |
+| Sonnet 5.6, high effort | 96 | 11 | 23 | 12 | $0.89 | $0.44 |
+| Opus 5.6 | 96, 95 | 12, 13 | 24, 25 | 12, 13 | $1.22 | $0.61 |
+| Fable 5.2 | 88, 90 | 9, 10 | 23, 23 | 11, 12 | $2.43 | $1.22 |
+| *Haiku 4.5, default effort* | 77 | 2 | 6 | 10 | $2.94 | $1.47 |
+| *Sonnet 5* | 72 | 10 | 24 | 11 | $0.63 | $0.31 |
+| *Opus 5* | 87 | 14 | 25 | 12 | $1.53 | $0.77 |
+| *Fable 5* | 88 | 11 | 24 | 12 | $3.07 | $1.53 |
+
+$/page is tokens per cell measured on the check cells, at 960 cells a page and December 2026
+list prices. Batch is half of list and has not been run.
+
+What moved:
+
+- **Sonnet 5.6 costs the same as Sonnet 5** and reads the fixed-answer columns far better.
+- **Opus and Fable list prices fell 20%** between the generations shown.
+- **Haiku 5.5 is about 15 times cheaper than Sonnet 5.6**, but weaker everywhere and much
+  weaker on names. Haiku 4.5 looks expensive because it spent about 575 output tokens a cell.
+- **Names did not improve.** No current model beats its predecessor on the 30 surnames.
+  Differences of two or three words are noise at this size.
+- In July, Fable 5 at low effort led. It no longer does.
+
+**Haiku first, Sonnet for disagreements.** Reading each cell with Haiku at high and at low
+effort and sending the 23% that differ to Sonnet scored 89 and 87 of 103, against 95 for Sonnet
+alone, for about 60% less at list price. Scored from the saved replies, not run as a pipeline.
+
+**Open models, run locally on an M5 Max.** Best of the prompts and image sizes tried:
+
+| Model | Check /103 | Surnames exact, within 1 | Verified /13 |
+|---|---:|---:|---:|
+| GLM-OCR (0.9B) | 54 | 6, 9 | 4 |
+| LightOnOCR-2-1B | 20 | 0, 0 | 0 |
+
+GLM-OCR scores mostly by returning blank for most cells. LightOnOCR-2 invented text on nearly
+every crop; we did not confirm the setup on clean print, so treat its result as unproven.
+
+The first scoring marked literal `""` replies as wrong. The prompt uses `""` to mean an empty
+cell, so those are now read as blank, in the scores above and in `pipeline/tier2.py`.
+
+---
+
 The first live (non-stub) Tier-2 runs, answering the question `docs/phase0.md`
 §7 left open: what accuracy does a vision model actually deliver on 1940
 microfilm cursive, and at what price. All runs transcribe the same single

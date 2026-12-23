@@ -256,8 +256,7 @@ export default function EconomicsPage() {
             Three levers bring the cost down: batch pricing, a shorter reply,
             and reading only the columns people search. Together they reach{" "}
             <strong>{usd(E.api.leveredNational)}</strong>. The shorter reply
-            scored 95 out of 103, the same as the standard reply tested
-            alongside it. We have not run the batch service; that row is price
+            scored 95 to 97 out of 103, in line with the standard reply. We have not run the batch service; that row is price
             arithmetic.
           </p>
           <p className="text-muted-foreground">

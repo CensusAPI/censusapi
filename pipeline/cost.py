@@ -24,6 +24,8 @@ PRICE_TABLE: Dict[str, Tuple[float, float]] = {
     # come before the family prefix they contain.
     "claude-opus-5-6": (4.00, 20.00),
     "claude-haiku-5-5": (0.10, 0.50),
+    "claude-fable-5-2": (8.00, 40.00),
+    "claude-fable-5": (10.00, 50.00),
     # Launched as intro pricing through 2026-08-31; $2/$10 is now the standard
     # price and the scheduled $3/$15 increase did not happen (pricing docs).
     "claude-sonnet-5": (2.00, 10.00),
