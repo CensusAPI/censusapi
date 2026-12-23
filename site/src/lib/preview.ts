@@ -82,8 +82,10 @@ export function distance(a: string, b: string): number {
 /** 0 is identical; anything above LIMIT is not a match. */
 const LIMIT = 0.4;
 
-function wordCost(query: string, word: string): number {
+function wordCost(query: string, word: string, initials: boolean): number {
   if (query === word) return 0;
+  // An initial says too little to be the only thing that matched.
+  if (word.length === 1 && !initials) return 1;
   if (query.length === 1 || word.length === 1) return query[0] === word[0] ? 0.3 : 1;
   if (query.length >= 3 && word.startsWith(query)) return 0.1;
   return distance(query, word) / Math.max(query.length, word.length);
@@ -100,9 +102,9 @@ export function search(people: readonly Person[], text: string): Match[] {
     let score = 0;
     let via: string | undefined;
     for (const q of query) {
-      let best = Math.min(1, ...shown.map((w) => wordCost(q, w)));
+      let best = Math.min(1, ...shown.map((w) => wordCost(q, w, query.length > 1)));
       for (const { name, parts } of also) {
-        const cost = Math.min(1, ...parts.map((w) => wordCost(q, w))) + 0.05;
+        const cost = Math.min(1, ...parts.map((w) => wordCost(q, w, query.length > 1))) + 0.05;
         if (cost < best) {
           best = cost;
           via = name;
